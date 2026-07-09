@@ -1,0 +1,36 @@
+#include <iostream>
+#include "diode_model.h"
+#include "mos1_model.h"
+
+int main() {
+    device::DiodeModelParams dmod;
+    dmod.is = 1e-14;
+    dmod.n = 1.0;
+    dmod.bv = 20.0;
+
+    auto dlin = device::linearizeDiode(0.7, 0.0, dmod);
+    std::cout << "Diode: vd=" << dlin.vd
+              << " id=" << dlin.id
+              << " gd=" << dlin.gd
+              << " ieq=" << dlin.ieq << "\n";
+
+    device::Mos1ModelParams mosmod;
+    mosmod.type = 1;
+    mosmod.kp = 2e-5;
+    mosmod.vto = 0.7;
+    mosmod.lambda = 0.02;
+    mosmod.gamma = 0.5;
+    mosmod.phi = 0.7;
+    mosmod.width = 10e-6;
+    mosmod.length = 1e-6;
+
+    auto mlin = device::linearizeMos1(2.5, 2.5, 0.0, 0.0, mosmod);
+    std::cout << "MOS1: id=" << mlin.id
+              << " gm=" << mlin.gm
+              << " gds=" << mlin.gds
+              << " gmb=" << mlin.gmb
+              << " gbs=" << mlin.gbs
+              << " gbd=" << mlin.gbd
+              << " ieq=" << mlin.ieq << "\n";
+    return 0;
+}
