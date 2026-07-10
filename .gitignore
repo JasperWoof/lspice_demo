@@ -8,6 +8,9 @@ bin/
 # Local reference PDFs are too large for normal GitHub pushes.
 books/
 
+# Local ngspice source references; keep them off GitHub for this demo repo.
+component/ngspice-level1/
+
 # Editor temp files
 *.swp
 *.swo
