@@ -8,6 +8,8 @@
 
 using namespace std;
 
+
+// 这里主要是处理非线性元件的模型参数解析，主要包括二极管和MOSFET的模型参数。
 namespace {
 
 string cleanToken(string token) {
@@ -23,6 +25,8 @@ string cleanToken(string token) {
 
     return token;
 }
+
+// 下面两个从参数里提取key和value的映射
 
 bool splitParamToken(const string& token, string& key, string& value) {
     string cleaned = cleanToken(token);
@@ -48,10 +52,12 @@ map<string, string> collectNamedParams(const vector<string>& tokens, size_t firs
     return params;
 }
 
+// 在param找有没有这个key
 bool hasParam(const map<string, string>& params, const string& key) {
     return params.find(key) != params.end();
 }
 
+// 从param里取出key对应的value，并解析成double
 double paramValue(const map<string, string>& params, const string& key) {
     auto it = params.find(key);
     if (it == params.end()) {
@@ -60,6 +66,7 @@ double paramValue(const map<string, string>& params, const string& key) {
     return parseValue(it->second);
 }
 
+// 二极管level1model解析
 void applyDiodeParams(device::DiodeModelParams& model,
                       const map<string, string>& params) {
     if (hasParam(params, "IS")) {
@@ -76,6 +83,7 @@ void applyDiodeParams(device::DiodeModelParams& model,
     }
 }
 
+// MOSFET level1model解析
 void applyMosParams(device::Mos1ModelParams& model,
                     const map<string, string>& params) {
     if (hasParam(params, "TYPE")) {
@@ -131,6 +139,7 @@ void applyMosParams(device::Mos1ModelParams& model,
     }
 }
 
+// 下面两个主要处理元件大小的缩放（二极管面积，MOSFET宽度（实际工艺中一般长度固定））
 void applyDiodeInstanceParams(device::DiodeModelParams& model,
                               const Element& diode) {
     map<string, string> params = collectNamedParams(diode.params, 0);
@@ -163,6 +172,7 @@ void applyMosInstanceParams(device::Mos1ModelParams& model,
 
 } // namespace
 
+//专门拿出.MODEL的模型参数，建立一个模型库，方便后续查找
 NonlinearModelLibrary buildNonlinearModelLibrary(const list<Element>& circuit) {
     NonlinearModelLibrary library;
 
@@ -170,6 +180,7 @@ NonlinearModelLibrary buildNonlinearModelLibrary(const list<Element>& circuit) {
         if (e.type != '.' || e.name != ".MODEL") {
             continue;
         }
+        //至少两个参数：模型名和模型类型
         if (e.params.size() < 2) {
             throw runtime_error(".MODEL 语句缺少模型名或模型类型: " + e.rawLine);
         }
@@ -179,11 +190,13 @@ NonlinearModelLibrary buildNonlinearModelLibrary(const list<Element>& circuit) {
         map<string, string> params = collectNamedParams(e.params, 2);
 
         if (modelType == "D" || modelType == "DIODE") {
+            //建立起二极管模型参数
             device::DiodeModelParams model;
             applyDiodeParams(model, params);
             library.diodeModels[modelName] = model;
         } else if (modelType == "NMOS" || modelType == "PMOS" ||
                    modelType == "MOS" || modelType == "MOS1") {
+            //建立起MOSFET模型参数
             device::Mos1ModelParams model;
             if (modelType == "PMOS") {
                 model.type = -1;
@@ -198,15 +211,19 @@ NonlinearModelLibrary buildNonlinearModelLibrary(const list<Element>& circuit) {
     return library;
 }
 
+//根据具体实例将模型的参数应用到实例上，得到最终的参数
 device::DiodeModelParams diodeParamsForInstance(const Element& diode,
                                                 const NonlinearModelLibrary& models) {
     string modelName = toUpperCopy(diode.modelName);
+    //去找模型库里面对应模型名的具体映射
     auto it = models.diodeModels.find(modelName);
     if (it == models.diodeModels.end()) {
         throw runtime_error(diode.name + " 引用了未定义的二极管模型: " + diode.modelName);
     }
 
+    //把这个映射中的参数拿出来
     device::DiodeModelParams params = it->second;
+    //考虑实例的缩放，例如面积和倍数因子，并将其应用到原来的模型参数上，得到最终的实例参数
     applyDiodeInstanceParams(params, diode);
     return params;
 }

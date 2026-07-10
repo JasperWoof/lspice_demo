@@ -6,7 +6,7 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "../../linear/src/lu.h"
+#include "lu.h"
 #include "nonlinear_mna.h"
 #include "nonlinear_parse.h"
 
@@ -43,6 +43,15 @@ void checkSupportedNonlinearDcCircuit(const list<Element>& circuit) {
             throw runtime_error("nonlinear_solver 暂不支持 BJT: " + e.name);
         }
     }
+}
+
+bool hasNonlinearDevice(const list<Element>& circuit) {
+    for (const Element& e : circuit) {
+        if (e.type == 'D' || e.type == 'M' || e.type == 'Q') {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool isVoltageUnknown(const string& variableName) {
@@ -184,26 +193,49 @@ NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
                                       const NonlinearSolverOptions& options) {
     checkSupportedNonlinearDcCircuit(circuit);
 
-    NonlinearModelLibrary models = buildNonlinearModelLibrary(circuit);
+    // 从所有元件实例行登记节点和支路电流，分配 MNA 未知量下标。
     CircuitIndex index = buildCircuitIndex(circuit);
+
+    NonlinearSolveResult result;
+    result.index = index;
+
+    // 纯线性电路：直接一次求解，跳过 NR 迭代。
+    if (!hasNonlinearDevice(circuit)) {
+        MnaSystem system = generateMNA(circuit);
+        DenseMatrix denseA = sparseToDense(system.A);
+        vector<double> x = solveByGaussRowPivoting(denseA, system.b);
+        result.converged = true;
+        result.iterations = 0;
+        result.solution = x;
+        return result;
+    }
+
+    // 第一遍扫描：从 .MODEL 行建立模型库（二极管 / MOS 默认参数）。
+    NonlinearModelLibrary models = buildNonlinearModelLibrary(circuit);
+    // 初始解全零（冷启动）。
     vector<double> x(index.variableNames.size(), 0.0);
 
     NonlinearMnaOptions mnaOptions;
     mnaOptions.temperature = options.temperature;
 
-    NonlinearSolveResult result;
-    result.index = index;
     result.solution = x;
 
+    // Newton-Raphson 迭代主循环。
     for (int iter = 1; iter <= options.maxIterations; iter++) {
+        // 线性化：二极管/MOS 在当前 bias 点替换为 companion model，
+        // 叠加所有线性元件的 stamp，生成该迭代步的 MNA 稀疏系统。
         MnaSystem system = generateNonlinearMnaForIteration(circuit, index, models,
                                                             x, mnaOptions);
+        // 求解：稀疏 A 转 dense，Gauss 行 pivot LU 求解。
         DenseMatrix denseA = sparseToDense(system.A);
         vector<double> xCandidate = solveByGaussRowPivoting(denseA, system.b);
 
+        // 阻尼：Newton 步可能过大导致发散，限制每步电压跳变上限。
         double updateScale = 1.0;
         vector<double> xNext = dampedUpdate(index, x, xCandidate, options, updateScale);
+        // 收敛判断：每个未知量的变化量除以各自的容差，取最大比值。
         double updateRatio = maxNormalizedUpdate(index, x, xNext, options);
+
         if (options.printIterations) {
             printIterationLine(iter, updateRatio);
             if (updateScale < 1.0) {
@@ -222,9 +254,11 @@ NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
             return result;
         }
 
+        // 未收敛：用阻尼后的解作为下一轮迭代的起点。
         x = xNext;
     }
 
+    // 达到最大迭代次数仍未收敛。
     result.converged = false;
     return result;
 }

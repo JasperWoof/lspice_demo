@@ -5,6 +5,9 @@
 
 namespace device {
 
+// MOS1 .MODEL 参数。
+// 这里保留的是当前 DC operating point 需要的 Level-1 参数子集。
+// parser 会先用 .MODEL 填这些默认值，再用 instance 的 W/L/M 等参数覆盖。
 struct Mos1ModelParams {
     int type = 1;             // 1 = NMOS, -1 = PMOS
     double kp = 2e-5;         // transconductance parameter
@@ -20,6 +23,15 @@ struct Mos1ModelParams {
     double length = 1.0;
 };
 
+// 当前工作点下的 MOS1 companion model 数据。
+//
+// 命名尽量贴近 ngspice MOS1：
+//   gm/gds/gmb: channel 小信号导数
+//   gbs/gbd: bulk-source / bulk-drain PN 结小信号电导
+//   ceqbs/ceqbd: bulk PN 结等效电流源
+//   cdreq: channel 等效电流源
+//
+// nonlinear_mna.cpp 会把这些量拆成多个等效线性元件逐个 stamp。
 struct Mos1Linearization {
     double vd = 0.0;
     double vg = 0.0;
@@ -49,6 +61,9 @@ struct Mos1Linearization {
     double ieq = 0.0;   // clearer alias for cdreq, kept for companion stamp users
 };
 
+// 在给定四端电压和温度下计算 MOS1 DC 线性化结果。
+// 传入的是外部节点电压 vd/vg/vs/vb，函数内部会根据 NMOS/PMOS 和
+// normal/reverse mode 做 ngspice MOS1 风格的归一化。
 Mos1Linearization linearizeMos1(double vd,
                                 double vg,
                                 double vs,

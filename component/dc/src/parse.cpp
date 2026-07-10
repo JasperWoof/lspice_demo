@@ -52,11 +52,14 @@ string removeComment(const string& line) {
         return "";
     }
 
+    //处理某一行开头有注释符号的情况，删除整行
+
     if (stripped[0] == '*' || stripped[0] == ';' ||
         stripped[0] == '%' || stripped[0] == '$') {
         return "";
     }
 
+    //处理某一行中间有注释符号的情况，删除注释符号及其后面的内容
     size_t commentPos = line.find_first_of(";$%");
     if (commentPos != string::npos) {
         return line.substr(0, commentPos);
@@ -79,17 +82,22 @@ vector<string> splitTokens(const string& line) {
     return tokens;
 }
 
-// 判断一个字符串是否能以数字开头解析。
-// strtod 能处理 1k、-5、2.2u，并把 end 指向数字部分之后的位置。
-bool hasNumberPrefix(const string& s) {
-    if (s.empty()) {
-        return false;
-    }
+	// 判断一个字符串是否能以数字开头解析。
+	
+	bool hasNumberPrefix(const string& s) {
+	    if (s.empty()) {
+	        return false;
+	    }
 
-    char* end = nullptr;
-    strtod(s.c_str(), &end);
-    return end != s.c_str();
-}
+    // 利用 strtod 的行为：它尝试从字符串开头解析数字，并把第二个参数（char**）
+	// 指向解析停止的位置（数字后一位）。如果 end 相比 s.c_str() 发生了移动，说明 strtod 成功
+	// 吃掉了至少一个数字字符，即字符串确实以数字开头。
+	// 例如 "10k" → end 指向 'k'，end != s.c_str() → true。
+	// 例如 "k"   → end 停在 'k' 原地不动，end == s.c_str() → false。
+	    char* end = nullptr;
+	    strtod(s.c_str(), &end);
+	    return end != s.c_str();
+	}
 
 // 解析 SPICE 常见数值后缀。
 // 例如 10k -> 10000，1u -> 1e-6，2meg -> 2e6。
@@ -114,7 +122,8 @@ double parseValue(const string& s) {
     return val;
 }
 
-// 从 tokens[first] 开始，最多取 count 个 token 作为节点名。
+//下面这几个函数用于解析网表中的元件信息，分成nodes，params，并将其存储在 Element 结构体中。
+// 从 tokens[first] 开始，取 count 个 token 作为节点名。
 // e 是可修改引用，因为要把节点 push 到 e.nodes 里。
 void appendNodes(Element& e, const vector<string>& tokens, size_t first, size_t count) {
     for (size_t i = 0; i < count && first + i < tokens.size(); i++) {
@@ -131,7 +140,7 @@ void appendParams(Element& e, const vector<string>& tokens, size_t first) {
 }
 
 // 保存原始 value token，并在它像数值时解析成 double。
-// valueText 用来保留用户写法，value 用来给后续 stamp 使用。
+// valueText 用来保留用户写法，value 用来给后续 stamp 使用，给某个element存值。
 void setValue(Element& e, const string& token) {
     e.valueText = token;
     if (hasNumberPrefix(token)) {
@@ -150,6 +159,8 @@ Element parseElementLine(const string& line, int lineNumber) {
     if (tokens.empty()) {
         return e;
     }
+
+    //获取最前面的token为name，name的第一个字符为type
 
     e.name = toUpperCopy(tokens[0]);
     e.type = e.name[0];
@@ -239,11 +250,12 @@ bool parseLogicalLine(const string& line, int lineNumber, list<Element>& circuit
     if (noComment.empty()) {
         return true;
     }
-
+    // 遇到 .END/END，说明网表结束，调用者应该停止读取。
     if (startsWithEnd(noComment)) {
         return false;
     }
 
+    //对元件行进行解析，得到Element结构体，并将其加入circuit链表中
     Element e = parseElementLine(noComment, lineNumber);
     if (!e.name.empty()) {
         circuit.push_back(e);
@@ -261,6 +273,7 @@ void parseNetlist(istream& input, list<Element>& circuit) {
     int lineNumber = 0;
 
     while (getline(input, rawLine)) {
+        //物理行数
         lineNumber++;
 
         string noComment = trim(removeComment(rawLine));
@@ -268,6 +281,7 @@ void parseNetlist(istream& input, list<Element>& circuit) {
             continue;
         }
 
+        //处理边界情况：如果有pendingLine，且当前行是.END/END，则先解析pendingLine，再返回。
         if (startsWithEnd(noComment)) {
             if (!pendingLine.empty()) {
                 parseLogicalLine(pendingLine, pendingLineNumber, circuit);
@@ -278,6 +292,7 @@ void parseNetlist(istream& input, list<Element>& circuit) {
         // SPICE 续行：以 + 开头的行拼到上一条逻辑行后面。
         if (!noComment.empty() && noComment[0] == '+') {
             if (!pendingLine.empty()) {
+                // 拼接续行时在中间加一个空格，避免 token 连在一起。
                 pendingLine += " ";
                 pendingLine += trim(noComment.substr(1));
             }
@@ -285,13 +300,16 @@ void parseNetlist(istream& input, list<Element>& circuit) {
         }
 
         // 读到新的普通行，说明上一条 pendingLine 已经完整，可以解析。
+        // 为了确保没有续行，所以是读到了下一行，确认没有后，再处理上一行（存储下来的pendingline）
         if (!pendingLine.empty()) {
+            //读到END了说明parse结束
             if (!parseLogicalLine(pendingLine, pendingLineNumber, circuit)) {
                 return;
             }
         }
 
         pendingLine = noComment;
+        //逻辑行起始的物理行号
         pendingLineNumber = lineNumber;
     }
 

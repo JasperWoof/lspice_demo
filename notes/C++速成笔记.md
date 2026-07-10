@@ -61,6 +61,112 @@ getline(input, line);
 
 意思是读取一整行文本，放进 `line`。
 
+### 2.1 `string` 常用成员函数
+
+项目代码里高频出现的函数：
+
+**大小与判空**
+
+```cpp
+string s = "R1";
+s.empty();       // false  — 字符串是否为空
+s.size();        // 2     — 字符个数（不含 '\0'）
+s.length();      // 2     — 和 size() 完全一样
+```
+
+**取首尾字符**
+
+```cpp
+string s = "resistor";
+s.front();       // 'r'   — 第一个字符
+s.back();        // 'r'   — 最后一个字符
+```
+
+`front()` 等价于 `s[0]`，`back()` 等价于 `s[s.size()-1]`。但 `front`/`back` 更直观，也不会写错下标。
+
+**取子串**
+
+```cpp
+string s = "R1 in out 1k";
+s.substr(3);     // "in out 1k"  — 从下标 3 到末尾
+s.substr(3, 2);  // "in"         — 从下标 3 开始取 2 个字符
+```
+
+在我们的 parser 里：
+- `trim` 用 `s.substr(first, last - first)` 取出去掉空白后的部分
+- 续行处理用 `noComment.substr(1)` 丢掉 `+` 号
+
+**查找**
+
+```cpp
+string s = "R1 in out 1k";
+s.find("out");            // 4     — 子串首次出现位置，没找到返回 string::npos
+s.find('R');              // 0     — 也可以找单个字符
+s.find_first_of(";$%");   // 12    — 找 ";" "$" "%" 中任意一个首次出现的位置
+```
+
+`find` vs `find_first_of`：
+- `find("ab")` — 找**连续子串** `"ab"`
+- `find_first_of("ab")` — 找 `'a'` **或** `'b'`，谁先出现就停谁
+
+**删除与裁剪**
+
+```cpp
+string s = "(v1)";
+s.erase(s.begin());     // 删除第一个字符 → s 变成 "v1)"
+s.pop_back();           // 删除最后一个字符 → s 变成 "v1"
+
+// 配合 while 循环可以去掉首尾的多个字符：
+while (s.front() == '(') {
+    s.erase(s.begin());      // 去掉开头的 '('
+}
+while (s.back() == ')') {
+    s.pop_back();            // 去掉结尾的 ')'
+}
+```
+
+`erase(begin())` 和 `pop_back()` 的区别：`erase` 可以删任意位置，`pop_back` 只删最后一个。删头用 `erase(s.begin())`，删尾用 `pop_back()`。
+
+**转 C 字符串**
+
+```cpp
+string s = "10k";
+s.c_str();   // 返回 const char*，传给 C 函数（如 strtod）
+```
+
+**清空**
+
+```cpp
+s.clear();   // s 变成空字符串 ""
+```
+
+**下标访问**
+
+```cpp
+string s = "R1";
+s[0];        // 'R'
+s[1];        // '1'
+```
+
+和 C 数组一样用 `[]`，但越界不会自动报错，要注意下标 < `size()`。
+
+### 2.2 速查表
+
+```text
+empty()     → 是否为空
+size()      → 字符个数
+front()     → 首字符
+back()      → 尾字符
+s[i]        → 第 i 个字符（不检查越界）
+substr(pos, n)  → 从 pos 取 n 个字符；n 省略则取到末尾
+find(sub)   → 子串/字符位置，找不到返回 string::npos
+find_first_of(chars) → chars 中任意字符首次出现的位置
+erase(it)   → 删除迭代器指向的字符（删头：s.erase(s.begin())）
+pop_back()  → 删除最后一个字符
+clear()     → 清空
+c_str()     → 转 const char*（传给 C 函数用）
+```
+
 ## 3. `vector`：自动变长数组
 
 C 里如果节点数量不固定，要么开大数组，要么 `malloc`：
@@ -210,6 +316,32 @@ void f(list<Element> circuit)
 ```
 
 那会复制一整份链表。函数里改的是副本，外面的链表不会变，而且很浪费。
+
+### 5.1 怎么区分 `&` 是引用还是取地址
+
+`&` 在 C++ 里有两个完全不同的用途，判断规则很简单：
+
+```text
+& 出现在类型声明里 → 引用（类型的一部分）
+& 出现在表达式里   → 取地址（运算符）
+```
+
+**引用 —— `&` 紧挨着类型：**
+
+```cpp
+int& ref = a;              // int& 是类型：「int 的引用」
+void foo(int& x) {}        // 参数声明中，int& 是类型
+vector<int>& getVec() {}   // 返回类型中，vector<int>& 是类型
+```
+
+**取地址 —— `&` 后面是变量名：**
+
+```cpp
+int* ptr = &a;             // 取 a 的地址
+strtod(s.c_str(), &end);   // 取 end 指针自己的地址
+```
+
+所以可以把引用理解为**修饰数据类型的**。`int` 是普通 int，`int&` 是 int 的引用——它们是不同的类型。而取地址 `&a` 中的 `&` 是运算符，作用在变量上，返回它的地址，和类型无关。
 
 ## 6. `const T&`：只读引用
 
@@ -867,110 +999,9 @@ RHS 和解向量:
 vector 是动态数组，list 是链表，map 是查表。
 ```
 
-## 14. 头文件 `.h`：声明和实现分开
 
-现在我们有：
 
-```cpp
-#include "parse.h"
-```
-
-`parse.h` 是头文件。它的作用是告诉别的 `.cpp` 文件：
-
-```text
-这里有哪些结构体
-这里有哪些函数可以调用
-```
-
-例如：
-
-```cpp
-void parseNetlist(std::istream& input, std::list<Element>& circuit);
-```
-
-这一行只是函数声明，意思是：
-
-```text
-有一个函数叫 parseNetlist
-它的参数长这样
-它不返回值
-```
-
-真正的函数代码仍然在 `parse.cpp` 里。
-
-所以单独测试 `mna.cpp` 时要把两个 `.cpp` 一起给编译器，并打开测试 main：
-
-```bash
-g++ -std=c++17 -Wall -Wextra -pedantic -DMNA_TEST_MAIN dc/parse.cpp dc/mna.cpp -o dc/mna.out
-```
-
-如果只编译：
-
-```bash
-g++ -DMNA_TEST_MAIN dc/mna.cpp -o dc/mna.out
-```
-
-编译器知道 `parseNetlist` 的声明，但链接时找不到它的实现。
-
-如果不加 `-DMNA_TEST_MAIN`，`mna.cpp` 里不会编译出 `main`。
-这样它就可以被后面的 `lu.cpp` 或完整 DC 主程序当作模块链接。
-
-### 14.1 头文件保护
-
-`parse.h` 里有：
-
-```cpp
-#ifndef LSPICE_PARSE_H
-#define LSPICE_PARSE_H
-
-// 内容
-
-#endif
-```
-
-这是头文件保护，防止同一个头文件被重复包含。
-
-可以读成：
-
-```text
-如果 LSPICE_PARSE_H 还没定义
-    定义它
-    读入这个头文件内容
-否则
-    跳过
-```
-
-没有它时，如果一个头文件被间接包含多次，结构体可能会被重复定义，编译会报错。
-
-### 14.2 为什么头文件里写 `std::`
-
-`parse.h` 里写：
-
-```cpp
-std::string
-std::vector<std::string>
-std::list<Element>
-```
-
-而不是：
-
-```cpp
-string
-vector<string>
-list<Element>
-```
-
-因为头文件一般不要写：
-
-```cpp
-using namespace std;
-```
-
-头文件会被很多 `.cpp` 包含。如果头文件把整个 `std` 命名空间打开，会影响所有包含它的文件，容易污染名字。
-
-所以头文件里更推荐显式写 `std::`。
-
-## 15. `#include <iosfwd>`：只做前向声明
+## 14. `#include <iosfwd>`：只做前向声明
 
 `parse.h` 里有：
 
@@ -997,7 +1028,7 @@ void parseNetlist(std::istream& input, std::list<Element>& circuit);
 #include <fstream>
 ```
 
-## 16. C++ 里的 `struct`：比 C 的 struct 多了函数
+## 15. C++ 里的 `struct`：比 C 的 struct 多了函数
 
 C 里的 `struct` 主要是“把数据成员打包”：
 
@@ -1057,7 +1088,7 @@ p.x = 1
 p.y = 2
 ```
 
-## 17. 对象、成员、`.` 和 `->`
+## 16. 对象、成员、`.` 和 `->`
 
 创建一个结构体变量，在 C++ 里通常叫创建一个对象：
 
@@ -1112,7 +1143,7 @@ cur->next
 
 因为 `cur` 是指针，所以用 `->`。
 
-## 18. 成员函数里的 `this`
+## 17. 成员函数里的 `this`
 
 成员函数执行时，C++ 会偷偷传进来一个指针，叫：
 
@@ -1191,7 +1222,7 @@ this 是当前对象的指针
 this->member 是当前对象的成员
 ```
 
-## 19. 构造函数：创建对象时自动执行的成员函数
+## 18. 构造函数：创建对象时自动执行的成员函数
 
 构造函数是一种特殊成员函数。
 
@@ -1234,7 +1265,7 @@ x = 10
 value = 10
 ```
 
-### 19.1 默认构造函数
+### 18.1 默认构造函数
 
 不带参数的构造函数叫默认构造函数：
 
@@ -1272,7 +1303,7 @@ Box b;
 
 可能就不能用了，除非你自己再写一个 `Box()`。
 
-### 19.2 构造函数可以重载
+### 18.2 构造函数可以重载
 
 C++ 允许同名函数，只要参数不同。
 
@@ -1303,7 +1334,7 @@ Box b(10);  // 调用 Box(int x)
 
 编译器根据你传了什么参数，选择对应构造函数。
 
-### 19.3 成员初始化列表
+### 18.3 成员初始化列表
 
 `mna.cpp` 里有：
 
@@ -1360,7 +1391,7 @@ SparseMatrix(int size) {
 
 但 C++ 更推荐初始化列表，因为它是“创建成员时直接初始化”。
 
-### 19.4 `vector(size, value)` 到底是什么意思
+### 18.4 `vector(size, value)` 到底是什么意思
 
 `vector` 有一种创建方式：
 
@@ -1451,9 +1482,9 @@ rowHead
 
 每个 `nullptr` 表示这一行链表现在是空的。
 
-## 20. 指针、`nullptr`、`new` 和 `delete`
+## 19. 指针、`nullptr`、`new` 和 `delete`
 
-### 20.1 `nullptr` 是空指针
+### 19.1 `nullptr` 是空指针
 
 C 里常用：
 
@@ -1488,7 +1519,7 @@ if (head == nullptr) {
 }
 ```
 
-### 20.2 `new` 创建对象
+### 19.2 `new` 创建对象
 
 在 C 里，动态申请内存常用：
 
@@ -1519,7 +1550,7 @@ entry->value = value;
 entry->next = nullptr;
 ```
 
-### 20.3 `delete` 释放对象
+### 19.3 `delete` 释放对象
 
 如果你用：
 
@@ -1555,7 +1586,7 @@ delete p;
 
 如果只 `new` 不 `delete`，程序会内存泄漏。
 
-## 21. 析构函数：对象销毁时自动执行
+## 20. 析构函数：对象销毁时自动执行
 
 析构函数也是一种特殊成员函数。
 
@@ -1597,7 +1628,7 @@ SparseMatrix 对象销毁时，自动调用 clear()
 
 对象不用时，必须把它们全部 `delete` 掉。
 
-### 21.1 `clear()` 怎么释放链表
+### 20.1 `clear()` 怎么释放链表
 
 `SparseMatrix` 里：
 
@@ -1714,7 +1745,7 @@ head = head->next; // 错，head 指向的对象已经被释放
 
 所以必须先保存旧节点、移动 head，再 delete 旧节点。
 
-## 22. C++ 自动生成的特殊成员函数
+## 21. C++ 自动生成的特殊成员函数
 
 C++ 有几类和对象生命周期有关的“特殊成员函数”。
 
@@ -1745,7 +1776,7 @@ d = a;          // 复制赋值
 
 因为编译器会默认生成一些函数。
 
-### 22.1 六类常见特殊成员函数总表
+### 21.1 六类常见特殊成员函数总表
 
 对一个类型：
 
@@ -1844,7 +1875,7 @@ a = makeT();
 
 例如离开作用域时自动调用，用来释放资源。
 
-### 22.2 现在 `SparseMatrix` 写了哪些
+### 21.2 现在 `SparseMatrix` 写了哪些
 
 `SparseMatrix` 里有：
 
@@ -1886,7 +1917,7 @@ explicit SparseMatrix(int size)
 
 不是编译器默认生成的特殊成员函数。它是我们自己写的“带 int 参数的构造函数”。
 
-### 22.3 默认构造函数 `T()`
+### 21.3 默认构造函数 `T()`
 
 默认构造函数没有参数：
 
@@ -1955,7 +1986,7 @@ SparseMatrix A;
 SparseMatrix A(12);
 ```
 
-### 22.4 复制构造函数 `T(const T& other)`
+### 21.4 复制构造函数 `T(const T& other)`
 
 这句：
 
@@ -2026,7 +2057,7 @@ SparseMatrix(const SparseMatrix& other) = delete;
 
 因为这个函数被禁止使用，参数名字没有用，所以可以省略。
 
-### 22.5 复制赋值函数 `operator=`
+### 21.5 复制赋值函数 `operator=`
 
 复制赋值函数长这样：
 
@@ -2060,7 +2091,7 @@ b = a;
 
 这时 `b` 已经存在，只是把 `a` 赋给它。
 
-### 22.6 `= delete` 是禁止使用这个函数
+### 21.6 `= delete` 是禁止使用这个函数
 
 `= delete` 是 C++ 的特殊语法。
 
@@ -2106,7 +2137,7 @@ B.rowHead[0] -> 节点1 -> 节点2
 
 最后 A 析构时 delete 这些节点，B 析构时又 delete 一遍，程序就坏了。
 
-### 22.7 `operator=` 是赋值运算符函数名
+### 21.7 `operator=` 是赋值运算符函数名
 
 这句：
 
@@ -2191,7 +2222,7 @@ SparseMatrix& operator=(const SparseMatrix&) = delete;
 禁止 B = A
 ```
 
-### 22.8 两句禁止分别管什么
+### 21.8 两句禁止分别管什么
 
 ```cpp
 SparseMatrix(const SparseMatrix&) = delete;
@@ -2217,7 +2248,7 @@ SparseMatrix B(20);
 B = A;              // 禁止
 ```
 
-### 22.9 为什么 `SparseMatrix&` 要有 `&`
+### 21.9 为什么 `SparseMatrix&` 要有 `&`
 
 在：
 
@@ -2247,7 +2278,7 @@ SparseMatrix&
 
 这个返回类型只是因为 `operator=` 的标准格式一般长这样。
 
-## 23. 运算符重载：完整加法例子
+## 22. 运算符重载：完整加法例子
 
 C++ 可以把运算符写成函数。
 
@@ -2328,56 +2359,105 @@ operator+ 通常不改自己，返回新结果
 operator= 通常改自己，返回自己引用
 ```
 
-## 24. `map` 的 `find`
+## 23. `map` 常用操作
 
-`mna.cpp` 里有：
-
-```cpp
-auto it = index.nodeToIndex.find(key);
-if (it != index.nodeToIndex.end()) {
-    return it->second;
-}
-```
-
-`map.find(key)` 会查找 key。
-
-如果找到了，返回一个迭代器，指向那一项。
-
-如果没找到，返回：
+`map<K, V>` 是一个键值表，给定 key 查找 value。
 
 ```cpp
-map.end()
-```
-
-所以判断是否找到：
-
-```cpp
-it != index.nodeToIndex.end()
-```
-
-`it->second` 是这个键值对里的 value。
-
-对于：
-
-```cpp
-map<string, int> nodeToIndex;
+map<string, int> nodeId;
 ```
 
 一项大概是：
 
 ```text
-key   = "IN"
-value = 0
+{ key: "IN", value: 0 }
 ```
 
-所以：
+### 23.1 增、查、改
 
 ```cpp
-it->first   // "IN"
-it->second  // 0
+map<string, int> m;
+
+// 插入/更新
+m["IN"] = 1;          // 若 "IN" 不存在则插入，否则覆盖
+m["OUT"] = 2;
+
+// 读取
+int id = m["IN"];     // 取 "IN" 的值，但如果不存在会插入默认值 0！
+
+// 安全查找（推荐）
+auto it = m.find("IN");
+if (it != m.end()) {      // 找到了
+    int id = it->second;  // 取值
+} else {                  // 没找到
+    ...
+}
 ```
 
-## 25. 异常：`throw runtime_error`
+用 `[]` 读取时如果 key 不存在，`map` 会**悄悄插入一个默认值**。所以不确定 key 在不在时用 `find` 更安全。
+
+### 23.2 迭代器与 pair
+
+`find` 返回一个迭代器，**不是值本身**：
+
+```cpp
+auto it = m.find("IN");
+//      ↑ 类型是 map<string,int>::iterator
+//      指向一个 pair<const string, int>
+//      即 { key: "IN", value: 1 }
+```
+
+迭代器像指针一样，通过 `it->first` 和 `it->second` 访问键值：
+
+```cpp
+it->first   // "IN"      — 键
+it->second  // 1         — 值
+```
+
+如果没找到，`find` 返回 `m.end()`——一个特殊的"尾后"迭代器，不指向任何元素。
+
+### 23.3 其他常用操作
+
+```cpp
+m.size();         // 键值对个数
+m.empty();        // 是否为空
+m.clear();        // 清空
+m.erase("IN");    // 删除 key="IN" 的项
+m.erase(it);      // 删除迭代器指向的项
+
+// 遍历
+for (const auto& pair : m) {
+    pair.first;   // key
+    pair.second;  // value
+}
+```
+
+### 23.4 为什么 `it->second` 要复制
+
+项目里常见：
+
+```cpp
+device::DiodeModelParams params = it->second;  // 复制一份
+applyDiodeInstanceParams(params, diode);       // 修改副本
+```
+
+`it->second` 是 map 里存的那个对象。如果不复制直接拿引用修改，同一个模型的所有实例都会受影响。复制保证了「模型默认值是模板，每个实例有自己的参数」。
+
+### 23.5 速查表
+
+```text
+m[k] = v     → 插入或更新 key k 的值为 v
+m[k]         → 取值（不存在会插入默认值，慎用）
+m.find(k)    → 安全查找，返回迭代器，找不到返回 m.end()
+m.size()     → 键值对个数
+m.empty()    → 是否为空
+m.clear()    → 清空
+m.erase(k)   → 删除 key 为 k 的项
+it->first    → 迭代器指向的 key
+it->second   → 迭代器指向的 value
+```
+
+## 24. 异常：`throw runtime_error`
 
 `mna.cpp` 里有：
 
@@ -2410,45 +2490,7 @@ throw runtime_error(...) 表示报错并中断当前流程。
 try/catch 用来接住错误并打印。
 ```
 
-## 26. `switch`：按类型分发
-
-`mna.cpp` 里有：
-
-```cpp
-switch (e.type) {
-    case 'R':
-        stampResistor(index, A, e);
-        return;
-    case 'I':
-        stampCurrentSource(index, b, e);
-        return;
-    default:
-        cerr << "暂不支持" << endl;
-        return;
-}
-```
-
-`switch` 是 C 里也有的语法，适合按一个字符或整数分类。
-
-这里 `e.type` 是：
-
-```text
-R / I / V / C / L / E / G / F / H ...
-```
-
-所以用 `switch` 比一串 `if else` 更清楚。
-
-注意这里每个 `case` 最后用了：
-
-```cpp
-return;
-```
-
-所以不会继续落到下一个 case。
-
-如果没有 `return` 或 `break`，C/C++ 的 `switch` 会继续执行下一个 case，这叫 fallthrough。
-
-## 27. 输出格式：`setw` 和 `setprecision`
+## 25. 输出格式：`setw` 和 `setprecision`
 
 `mna.cpp` 打印矩阵时用了：
 
@@ -2477,7 +2519,7 @@ cout << setw(12) << "V(IN)";
 
 这些只影响打印格式，不影响矩阵里的真实数值。
 
-## 28. `static_cast<int>(...)`：显式类型转换
+## 26. `static_cast<int>(...)`：显式类型转换
 
 `mna.cpp` 里有：
 

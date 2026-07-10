@@ -4,17 +4,30 @@
 #include <list>
 #include <vector>
 
-#include "../../linear/src/mna.h"
+#include "mna.h"
 #include "nonlinear_parse.h"
 
+// nonlinear_mna.h
+//
+// 这一层负责“某一轮 Newton 迭代”的 MNA 生成：
+//   1. 先 stamp 线性元件。
+//   2. 用当前解 x 计算 diode/MOS companion model。
+//   3. 把 companion model 作为线性等效元件 stamp 到 A、b。
+
 struct NonlinearMnaOptions {
+    // 器件模型计算温度，单位 K。
     double temperature = 300.0;
 };
 
+// 从当前解向量 x 中取节点电压。
+// 地节点返回 0。非地节点通过 CircuitIndex 查找 V(node) 的下标。
 double valueAtNode(const CircuitIndex& index,
                    const std::vector<double>& x,
                    const std::string& nodeName);
 
+// 将一只 diode 在当前 x 下线性化，然后 stamp：
+//   gd  -> p/m 之间的等效电导
+//   ieq -> p -> m 的等效电流源
 void stampDiodeCompanion(const CircuitIndex& index,
                          SparseMatrix& A,
                          std::vector<double>& b,
@@ -23,6 +36,10 @@ void stampDiodeCompanion(const CircuitIndex& index,
                          const std::vector<double>& x,
                          double temperature);
 
+// 将一只 MOS1 在当前 x 下线性化，然后按伴随模型里的等效元件逐个 stamp：
+//   gbd/gbs + ceqbd/ceqbs: bulk PN 结
+//   gds + cdreq: channel 输出电导和等效电流源
+//   gm/gmb: gate/body 控制的受控电流源
 void stampMos1Companion(const CircuitIndex& index,
                         SparseMatrix& A,
                         std::vector<double>& b,
@@ -31,6 +48,8 @@ void stampMos1Companion(const CircuitIndex& index,
                         const std::vector<double>& x,
                         double temperature);
 
+// 遍历网表，只处理 D/M 非线性器件。
+// 线性元件不在这里 stamp，它们已经由 stampLinearCircuit 处理。
 void stampNonlinearCompanions(const std::list<Element>& circuit,
                               const CircuitIndex& index,
                               SparseMatrix& A,
@@ -39,6 +58,11 @@ void stampNonlinearCompanions(const std::list<Element>& circuit,
                               const std::vector<double>& x,
                               const NonlinearMnaOptions& options = {});
 
+// 生成某一轮 Newton 使用的线性方程：
+//
+//     A(x_old) * x_new = b(x_old)
+//
+// index 在整个 nonlinear solve 中固定；每一轮只重新生成 A 和 b。
 MnaSystem generateNonlinearMnaForIteration(const std::list<Element>& circuit,
                                            const CircuitIndex& index,
                                            const NonlinearModelLibrary& models,

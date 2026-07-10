@@ -47,6 +47,7 @@ DenseMatrix zeroMatrix(int n) {
     return DenseMatrix(n, vector<double>(n, 0.0));
 }
 
+//默认顺序
 vector<int> identityPermutation(int n) {
     vector<int> permutation(n, 0);
     for (int i = 0; i < n; i++) {
@@ -55,6 +56,7 @@ vector<int> identityPermutation(int n) {
     return permutation;
 }
 
+// 交换行后，原来的向量 b 也要跟着换顺序。
 vector<double> applyRowPermutation(const vector<double>& b, const vector<int>& rowPermutation) {
     int n = static_cast<int>(rowPermutation.size());
     checkVectorSize(b, n, "b");
@@ -66,6 +68,7 @@ vector<double> applyRowPermutation(const vector<double>& b, const vector<int>& r
     return permuted;
 }
 
+// 交换列会使得输入x交换顺序
 vector<double> restoreColumnPermutation(const vector<double>& z, const vector<int>& colPermutation) {
     int n = static_cast<int>(colPermutation.size());
     checkVectorSize(z, n, "z");
@@ -80,6 +83,81 @@ vector<double> restoreColumnPermutation(const vector<double>& z, const vector<in
 void checkPivot(double pivot, const string& message) {
     if (fabs(pivot) < kPivotTolerance) {
         throw runtime_error(message);
+    }
+}
+
+// 行 pivot：交换工作矩阵的两行，并同步 L 中已完成的列。
+//
+// 每一步 Doolittle/Crout/Gauss 消元都维护着一个块 LU 等式：
+//
+//     P * A = [L11  0] [U11  U12]
+//             [L21  I] [0     S ]
+//
+// 当在剩余矩阵 S 中做行交换 R 时，块等式要求 L21 也必须同步做同样的行交换：
+//
+//     S  → R * S
+//     L21 → R * L21
+//
+// 否则左下块乘积 X*U11 不等于真实的 R*L21*U11，块等式被破坏。
+//
+// L21 是 L 中已经算完的前 completedColumns 列（当前消元步 k 之前的所有列）。
+// 第 k 列及之后的列要么正在算、要么还没算，不能动——动了会破坏 L 的单位下三角结构。
+// 所以这里只交换 L[a][j] <-> L[b][j] 对 j = 0 .. completedColumns-1。
+void swapRowsForPivoting(DenseMatrix& work,
+                         DenseMatrix& L,
+                         vector<int>& rowPermutation,
+                         int a,
+                         int b,
+                         int completedColumns) {
+    if (a == b) {
+        return;
+    }
+    
+    swap(work[a], work[b]);
+    swap(rowPermutation[a], rowPermutation[b]);
+
+    for (int j = 0; j < completedColumns; j++) {
+        swap(L[a][j], L[b][j]);
+    }
+}
+
+// 列 pivot：交换工作矩阵的两列，并同步 U 中已完成的行。
+//
+// 做行列双 pivot 时，块等式扩展为：
+//
+//     P * A * Q = [L11  0] [U11  U12]
+//                 [L21  I] [0     S ]
+//
+// 当在剩余矩阵 S 中做列交换 C 时，已算完的 U12 块也要同步换列：
+//
+//     S   → S * C
+//     U12 → U12 * C
+//
+// 否则右上块乘积 L11*U12 中的列顺序和新 S 的列顺序不一致。
+//
+// U12 是 U 中已经算完的前 completedRows 行（通常是当前消元步 k 之前的所有行）。
+// 第 k 行及之后还没有算，不需要同步。
+// computedRows 为 nullptr 表示没有已完成的 U 行（例如 Gauss 只做行 pivot）。
+void swapColumnsForPivoting(DenseMatrix& work,
+                            vector<int>& colPermutation,
+                            int a,
+                            int b,
+                            DenseMatrix* computedRows = nullptr,
+                            int completedRows = 0) {
+    if (a == b) {
+        return;
+    }
+
+    int n = matrixSize(work);
+    for (int i = 0; i < n; i++) {
+        swap(work[i][a], work[i][b]);
+    }
+    swap(colPermutation[a], colPermutation[b]);
+
+    if (computedRows != nullptr) {
+        for (int i = 0; i < completedRows; i++) {
+            swap((*computedRows)[i][a], (*computedRows)[i][b]);
+        }
     }
 }
 
@@ -207,14 +285,9 @@ LuFactorization decomposeGaussRowPivoting(const DenseMatrix& A) {
         checkPivot(U[pivotRow][k], "Gauss row pivoting 找不到可用主元");
 
         if (pivotRow != k) {
-            swap(U[pivotRow], U[k]);
-            swap(rowPermutation[pivotRow], rowPermutation[k]);
-
             // 如果已经完成了前 k 列的消元，那么 L 的这些列也跟着行交换。
             // 只交换 0..k-1 列，不能交换 L 的整行，否则会破坏 L 的单位下三角结构。
-            for (int j = 0; j < k; j++) {
-                swap(L[pivotRow][j], L[k][j]);
-            }
+            swapRowsForPivoting(U, L, rowPermutation, pivotRow, k, k);
             rowSwapCount++;
         }
 
@@ -270,20 +343,12 @@ LuFactorization decomposeDoolittleDiagonalPivoting(const DenseMatrix& A) {
                    "Doolittle diagonal pivoting 找不到可用对角主元");
 
         if (pivotIndex != k) {
-            swap(U[pivotIndex], U[k]);
-            swap(rowPermutation[pivotIndex], rowPermutation[k]);
-
             // 已经算完的 L 的前 k 列代表已完成的消元历史。
             // 行交换以后，这些历史乘子也要跟着对应方程移动。
-            for (int j = 0; j < k; j++) {
-                swap(L[pivotIndex][j], L[k][j]);
-            }
+            swapRowsForPivoting(U, L, rowPermutation, pivotIndex, k, k);
             rowSwapCount++;
 
-            for (int i = 0; i < n; i++) {
-                swap(U[i][pivotIndex], U[i][k]);
-            }
-            swap(colPermutation[pivotIndex], colPermutation[k]);
+            swapColumnsForPivoting(U, colPermutation, pivotIndex, k);
             colSwapCount++;
         }
 
@@ -344,26 +409,14 @@ LuFactorization decomposeCroutDiagonalPivoting(const DenseMatrix& A) {
                    "Crout diagonal pivoting 找不到可用对角主元");
 
         if (pivotIndex != k) {
-            swap(M[pivotIndex], M[k]);
-            swap(rowPermutation[pivotIndex], rowPermutation[k]);
-
             // 已经算完的 L 的前 k 列代表旧的消元历史。
             // 行交换以后，这些历史乘子也必须跟着方程移动。
-            for (int j = 0; j < k; j++) {
-                swap(L[pivotIndex][j], L[k][j]);
-            }
+            swapRowsForPivoting(M, L, rowPermutation, pivotIndex, k, k);
             rowSwapCount++;
-
-            for (int i = 0; i < n; i++) {
-                swap(M[i][pivotIndex], M[i][k]);
-            }
-            swap(colPermutation[pivotIndex], colPermutation[k]);
 
             // 已经算完的 U 的前 k 行里，可能有第 k 列和 pivotIndex 列的系数。
             // 换列以后，这些旧系数也要跟着未知量顺序移动。
-            for (int i = 0; i < k; i++) {
-                swap(U[i][pivotIndex], U[i][k]);
-            }
+            swapColumnsForPivoting(M, colPermutation, pivotIndex, k, &U, k);
             colSwapCount++;
         }
 

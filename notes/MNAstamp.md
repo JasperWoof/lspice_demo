@@ -170,6 +170,33 @@ $$
 b_{row} \mathrel{+}= value
 $$
 
+### 1.3 电流控制源的控制电流约定
+
+CCCS（F 源）和 CCVS（H 源）需要一条支路的电流作为控制量。MNA 只能直接使用已经是未知量的支路电流——即独立电压源（V）、VCVS（E）、CCVS（H）、电感（L，DC 下按 0V 源处理）自身引入的支路电流变量。
+
+因此写网表时遵循以下约定：
+
+```text
+如果控制支路本身已经有电流未知量（例如该支路是一个电压源 V1）：
+    → 直接用该电压源的电流作为控制量。
+
+如果控制支路没有电流未知量（例如该支路是一根导线或电阻）：
+    → 在该支路串联一个 0V 电压源 Vmeas，用 I(Vmeas) 作为控制量。
+```
+
+SPICE 网表示例：
+
+```spice
+* 情况一：控制电流来自已有电压源
+F1 out 0 Vsense 10       ; Vsense 是独立电压源，I(Vsense) 已是 MNA 变量
+
+* 情况二：控制电流来自普通支路，需插入 0V 检测源
+Vsense a b 0             ; 0V 电压源串在目标支路上，充当电流探头
+H1 out 0 Vsense 100      ; 用 I(Vsense) 作为控制电流
+```
+
+在代码中，`F` 和 `H` 元件的 `controlName` 字段存放的就是这个电压源的名字（如 `"Vsense"`），stamp 时通过 `lookupBranchIndex` 找到对应的支路电流下标 `kx`。
+
 ## 2. SPICE 里到底用哪种动态 stamp
 
 电容、电感没有唯一一套永远通用的 stamp，要看分析类型。
@@ -231,6 +258,27 @@ $$
 
 $$
 A_{p,p}\mathrel{+}=g
+$$
+
+矩阵模板：
+
+$$
+\begin{array}{c|cc|c}
+ & v_p & v_m & RHS\\
+\hline
+v_p & +g & -g & \\
+v_m & -g & +g & 
+\end{array}
+$$
+
+接地方案（p 接电阻，m 接地）：
+
+$$
+\begin{array}{c|c|c}
+ & v_p & RHS\\
+\hline
+v_p & +g & 
+\end{array}
 $$
 
 ## 4. 独立电流源 I
@@ -836,43 +884,7 @@ v_m & -G_{\text{eq}} & +G_{\text{eq}} & +I_{\text{hist}}
 \end{array}
 $$
 
-## 13. 第一版 lspice 的实现选择
-
-第一阶段只做纯线性 DC：
-
-```text
-必须实现：
-R, I, V
-
-建议一起实现：
-VCCS, VCVS, CCCS, CCVS
-
-动态元件 DC 处理：
-C: open，不 stamp
-L: short，用 0V 电压源 stamp
-```
-
-暂时不要把电容、电感的 transient companion model 混进 DC solver。它们属于 transient 分析。
-
-第二阶段做 AC：
-
-```text
-C: Y = jωC
-L: Y = 1/(jωL)
-R: Y = 1/R
-受控源沿用线性 stamp
-```
-
-第三阶段做 transient：
-
-```text
-先用 BE companion model
-再加 TR companion model
-每个时间步只更新 G_eq 和 I_hist
-矩阵结构不变
-```
-
-## 14. 快速总表
+## 13. 快速总表
 
 | 元件 | DC OP | AC | TRAN 推荐 |
 | --- | --- | --- | --- |

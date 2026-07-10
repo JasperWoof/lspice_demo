@@ -2,19 +2,21 @@
 
 #include <stdexcept>
 
-#include "../../../device/diode_model.h"
-#include "../../../device/mos1_model.h"
+#include "../../device/diode_model.h"
+#include "../../device/mos1_model.h"
 
 using namespace std;
 
 namespace {
 
+// 这个目前存在是因为伴随模型用的是level1的，内部没有节点。后续用更高级的模型时，会删除或修改这个函数。
 void checkSolutionSize(const CircuitIndex& index, const vector<double>& x) {
     if (x.size() != index.variableNames.size()) {
         throw runtime_error("当前迭代解向量长度和 MNA index 不一致");
     }
 }
 
+// 方便后面二极管打stamp
 void stampTwoTerminalConductance(SparseMatrix& A, int p, int m, double g) {
     addToMatrix(A, p, p, g);
     addToMatrix(A, p, m, -g);
@@ -27,8 +29,21 @@ void stampCurrentSource(vector<double>& b, int p, int m, double current) {
     addToRhs(b, m, current);
 }
 
+void stampControlledCurrentSource(SparseMatrix& A,
+                                  int p,
+                                  int m,
+                                  int cp,
+                                  int cm,
+                                  double gain) {
+    addToMatrix(A, p, cp, gain);
+    addToMatrix(A, p, cm, -gain);
+    addToMatrix(A, m, cp, -gain);
+    addToMatrix(A, m, cm, gain);
+}
+
 } // namespace
 
+//找到当前迭代下某个节点名的电压值
 double valueAtNode(const CircuitIndex& index,
                    const vector<double>& x,
                    const string& nodeName) {
@@ -39,6 +54,7 @@ double valueAtNode(const CircuitIndex& index,
     }
     return x[node];
 }
+
 
 void stampDiodeCompanion(const CircuitIndex& index,
                          SparseMatrix& A,
@@ -90,95 +106,34 @@ void stampMos1Companion(const CircuitIndex& index,
     device::Mos1Linearization lin =
         device::linearizeMos1(vd, vg, vs, vb, params, temperature);
 
-    // Mos1Linearization 里和 DC companion stamp 直接相关的量。
-    //
-    // 命名约定提醒：
-    // ngspice 的 MOS1 代码里，很多 `c...` 前缀表示 current，例如
-    // cbs/cbd/cdrain/cdreq/ceqbs，而不是 capacitance。电容相关量通常
-    // 叫 cap...、gc...、q...。为了避免在本文件里把 current 和 capacitor
-    // 看混，下面 stamp RHS 时会先建立 iEq... 语义别名。
-    //
-    //   lin.mode:
-    //     +1 表示 normal mode，外部 drain 是有效 drain。
-    //     -1 表示 reverse mode，外部 source/drain 在沟道公式中互换。
-    //
-    //   lin.gds:
-    //     channel current 对 vds 的偏导，形成 drain-source 小信号电导。
-    //
-    //   lin.gm:
-    //     channel current 对 vgs 或 vgd 的偏导，形成 gate 控制电流源。
-    //
-    //   lin.gmb:
-    //     channel current 对 bulk-source 或 bulk-drain 电压的偏导，
-    //     形成 body effect 控制电流源。
-    //
-    //   lin.gbs / lin.gbd:
-    //     bulk-source / bulk-drain PN 结的小信号电导。
-    //
-    //   lin.ceqbs / lin.ceqbd:
-    //     bulk-source / bulk-drain PN 结 companion model 的等效电流源。
-    //
-    //   lin.cdreq:
-    //     channel current companion model 的等效电流源。
-    //
-    // 注意：这里没有 ceqgs/gcgs、ceqgd/gcgd、ceqgb/gcgb。
-    // 这些是 gate-source/gate-drain/gate-bulk 电容在 transient/AC 中
-    // 通过电荷积分产生的等效导纳和等效电流源。DC operating point 中
-    // MOS gate 绝缘，没有直流 gate current，所以这些项为 0。
-    int xnrm = lin.mode >= 0 ? 1 : 0;
-    int xrev = lin.mode >= 0 ? 0 : 1;
-    double gmSign = static_cast<double>(xnrm - xrev);
+    // bulk-drain PN 结伴随模型：gbd 电导 + ceqbd 电流源，方向 bulk -> drain。
+    stampTwoTerminalConductance(A, bulk, d, lin.gbd);
+    stampCurrentSource(b, bulk, d, lin.ceqbd);
 
-    const double iEqBulkSource = lin.ceqbs;
-    const double iEqBulkDrain = lin.ceqbd;
-    const double iEqChannel = lin.cdreq;
+    // bulk-source PN 结伴随模型：gbs 电导 + ceqbs 电流源，方向 bulk -> source。
+    stampTwoTerminalConductance(A, bulk, s, lin.gbs);
+    stampCurrentSource(b, bulk, s, lin.ceqbs);
 
-    // RHS：DC 下只有 bulk PN 结和 channel 的等效独立电流源。
-    //
-    // ngspice MOS1load 完整形式是：
-    //
-    //   b(g)    += -type * (ceqgs + ceqgb + ceqgd)
-    //   b(bulk) += -(ceqbs + ceqbd - type * ceqgb)
-    //   b(d)    +=  ceqbd - cdreq + type * ceqgd
-    //   b(s)    +=  cdreq + ceqbs + type * ceqgs
-    //
-    // DC operating point 中 gate 电容项为 0：
-    //
-    //   ceqgs = ceqgd = ceqgb = 0
-    //
-    // 所以化简成下面三行，gate 行没有 RHS 贡献。
-    addToRhs(b, bulk, -(iEqBulkSource + iEqBulkDrain));
-    addToRhs(b, d, iEqBulkDrain - iEqChannel);
-    addToRhs(b, s, iEqChannel + iEqBulkSource);
+    // channel 输出电导：gds 接在 drain-source 之间。
+    stampTwoTerminalConductance(A, d, s, lin.gds);
 
-    // 对角导纳项：节点自身的导纳贡献。
-    //
-    // 完整 MOS1load 还会在这些位置加 gcgs/gcgd/gcgb。DC 下这些
-    // gate 电容导纳为 0，所以只剩 gds/gm/gmb/gbs/gbd。
-    addToMatrix(A, bulk, bulk, lin.gbd + lin.gbs);
-    addToMatrix(A, d, d,
-                lin.gds + lin.gbd + xrev * (lin.gm + lin.gmb));
-    addToMatrix(A, s, s,
-                lin.gds + lin.gbs + xnrm * (lin.gm + lin.gmb));
+    // channel 伴随模型的等效电流源：cdreq 方向 drain -> source。
+    // 这里的 cdreq 是 ngspice MOS1 的 current 名字。
+    stampCurrentSource(b, d, s, lin.cdreq);
 
-    // 体-漏、体-源 交叉导纳。
-    addToMatrix(A, bulk, d, -lin.gbd);
-    addToMatrix(A, bulk, s, -lin.gbs);
+    if (lin.mode >= 0) {
+        // normal mode：gm 受控电流源，输出 drain -> source，控制 Vgate - Vsource。
+        stampControlledCurrentSource(A, d, s, g, s, lin.gm);
 
-    // 漏端：与栅、体、源的耦合导纳。
-    //
-    // normal mode 时 gm/gmb 从 gate/body 控制 drain->source 电流；
-    // reverse mode 时有效 drain/source 反过来，所以 gmSign 会变成 -1。
-    addToMatrix(A, d, g, gmSign * lin.gm);
-    addToMatrix(A, d, bulk, -lin.gbd + gmSign * lin.gmb);
-    addToMatrix(A, d, s,
-                -lin.gds - xnrm * (lin.gm + lin.gmb));
+        // normal mode：gmb 受控电流源，输出 drain -> source，控制 Vbulk - Vsource。
+        stampControlledCurrentSource(A, d, s, bulk, s, lin.gmb);
+    } else {
+        // reverse mode：gm 受控电流源，输出 source -> drain，控制 Vgate - Vdrain。
+        stampControlledCurrentSource(A, s, d, g, d, lin.gm);
 
-    // 源端：与栅、体、漏的耦合导纳。
-    addToMatrix(A, s, g, -gmSign * lin.gm);
-    addToMatrix(A, s, bulk, -lin.gbs - gmSign * lin.gmb);
-    addToMatrix(A, s, d,
-                -lin.gds - xrev * (lin.gm + lin.gmb));
+        // reverse mode：gmb 受控电流源，输出 source -> drain，控制 Vbulk - Vdrain。
+        stampControlledCurrentSource(A, s, d, bulk, d, lin.gmb);
+    }
 }
 
 void stampNonlinearCompanions(const list<Element>& circuit,
@@ -199,6 +154,8 @@ void stampNonlinearCompanions(const list<Element>& circuit,
     }
 }
 
+
+//每次迭代就调用这个生成MNA
 MnaSystem generateNonlinearMnaForIteration(const list<Element>& circuit,
                                            const CircuitIndex& index,
                                            const NonlinearModelLibrary& models,

@@ -1,0 +1,17 @@
+
+--- Nonlinear DC solution ---
+converged: yes
+iterations: 0
+max_update/tol: 0
+       V(IN) = 5
+      V(OUT) = 0
+     V(GOUT) = -10
+     V(EOUT) = 15
+    V(SENSE) = 0
+     V(FOUT) = -40
+     V(HOUT) = 8
+       I(V1) = -0.005
+       I(E1) = -0.015
+   I(VSENSE) = 0.004
+       I(H1) = -0.008
+       I(L1) = 0.004

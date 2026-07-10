@@ -40,25 +40,12 @@ void checkLinearDcCircuit(const list<Element>& circuit) {
     }
 }
 
-DenseMatrix sparseToDense(const SparseMatrix& A) {
-    DenseMatrix dense(A.n, vector<double>(A.n, 0.0));
-
-    for (int row = 0; row < A.n; row++) {
-        MatrixEntry* cur = A.rowHead[row];
-        while (cur != nullptr) {
-            dense[row][cur->col] = cur->value;
-            cur = cur->next;
-        }
-    }
-
-    return dense;
-}
-
-vector<double> solveLinearDc(const list<Element>& circuit, MnaSystem& system) {
+vector<double> solveLinearDc(const list<Element>& circuit, MnaSystem& system,
+                             DenseMatrix& denseA) {
     checkLinearDcCircuit(circuit);
     system = generateMNA(circuit);
 
-    DenseMatrix denseA = sparseToDense(system.A);
+    denseA = sparseToDense(system.A);
     return solveByGaussRowPivoting(denseA, system.b);
 }
 
@@ -89,10 +76,11 @@ int main(int argc, char* argv[]) {
         }
 
         MnaSystem system(CircuitIndex{});
-        vector<double> x = solveLinearDc(circuit, system);
+        DenseMatrix denseA;
+        vector<double> x = solveLinearDc(circuit, system, denseA);
 
         printVariableOrder(system.index);
-        printDenseMna(system.A, system.b, system.index.variableNames);
+        printDenseMna(denseA, system.b, system.index.variableNames);
         printSolution(system, x);
     } catch (const exception& ex) {
         cerr << "linear_solver 失败: " << ex.what() << endl;

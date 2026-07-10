@@ -1,0 +1,16 @@
+# Build artifacts
+*.out
+*.o
+*.so
+*.a
+bin/
+
+# Local reference PDFs are too large for normal GitHub pushes.
+books/
+
+# Editor temp files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

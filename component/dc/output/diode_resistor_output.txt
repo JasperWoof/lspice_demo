@@ -1,0 +1,29 @@
+iter   1  max_update/tol = 998003.99
+         voltage step scale = 0.25
+iter   2  max_update/tol = 978264.57
+         voltage step scale = 0.33333333
+iter   3  max_update/tol = 917686.36
+         voltage step scale = 0.5
+iter   4  max_update/tol = 484751.75
+iter   5  max_update/tol = 28184.063
+iter   6  max_update/tol = 28999.115
+iter   7  max_update/tol = 29858.521
+iter   8  max_update/tol = 30758.437
+iter   9  max_update/tol = 31680.029
+iter  10  max_update/tol = 32560.84
+iter  11  max_update/tol = 33215.124
+iter  12  max_update/tol = 33126.313
+iter  13  max_update/tol = 31007.516
+iter  14  max_update/tol = 24491.102
+iter  15  max_update/tol = 12685.185
+iter  16  max_update/tol = 2607.903
+iter  17  max_update/tol = 90.005696
+iter  18  max_update/tol = 0.1021334
+
+--- Nonlinear DC solution ---
+converged: yes
+iterations: 18
+max_update/tol: 0.1021334
+      V(VDD) = 2
+      V(OUT) = 0.6623121713
+       I(V1) = -0.001337687829
