@@ -324,7 +324,8 @@ void stampCcvs(const CircuitIndex& index, SparseMatrix& A, const Element& e) {
 // D/M 这类非线性器件不在这里直接 stamp；nonlinear_mna.cpp 会在每轮
 // Newton 迭代中把它们线性化成 companion model 后再 stamp。
 void stampLinearElement(const CircuitIndex& index, SparseMatrix& A,
-                        vector<double>& b, const Element& e) {
+                        vector<double>& b, const Element& e,
+                        double sourceScale) {
     switch (e.type) {
         case '.':
             return;
@@ -332,10 +333,15 @@ void stampLinearElement(const CircuitIndex& index, SparseMatrix& A,
             stampResistor(index, A, e);
             return;
         case 'I':
-            stampCurrentSource(index, b, e);
+            {
+                Element scaled = e;
+                // 值乘上 sourceScale，方便 source stepping 时缩放电流源。
+                scaled.value *= sourceScale;
+                stampCurrentSource(index, b, scaled);
+            }
             return;
         case 'V':
-            stampVoltageLikeSource(index, A, b, e, e.value);
+            stampVoltageLikeSource(index, A, b, e, e.value * sourceScale);
             return;
         case 'C':
             return; // DC 下电容开路
@@ -365,9 +371,10 @@ void stampLinearElement(const CircuitIndex& index, SparseMatrix& A,
 
 // 只 stamp 线性元件（非线性迭代时复用）。
 void stampLinearCircuit(const list<Element>& circuit, const CircuitIndex& index,
-                        SparseMatrix& A, vector<double>& b) {
+                        SparseMatrix& A, vector<double>& b,
+                        double sourceScale) {
     for (const Element& e : circuit) {
-        stampLinearElement(index, A, b, e);
+        stampLinearElement(index, A, b, e, sourceScale);
     }
 }
 

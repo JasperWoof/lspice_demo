@@ -17,6 +17,12 @@
 struct NonlinearMnaOptions {
     // 器件模型计算温度，单位 K。
     double temperature = 300.0;
+
+    // Source stepping 对独立 V/I 源的缩放；其他线性元件不缩放。
+    double sourceScale = 1.0;
+
+    // >= 0 时覆盖 diode/MOS PN junction 的 gmin；< 0 使用模型自身参数。
+    double junctionGminOverride = -1.0;
 };
 
 // 从当前解向量 x 中取节点电压。

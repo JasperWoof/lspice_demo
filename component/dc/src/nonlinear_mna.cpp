@@ -146,9 +146,15 @@ void stampNonlinearCompanions(const list<Element>& circuit,
     for (const Element& e : circuit) {
         if (e.type == 'D') {
             device::DiodeModelParams params = diodeParamsForInstance(e, models);
+            if (options.junctionGminOverride >= 0.0) {
+                params.gmin = options.junctionGminOverride;
+            }
             stampDiodeCompanion(index, A, b, e, params, x, options.temperature);
         } else if (e.type == 'M') {
             device::Mos1ModelParams params = mos1ParamsForInstance(e, models);
+            if (options.junctionGminOverride >= 0.0) {
+                params.gmin = options.junctionGminOverride;
+            }
             stampMos1Companion(index, A, b, e, params, x, options.temperature);
         }
     }
@@ -164,7 +170,8 @@ MnaSystem generateNonlinearMnaForIteration(const list<Element>& circuit,
     checkSolutionSize(index, x);
 
     MnaSystem system(index);
-    stampLinearCircuit(circuit, system.index, system.A, system.b);
+    stampLinearCircuit(circuit, system.index, system.A, system.b,
+                       options.sourceScale);
     stampNonlinearCompanions(circuit, system.index, system.A, system.b,
                              models, x, options);
     return system;

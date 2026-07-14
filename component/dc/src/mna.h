@@ -153,9 +153,11 @@ void stampVcvs(const CircuitIndex& index, SparseMatrix& A, const Element& e);
 void stampCccs(const CircuitIndex& index, SparseMatrix& A, const Element& e);
 void stampCcvs(const CircuitIndex& index, SparseMatrix& A, const Element& e);
 void stampLinearElement(const CircuitIndex& index, SparseMatrix& A,
-                        std::vector<double>& b, const Element& e);
+                        std::vector<double>& b, const Element& e,
+                        double sourceScale = 1.0);
 void stampLinearCircuit(const std::list<Element>& circuit, const CircuitIndex& index,
-                        SparseMatrix& A, std::vector<double>& b);
+                        SparseMatrix& A, std::vector<double>& b,
+                        double sourceScale = 1.0);
 
 // 生成纯线性 DC MNA。
 // 对于含 D/M 的电路，linear_solver 会先拒绝；nonlinear_solver 会调用
