@@ -1,0 +1,49 @@
+[junction gmin=1.000e-03] iter   1  max_update/tol = 999600.16  residual_l2 = 0.0013670165
+[junction gmin=1.000e-03] iter   2  max_update/tol = 993943.08  residual_l2 = 0.00012340586
+[junction gmin=1.000e-03] iter   3  max_update/tol = 92838.255  residual_l2 = 8.7646241e-07
+[junction gmin=1.000e-03] iter   4  max_update/tol = 618.49349  residual_l2 = 5.2432414e-11
+[junction gmin=1.000e-03] iter   5  max_update/tol = 0.046022095  residual_l2 = 7.6220647e-18
+[junction gmin=5.000e-06] iter   1  max_update/tol = 471423.51  residual_l2 = 0.0023803186
+         Armijo alpha = 0.25
+[junction gmin=5.000e-06] iter   2  max_update/tol = 935947.65  residual_l2 = 0.00021022025
+[junction gmin=5.000e-06] iter   3  max_update/tol = 248440.61  residual_l2 = 2.536057e-05
+[junction gmin=5.000e-06] iter   4  max_update/tol = 38604.454  residual_l2 = 1.3385444e-06
+[junction gmin=5.000e-06] iter   5  max_update/tol = 2240.5877  residual_l2 = 4.5604828e-09
+[junction gmin=5.000e-06] iter   6  max_update/tol = 7.6128498  residual_l2 = 5.2617468e-14
+[junction gmin=5.000e-06] iter   7  max_update/tol = 8.7849857e-05  residual_l2 = 1.4585189e-18
+[junction gmin=2.500e-08] iter   1  max_update/tol = 320872.07  residual_l2 = 5.1989393e-06
+[junction gmin=2.500e-08] iter   2  max_update/tol = 2010.4045  residual_l2 = 3.8422138e-08
+[junction gmin=2.500e-08] iter   3  max_update/tol = 13.471946  residual_l2 = 1.9236261e-12
+[junction gmin=2.500e-08] iter   4  max_update/tol = 0.00054933317  residual_l2 = 1.2400794e-18
+[junction gmin=1.250e-10] iter   1  max_update/tol = 2417.2464  residual_l2 = 1.0525151e-10
+[junction gmin=1.250e-10] iter   2  max_update/tol = 0.040841765  residual_l2 = 1.5880578e-17
+[junction gmin=1.000e-12] iter   1  max_update/tol = 12.08037  residual_l2 = 2.6130832e-15
+[junction gmin=1.000e-12] iter   2  max_update/tol = 1.0142372e-06  residual_l2 = 1.4060053e-18
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: junction gmin stepping
+iterations: 20
+max_update/tol: 1.0142372e-06
+residual_l2: 1.4060053e-18
+      V(VDD) = 2.5
+      V(INP) = 0.9
+      V(INN) = 0.9
+      V(VBN) = 1.25
+     V(VBP1) = 1.45
+     V(VBP2) = 1.75
+    V(TAILG) = 0.65
+     V(TAIL) = 0.2535906031
+     V(MIDP) = 0.5902725578
+     V(OUTP) = 2.405453246
+     V(MIDN) = 0.5902725578
+     V(OUTN) = 2.405453246
+    V(PCASP) = 2.437774582
+    V(PCASN) = 2.437774582
+      I(VDD) = -8.041174444e-05
+     I(VINP) = 0
+     I(VINN) = 0
+      I(VBN) = 0
+     I(VBP1) = 0
+     I(VBP2) = 0
+   I(VTAILG) = 0

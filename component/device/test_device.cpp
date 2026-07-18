@@ -1,4 +1,5 @@
 #include <iostream>
+#include "bjt_model.h"
 #include "diode_model.h"
 #include "mos1_model.h"
 
@@ -32,5 +33,19 @@ int main() {
               << " gbs=" << mlin.gbs
               << " gbd=" << mlin.gbd
               << " ieq=" << mlin.ieq << "\n";
+
+    device::BjtModelParams bjtmod;
+    bjtmod.type = 1;
+    bjtmod.is = 1e-16;
+    bjtmod.af = 0.99;
+    bjtmod.ar = 0.5;
+    bjtmod.n = 38.78;
+
+    auto blin = device::linearizeBjt(0.2, 0.7, 0.0, bjtmod);
+    std::cout << "BJT: ic=" << blin.ic
+              << " ib=" << blin.ib
+              << " ie=" << blin.ie
+              << " vbe=" << blin.vbe
+              << " vbc=" << blin.vbc << "\n";
     return 0;
 }

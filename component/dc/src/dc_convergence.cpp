@@ -4,6 +4,7 @@
 #include <cmath>
 #include <iomanip>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 
 #include "lu.h"
@@ -15,6 +16,21 @@ namespace {
 bool isVoltageUnknown(const string& variableName) {
     return variableName.size() >= 2 && variableName[0] == 'V' &&
            variableName[1] == '(';
+}
+
+string formatScientific(double value) {
+    ostringstream out;
+    out << scientific << setprecision(3) << value;
+    return out.str();
+}
+
+bool isFiniteVector(const vector<double>& values) {
+    for (double value : values) {
+        if (!isfinite(value)) {
+            return false;
+        }
+    }
+    return true;
 }
 
 double toleranceForVariable(const string& variableName,
@@ -123,6 +139,7 @@ void accumulateResult(DcConvergenceResult& total,
                       const DcConvergenceResult& attempt) {
     total.iterations += attempt.iterations;
     total.maxUpdate = attempt.maxUpdate;
+    total.residualNorm = attempt.residualNorm;
     total.solution = attempt.solution;
     total.errorMessage = attempt.errorMessage;
 }
@@ -153,6 +170,11 @@ DcConvergenceResult solveNewtonAttempt(const DcConvergenceProblem& problem,
                 problem.circuit, problem.index, problem.models, x, mnaOptions);
             DenseMatrix denseA = sparseToDense(system.A);
             vector<double> candidate = solveByGaussRowPivoting(denseA, system.b);
+            if (!isFiniteVector(candidate)) {
+                result.solution = x;
+                result.errorMessage = "Newton 解向量出现非有限值";
+                return result;
+            }
 
             double updateScale = 1.0;
             vector<double> next = candidate;
@@ -177,9 +199,17 @@ DcConvergenceResult solveNewtonAttempt(const DcConvergenceProblem& problem,
                         next[i] = x[i] +
                                   updateScale * (candidate[i] - x[i]);
                     }
+                    if (!isFiniteVector(next)) {
+                        updateScale *= backtrackingFactor;
+                        continue;
+                    }
 
                     double phiTrial = meritFunction(
                         problem, next, options, sourceScale, junctionGmin);
+                    if (!isfinite(phiTrial)) {
+                        updateScale *= backtrackingFactor;
+                        continue;
+                    }
                     // Armijo条件: phi(next) <= phi(x) + c * alpha * directionalDerivative
                     double armijoBound =
                         phiOld + options.armijoCoefficient *
@@ -198,12 +228,25 @@ DcConvergenceResult solveNewtonAttempt(const DcConvergenceProblem& problem,
                     return result;
                 }
             }
+            if (!isFiniteVector(next)) {
+                result.solution = x;
+                result.errorMessage = "Newton 更新后解向量出现非有限值";
+                return result;
+            }
             double updateRatio = maxNormalizedUpdate(problem.index, x, next, options);
+            double nextResidualNorm = residualNorm(problem, next, options,
+                                                   sourceScale, junctionGmin);
+            if (!isfinite(updateRatio)) {
+                result.solution = x;
+                result.errorMessage = "Newton 更新量出现非有限值";
+                return result;
+            }
 
             if (options.printIterations) {
                 cout << "[" << strategy << "] iter " << setw(3) << iter
                      << "  max_update/tol = " << setprecision(8)
-                     << updateRatio << endl;
+                     << updateRatio
+                     << "  residual_l2 = " << nextResidualNorm << endl;
                 if (damped && updateScale < 1.0) {
                     cout << "         Armijo alpha = "
                          << setprecision(8) << updateScale << endl;
@@ -213,6 +256,7 @@ DcConvergenceResult solveNewtonAttempt(const DcConvergenceProblem& problem,
 
             result.iterations = iter;
             result.maxUpdate = updateRatio;
+            result.residualNorm = nextResidualNorm;
             result.solution = next;
 
             if (updateRatio <= 1.0) {
@@ -267,13 +311,20 @@ DcConvergenceResult solveSourceStepping(const DcConvergenceProblem& problem,
         if (attempt.converged) {
             x = attempt.solution;
             lambda = trialLambda;
-            step = min(1.0 - lambda,  //防止超过剩余距离
-                       step * max(1.0, options.sourceStepGrowth));
             if (lambda >= 1.0) {
                 result.converged = true;
                 result.solution = x;
                 return result;
             }
+
+            double nextStep = step;
+            int growthIterationLimit =
+                max(1, options.sourceStepGrowthIterationLimit);
+            if (attempt.iterations <= growthIterationLimit) {
+                nextStep *= max(1.0, options.sourceStepGrowth);
+            }
+            step = min(1.0 - lambda,  //防止超过剩余距离
+                       max(options.sourceStepMin, nextStep));
         } else {
             step *= 0.5;
             if (step < options.sourceStepMin) {
@@ -308,7 +359,7 @@ DcConvergenceResult solveJunctionGminStepping(
     while (true) {
         DcConvergenceResult attempt = solveNewtonAttempt(
             problem, x, options, true, 1.0, gmin,
-            "junction gmin=" + to_string(gmin));
+            "junction gmin=" + formatScientific(gmin));
         accumulateResult(result, attempt);
 
         if (!attempt.converged) {

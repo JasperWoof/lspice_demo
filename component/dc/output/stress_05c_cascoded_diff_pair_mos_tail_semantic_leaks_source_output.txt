@@ -1,0 +1,49 @@
+[source stepping lambda=0] iter   1  max_update/tol = 0  residual_l2 = 0
+[source stepping lambda=0.100000] iter   1  max_update/tol = 996015.94  residual_l2 = 2.1295569e-13
+[source stepping lambda=0.100000] iter   2  max_update/tol = 78817.91  residual_l2 = 7.9192064e-20
+[source stepping lambda=0.100000] iter   3  max_update/tol = 0.055281119  residual_l2 = 1.8873022e-26
+[source stepping lambda=1.000000] iter   1  max_update/tol = 899640.14  residual_l2 = 0.0012763649
+[source stepping lambda=1.000000] iter   2  max_update/tol = 999574.72  residual_l2 = 0.00015886014
+         Armijo alpha = 0.125
+[source stepping lambda=1.000000] iter   3  max_update/tol = 547075.89  residual_l2 = 0.00014889457
+         Armijo alpha = 0.0625
+[source stepping lambda=1.000000] iter   4  max_update/tol = 566191.6  residual_l2 = 0.00013070514
+         Armijo alpha = 0.03125
+[source stepping lambda=1.000000] iter   5  max_update/tol = 654905.74  residual_l2 = 0.00012661267
+         Armijo alpha = 0.03125
+[source stepping lambda=1.000000] iter   6  max_update/tol = 459613.5  residual_l2 = 0.00012562304
+         Armijo alpha = 0.0078125
+[source stepping lambda=1.000000] iter   7  max_update/tol = 421941.31  residual_l2 = 9.2943185e-05
+         Armijo alpha = 0.00390625
+[source stepping lambda=1.000000] iter   8  max_update/tol = 752214.37  residual_l2 = 9.1249893e-06
+[source stepping lambda=1.000000] iter   9  max_update/tol = 12670.723  residual_l2 = 1.5687901e-07
+[source stepping lambda=1.000000] iter  10  max_update/tol = 278.25062  residual_l2 = 7.3995191e-11
+[source stepping lambda=1.000000] iter  11  max_update/tol = 0.13410464  residual_l2 = 1.7050154e-17
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: source stepping
+iterations: 15
+max_update/tol: 0.13410464
+residual_l2: 1.7050154e-17
+      V(VDD) = 2.5
+      V(INP) = 0.9
+      V(INN) = 0.9
+      V(VBN) = 1.25
+     V(VBP1) = 1.45
+     V(VBP2) = 1.75
+    V(TAILG) = 0.65
+     V(TAIL) = 0.2535917551
+     V(MIDP) = 0.590272984
+     V(OUTP) = 2.405453904
+     V(MIDN) = 0.590272984
+     V(OUTN) = 2.405453904
+    V(PCASP) = 2.437775042
+    V(PCASN) = 2.437775042
+      I(VDD) = -8.041134202e-05
+     I(VINP) = 0
+     I(VINN) = 0
+      I(VBN) = 0
+     I(VBP1) = 0
+     I(VBP2) = 0
+   I(VTAILG) = -3.964082449e-10

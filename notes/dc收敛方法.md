@@ -805,29 +805,50 @@ for lambda in [0.0, 0.1, 0.2, ..., 1.0]:
 ```text
 x = 0
 lambda = 0
-delta = 0.1
+delta = sourceStepInitial = 0.1
 
 while lambda < 1:
     trialLambda = min(1, lambda + delta)
 
     用 x 作为初值求 F(x, trialLambda)=0
+    当前代码里这里仍然调用 Damped NR
 
     if 收敛:
         x = 解
         lambda = trialLambda
-        delta = min(delta * 1.5, maxDelta)
+
+        if 这一轮 Damped NR 迭代次数 <= sourceStepGrowthIterationLimit:
+            delta = delta * sourceStepGrowth
+        else:
+            delta = delta
+
+        delta = min(1 - lambda, max(sourceStepMin, delta))
     else:
         delta = delta / 2
-        if delta < minDelta:
+        if delta < sourceStepMin:
             source stepping 失败
 ```
 
 这个自适应版本更像真实 solver：
 
 ```text
-走得顺，就加快；
-走不动，就缩小 lambda 步长。
+走得顺，也就是当前 lambda 子问题的 NR 迭代次数少，就加快；
+能收敛但 NR 迭代次数多，说明这一段已经比较吃力，就先不放大步长；
+走不动，也就是当前 lambda 子问题不收敛，就缩小 lambda 步长。
 ```
+
+对应当前代码，几个默认参数是：
+
+```text
+sourceStepInitial = 0.1
+sourceStepGrowth = 10.0
+sourceStepMin = 1e-3
+sourceStepGrowthIterationLimit = 10
+```
+
+所以如果 `lambda = 0.1` 这一轮在 10 次以内收敛，下一步 `delta` 会从 `0.1` 放大到 `1.0`，再被剩余距离裁剪成 `0.9`，也就是直接尝试 `lambda = 1.0`。
+
+这里的判断标准不是残差下降了多少，也不是曲线几何形状，而是把 **NR 迭代次数** 当成当前 continuation 路径是否好走的粗略指标。
 
 ### 3.4 哪些源要 scale
 

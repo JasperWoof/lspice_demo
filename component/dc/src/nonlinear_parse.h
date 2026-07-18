@@ -5,6 +5,7 @@
 #include <map>
 #include <string>
 
+#include "../../device/bjt_model.h"
 #include "../../device/diode_model.h"
 #include "../../device/mos1_model.h"
 #include "parse.h"
@@ -18,12 +19,13 @@
 // .MODEL 语句生成的模型库。
 // key 使用模型名的大写形式，例如 "DMOD"、"NM"。
 struct NonlinearModelLibrary {
+    std::map<std::string, device::BjtModelParams> bjtModels;
     std::map<std::string, device::DiodeModelParams> diodeModels;
     std::map<std::string, device::Mos1ModelParams> mos1Models;
 };
 
 // 扫描整个网表，收集 .MODEL 语句。
-// 目前支持 D/DIODE、NMOS、PMOS、MOS/MOS1。
+// 目前支持 D/DIODE、NPN/PNP、NMOS、PMOS、MOS/MOS1。
 NonlinearModelLibrary buildNonlinearModelLibrary(const std::list<Element>& circuit);
 
 // 根据器件实例找到对应模型，并叠加实例参数。
@@ -34,6 +36,8 @@ NonlinearModelLibrary buildNonlinearModelLibrary(const std::list<Element>& circu
 // 返回值是“这一只实例最终使用的参数”，不会修改模型库里的默认模型。
 device::DiodeModelParams diodeParamsForInstance(const Element& diode,
                                                 const NonlinearModelLibrary& models);
+device::BjtModelParams bjtParamsForInstance(const Element& bjt,
+                                            const NonlinearModelLibrary& models);
 device::Mos1ModelParams mos1ParamsForInstance(const Element& mos,
                                               const NonlinearModelLibrary& models);
 

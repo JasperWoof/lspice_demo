@@ -83,6 +83,42 @@ void applyDiodeParams(device::DiodeModelParams& model,
     }
 }
 
+// SFU homotopy examples use a simple Ebers-Moll BJT model with
+// IS/AF/AR/N. Here N is the inverse thermal-voltage coefficient
+// used directly in exp(N*Vbe), not the diode ideality factor.
+void applyBjtParams(device::BjtModelParams& model,
+                    const map<string, string>& params) {
+    if (hasParam(params, "TYPE")) {
+        string type = toUpperCopy(params.at("TYPE"));
+        if (type == "PNP" || type == "P") {
+            model.type = -1;
+        } else if (type == "NPN" || type == "N") {
+            model.type = 1;
+        }
+    }
+    if (hasParam(params, "IS")) {
+        model.is = paramValue(params, "IS");
+    }
+    if (hasParam(params, "AF")) {
+        model.af = paramValue(params, "AF");
+    }
+    if (hasParam(params, "ALPHA_F")) {
+        model.af = paramValue(params, "ALPHA_F");
+    }
+    if (hasParam(params, "AR")) {
+        model.ar = paramValue(params, "AR");
+    }
+    if (hasParam(params, "ALPHA_R")) {
+        model.ar = paramValue(params, "ALPHA_R");
+    }
+    if (hasParam(params, "N")) {
+        model.n = paramValue(params, "N");
+    }
+    if (hasParam(params, "GMIN")) {
+        model.gmin = paramValue(params, "GMIN");
+    }
+}
+
 // MOSFET level1model解析
 void applyMosParams(device::Mos1ModelParams& model,
                     const map<string, string>& params) {
@@ -160,6 +196,26 @@ void applyDiodeInstanceParams(device::DiodeModelParams& model,
     model.is *= area;
 }
 
+void applyBjtInstanceParams(device::BjtModelParams& model,
+                            const Element& bjt) {
+    map<string, string> params = collectNamedParams(bjt.params, 0);
+    applyBjtParams(model, params);
+
+    double area = 1.0;
+    if (hasParam(params, "AREA")) {
+        area = paramValue(params, "AREA");
+    } else if (!bjt.params.empty()) {
+        string first = cleanToken(bjt.params.front());
+        if (first.find('=') == string::npos && !first.empty()) {
+            area = parseValue(first);
+        }
+    }
+    if (hasParam(params, "M")) {
+        area *= paramValue(params, "M");
+    }
+    model.is *= area;
+}
+
 void applyMosInstanceParams(device::Mos1ModelParams& model,
                             const Element& mos) {
     map<string, string> params = collectNamedParams(mos.params, 0);
@@ -194,6 +250,17 @@ NonlinearModelLibrary buildNonlinearModelLibrary(const list<Element>& circuit) {
             device::DiodeModelParams model;
             applyDiodeParams(model, params);
             library.diodeModels[modelName] = model;
+        } else if (modelType == "NPN" || modelType == "PNP" ||
+                   modelType == "BJT") {
+            // 建立简单 Ebers-Moll BJT 模型参数。
+            device::BjtModelParams model;
+            if (modelType == "PNP") {
+                model.type = -1;
+            } else {
+                model.type = 1;
+            }
+            applyBjtParams(model, params);
+            library.bjtModels[modelName] = model;
         } else if (modelType == "NMOS" || modelType == "PMOS" ||
                    modelType == "MOS" || modelType == "MOS1") {
             //建立起MOSFET模型参数
@@ -225,6 +292,19 @@ device::DiodeModelParams diodeParamsForInstance(const Element& diode,
     device::DiodeModelParams params = it->second;
     //考虑实例的缩放，例如面积和倍数因子，并将其应用到原来的模型参数上，得到最终的实例参数
     applyDiodeInstanceParams(params, diode);
+    return params;
+}
+
+device::BjtModelParams bjtParamsForInstance(const Element& bjt,
+                                            const NonlinearModelLibrary& models) {
+    string modelName = toUpperCopy(bjt.modelName);
+    auto it = models.bjtModels.find(modelName);
+    if (it == models.bjtModels.end()) {
+        throw runtime_error(bjt.name + " 引用了未定义的 BJT 模型: " + bjt.modelName);
+    }
+
+    device::BjtModelParams params = it->second;
+    applyBjtInstanceParams(params, bjt);
     return params;
 }
 

@@ -1,15 +1,12 @@
-# Homotopy 学习笔记：按 Yamamura 1999 论文推导
+# Homotopy 学习笔记
 
-这份笔记的目标不是把 homotopy 相关概念都罗列一遍，而是跟着论文
+这份笔记的目标是跟着论文
 **A Fixed-Point Homotopy Method for Solving Modified Nodal Equations**
 的思路，把作者为什么这样构造算法、为什么这样能保证收敛理出一条完整链条。
 
 论文要解决的问题可以压缩成一句话：
+标准 FP homotopy 在 SPICE 的 MN 方程上不保证收敛；把 A的电压源电流块改成负号后，可以证明全局收敛。
 
-$$
-\text{标准 FP homotopy 在 SPICE 的 MN 方程上不保证收敛；把 }A
-\text{ 的电压源电流块改成负号后，可以证明全局收敛。}
-$$
 
 这里的关键不是“homotopy 是什么”，而是：
 
@@ -51,9 +48,9 @@ $$
 
 其中 \(t=0\) 是容易问题，\(t=1\) 是原问题。算法从已知的 \((x^0,0)\) 出发，沿解曲线走到 \(t=1\)。
 
-但是论文不是泛泛讲 homotopy。它关心的是 SPICE 实际使用的 **modified nodal equation，MN 方程**。标准 fixed-point homotopy 是 HOMPACK 的默认形式，但作者指出它对 MN 方程不保证全局收敛，实际中也会失败。
-
 ## 2. 先把电路写成 MN 方程
+
+(这里的MN方程写法真的很'Modified' NA，就是把NA最讨厌的电压源单独拿出来说）
 
 论文假设电路由广义 VCCS 和独立源组成。很多 DC 半导体器件模型都可以放进广义 VCCS：
 
@@ -1391,7 +1388,7 @@ $$
 
 ## 9. 附录证明的逻辑骨架
 
-**（这部分我尝试努力去学了，但是真的感觉现在看不懂，虽然大致的框架有了一点印象，但也只停留于印象。这部分我先保留AI生成的东西，之后时不时回过来看看能不能看明白）**
+**（这部分我尝试努力去学了，但是真的感觉现在看不懂，虽然大致的框架有了一点印象，但也只停留于印象。这部分我先保留AI生成的东西，之后时不时回过来看看能不能看明白。事实上也说明我懂的数学太少了，后面要多补数学证明的这种基本功。我感觉自己觉得没理解homotopy的主要原因还是section9和10的部分没看懂，没理解）**
 
 证明目标仍然是第 5 节的第 3 条。也就是证明存在 \(r>0\)，使得：
 
@@ -2135,212 +2132,14 @@ $$
 
 这并不等于“一条曲线能找到所有解”。它只能找到这条连通曲线穿过 \(t=1\) 的那些解。不同初值 \(x^0\) 可能进入不同曲线分支。
 
-## 12. 落到实现：修改后的 MN homotopy
+这个多解和稳定/不稳定交替的区别，在 `dc_lab_analysis.md` 里有更具体的电路例子。比如 Schmitt trigger 的三个 DC 解里，solution #1 和 solution #3 是两个稳定分支，中间的 solution #2 是不稳定/亚稳平衡点。看代码输出时再回头读这里，会更容易理解为什么 homotopy 不只是“找到一个数学根”，还要关心这条曲线在 \(t=1\) 上穿过的是稳定分支还是不稳定分支。
 
-如果后面要在自己的 DC solver 里实现这篇论文的基本算法，直接从 MN 形式开始即可。需要构造：
+## 12. 实现算法看 arclength
 
-$$
-h(x,t)=
-\begin{bmatrix}
-h_g(v,i,t)\\
-h_E(v,i,t)
-\end{bmatrix},
-\qquad
-x=
-\begin{bmatrix}
-v\\
-i
-\end{bmatrix}.
-$$
+这篇 homotopy 笔记到这里先收住。论文核心是 modified FP homotopy 为什么要这样构造、为什么电压源电流块要取负号、为什么曲线有界并到达 \(t=1\)，以及稳定解符号判据。
 
-其中：
-
-$$
-h_g(v,i,t)
-=t\left[D_gg(D_g^Tv)+D_Ei+J\right]
-+(1-t)(v-v^0),
-$$
-
-$$
-h_E(v,i,t)
-=t(D_E^Tv-E)
--(1-t)(i-i^0).
-$$
-
-设支路电压为：
-
-$$
-v_b=D_g^Tv,
-$$
-
-器件小信号电导矩阵为：
-
-$$
-G_b(v_b)=\frac{\partial g(v_b)}{\partial v_b},
-$$
-
-则对 \(x=[v;i]\) 的 Jacobian 块为：
-
-$$
-\frac{\partial h_g}{\partial v}
-=tD_gG_b(v_b)D_g^T+(1-t)1_N,
-$$
-
-$$
-\frac{\partial h_g}{\partial i}
-=tD_E,
-$$
-
-$$
-\frac{\partial h_E}{\partial v}
-=tD_E^T,
-$$
-
-$$
-\frac{\partial h_E}{\partial i}
-=-(1-t)1_M.
-$$
-
-对 homotopy 参数 \(t\) 的导数为：
-
-$$
-\frac{\partial h_g}{\partial t}
-=D_gg(D_g^Tv)+D_Ei+J-(v-v^0),
-$$
-
-$$
-\frac{\partial h_E}{\partial t}
-=D_E^Tv-E+(i-i^0).
-$$
-
-这些块就是曲线跟踪时需要 stamp 的内容。
-
-## 13. 曲线跟踪算法
-
-论文数值实验使用 modified spherical method。理解和实现时，也可以先用常见 predictor-corrector / arclength 框架。
-
-令：
-
-$$
-z=
-\begin{bmatrix}
-x\\
-t
-\end{bmatrix}.
-$$
-
-当前点 \(z_k=(x_k,t_k)\) 满足：
-
-$$
-h(z_k)=0.
-$$
-
-### 13.1 求切向量
-
-沿解曲线 \(z=z(s)\) 有：
-
-$$
-h(z(s))=0.
-$$
-
-对 \(s\) 求导：
-
-$$
-h_x\frac{dx}{ds}+h_t\frac{dt}{ds}=0.
-$$
-
-因此切向量 \(q=[q_x,q_t]^T\) 满足：
-
-$$
-\begin{bmatrix}
-h_x&h_t
-\end{bmatrix}q=0.
-$$
-
-再加一个归一化或方向条件，例如：
-
-$$
-q_{\mathrm{old}}^Tq=1.
-$$
-
-于是求解：
-
-$$
-\begin{bmatrix}
-h_x&h_t\\
-q_{\mathrm{old}}^T
-\end{bmatrix}
-\begin{bmatrix}
-q_x\\
-q_t
-\end{bmatrix}
-=
-\begin{bmatrix}
-0\\
-1
-\end{bmatrix}.
-$$
-
-### 13.2 Predictor
-
-用步长 \(\Delta s\) 沿切向量预测：
-
-$$
-\tilde z_{k+1}=z_k+\Delta s\,q_k.
-$$
-
-### 13.3 Corrector
-
-用超平面约束把预测点拉回曲线：
-
-$$
-q_k^T(z-\tilde z_{k+1})=0.
-$$
-
-校正阶段解增广方程：
-
-$$
-\begin{cases}
-h(z)=0,\\
-q_k^T(z-\tilde z_{k+1})=0.
-\end{cases}
-$$
-
-这个方程有 \(n+1\) 个未知量和 \(n+1\) 个方程，可以用 Newton 解。
-
-流程是：
+具体实现算法，包括切向量、predictor、corrector、超平面校正、方向检查、步长控制等，统一看：
 
 ```text
-z0=(x0,0)
-    ↓
-求切向量 q0
-    ↓
-predictor 得到 z~
-    ↓
-corrector 解 h(z)=0 + 超平面约束
-    ↓
-得到 zk+1
-    ↓
-重复直到曲线穿过 t=1
+notes/arclength学习笔记.md
 ```
-
-注意：不能只做 \(t=0,0.1,0.2,\ldots,1\) 的简单参数扫描，因为解曲线可能折返。在折返点附近 \(dt/ds=0\)，甚至 \(t\) 会暂时减小。弧长或球面类方法的意义就是允许 \(t\) 不是单调参数。
-
-## 14. 读完这篇论文应该抓住的主线
-
-这篇论文可以按下面这条线复述：
-
-```text
-1. DC operating point 要解 MN 方程 f(x)=0。
-2. 普通 Newton 依赖初值，FP homotopy 有全局收敛潜力。
-3. 标准 FP homotopy A=diag(I_N,I_M) 对 MN 方程不保证收敛。
-4. MN 方程里 i 是独立电压源支路电流，结构上不同于节点电压 v。
-5. 作者把 A 改成 diag(I_N,-I_M)。
-6. 为了证明，把 MN 方程变换到等价的 fundamental MC 方程。
-7. 在 MC 坐标下，利用 Lipschitz + uniform passivity 证明解曲线在 t<1 时有界。
-8. FP homotopy 的起点唯一和不回头性质已知成立，因此有界性推出曲线必到 t=1。
-9. 由于 det A=(-1)^M，首次到达 t=1 的解满足 Γ(x*)>0，因此高概率是稳定工作点。
-10. 实现时构造修改后的 h(x,t)，再用曲线跟踪算法走到 t=1。
-```
-
-这就是作者的完整逻辑链。它比“homotopy 是把简单问题变成困难问题”更具体：这篇论文真正的贡献，是发现 MN 方程中电压源电流变量需要在 FP homotopy 的辅助线性项里换一个符号，并且这个符号让全局收敛证明闭合。

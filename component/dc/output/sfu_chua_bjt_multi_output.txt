@@ -1,0 +1,28 @@
+
+--- Nonlinear DC multi-solution ---
+completed: yes
+strategy: homotopy arclength multi-solution
+iterations: 1158
+accepted_steps: 500
+solutions: 1
+message: homotopy 多解追踪达到最大 arclength 步数
+
+solution #1  residual_l2 = 1.5416998e-16  arclength = 44.710062  step = 226
+       V(N1) = 1.771841522
+       V(N2) = -8.228158478
+      V(N11) = 0.8933802174
+       V(N3) = -1.106619783
+      V(N13) = 12
+      V(N14) = 12
+       V(N4) = 1.464494586
+       V(N5) = 1.464494586
+       V(N6) = 0.3688703579
+       V(N8) = 1.388124159
+       V(N9) = 1.388124159
+       V(N7) = 0.3688703579
+      V(N10) = 10.4580412
+      V(N12) = 10.69333532
+       I(V1) = -0.0007121538696
+       I(V2) = 0.0003266651701
+     I(VCC1) = -0.003019366053
+     I(VCC2) = -0.002960542524

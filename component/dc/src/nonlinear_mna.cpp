@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 
+#include "../../device/bjt_model.h"
 #include "../../device/diode_model.h"
 #include "../../device/mos1_model.h"
 
@@ -82,6 +83,56 @@ void stampDiodeCompanion(const CircuitIndex& index,
     stampCurrentSource(b, p, m, lin.ieq);
 }
 
+void stampBjtCompanion(const CircuitIndex& index,
+                       SparseMatrix& A,
+                       vector<double>& b,
+                       const Element& bjt,
+                       const device::BjtModelParams& params,
+                       const vector<double>& x,
+                       double temperature) {
+    if (bjt.nodes.size() < 3) {
+        throw runtime_error(bjt.name + " 缺少 BJT 节点");
+    }
+
+    int c = nodeOf(index, bjt, 0);
+    int base = nodeOf(index, bjt, 1);
+    int e = nodeOf(index, bjt, 2);
+
+    double vc = valueAtNode(index, x, bjt.nodes[0]);
+    double vb = valueAtNode(index, x, bjt.nodes[1]);
+    double ve = valueAtNode(index, x, bjt.nodes[2]);
+
+    device::BjtLinearization lin =
+        device::linearizeBjt(vc, vb, ve, params, temperature);
+
+    int rows[3] = {c, base, e};
+    int cols[3] = {c, base, e};
+    double voltages[3] = {vc, vb, ve};
+    double currents[3] = {lin.ic, lin.ib, lin.ie};
+
+    // BJT companion model is stamped as the direct Taylor form:
+    //
+    //     F(v_new) ~= J(v0) * v_new + F(v0) - J(v0) * v0
+    //
+    // MNA stores equations as A*x = b, so the residual A*x-b equals F.
+    // Therefore:
+    //
+    //     A += J(v0)
+    //     b += J(v0) * v0 - F(v0)
+    //
+    // This is equivalent to the usual companion-source construction, but for
+    // a three-terminal Ebers-Moll device it keeps the Ic/Ib/Ie signs explicit.
+    for (int row = 0; row < 3; row++) {
+        double jx = 0.0;
+        for (int col = 0; col < 3; col++) {
+            double value = lin.jacobian[row][col];
+            addToMatrix(A, rows[row], cols[col], value);
+            jx += value * voltages[col];
+        }
+        addToRhs(b, rows[row], jx - currents[row]);
+    }
+}
+
 void stampMos1Companion(const CircuitIndex& index,
                         SparseMatrix& A,
                         vector<double>& b,
@@ -150,6 +201,9 @@ void stampNonlinearCompanions(const list<Element>& circuit,
                 params.gmin = options.junctionGminOverride;
             }
             stampDiodeCompanion(index, A, b, e, params, x, options.temperature);
+        } else if (e.type == 'Q') {
+            device::BjtModelParams params = bjtParamsForInstance(e, models);
+            stampBjtCompanion(index, A, b, e, params, x, options.temperature);
         } else if (e.type == 'M') {
             device::Mos1ModelParams params = mos1ParamsForInstance(e, models);
             if (options.junctionGminOverride >= 0.0) {
@@ -175,4 +229,24 @@ MnaSystem generateNonlinearMnaForIteration(const list<Element>& circuit,
     stampNonlinearCompanions(circuit, system.index, system.A, system.b,
                              models, x, options);
     return system;
+}
+
+// 计算 MNA 残差向量 r = Ax - b
+vector<double> computeMnaResidual(const MnaSystem& system,
+                                  const vector<double>& x) {
+    if (x.size() != system.b.size()) {
+        throw runtime_error("计算 MNA 残差时解向量长度不一致");
+    }
+
+    vector<double> residual(system.b.size(), 0.0);
+    for (int row = 0; row < system.A.n; row++) {
+        double lhs = 0.0;
+        for (MatrixEntry* entry = system.A.rowHead[row];
+             entry != nullptr; entry = entry->next) {
+            lhs += entry->value * x[static_cast<size_t>(entry->col)];
+        }
+        residual[static_cast<size_t>(row)] =
+            lhs - system.b[static_cast<size_t>(row)];
+    }
+    return residual;
 }

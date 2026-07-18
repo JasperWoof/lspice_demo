@@ -1,0 +1,35 @@
+[junction gmin=1.000e-03] iter   1  max_update/tol = 999167.36  residual_l2 = 0.00028932086
+[junction gmin=1.000e-03] iter   2  max_update/tol = 966265.28  residual_l2 = 6.0387628e-06
+[junction gmin=1.000e-03] iter   3  max_update/tol = 24652.015  residual_l2 = 8.7938142e-09
+[junction gmin=1.000e-03] iter   4  max_update/tol = 28.784893  residual_l2 = 4.9505848e-15
+[junction gmin=1.000e-03] iter   5  max_update/tol = 2.067489e-05  residual_l2 = 3.0304372e-20
+[junction gmin=5.000e-06] iter   1  max_update/tol = 890502.12  residual_l2 = 6.2847966e-05
+[junction gmin=5.000e-06] iter   2  max_update/tol = 630287.17  residual_l2 = 4.733025e-05
+[junction gmin=5.000e-06] iter   3  max_update/tol = 447170.23  residual_l2 = 3.5785509e-05
+         Armijo alpha = 0.0625
+[junction gmin=5.000e-06] iter   4  max_update/tol = 116332.24  residual_l2 = 3.9118424e-06
+[junction gmin=5.000e-06] iter   5  max_update/tol = 16010.063  residual_l2 = 7.62188e-08
+[junction gmin=5.000e-06] iter   6  max_update/tol = 324.48369  residual_l2 = 3.1312801e-11
+[junction gmin=5.000e-06] iter   7  max_update/tol = 0.13341652  residual_l2 = 5.4049952e-18
+[junction gmin=2.500e-08] iter   1  max_update/tol = 199140.47  residual_l2 = 9.4007226e-08
+[junction gmin=2.500e-08] iter   2  max_update/tol = 419.62784  residual_l2 = 5.4269564e-11
+[junction gmin=2.500e-08] iter   3  max_update/tol = 0.24252751  residual_l2 = 1.8131235e-17
+[junction gmin=1.250e-10] iter   1  max_update/tol = 1302.0027  residual_l2 = 2.6836111e-12
+[junction gmin=1.250e-10] iter   2  max_update/tol = 0.011995995  residual_l2 = 6.0608744e-20
+[junction gmin=1.000e-12] iter   1  max_update/tol = 6.5003804  residual_l2 = 6.6679113e-17
+[junction gmin=1.000e-12] iter   2  max_update/tol = 2.979291e-07  residual_l2 = 8.1315163e-20
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: junction gmin stepping
+iterations: 19
+max_update/tol: 2.979291e-07
+residual_l2: 8.1315163e-20
+      V(VDD) = 1.2
+       V(G1) = 0.62
+       V(G2) = 0.95
+      V(OUT) = 0.9692570641
+      V(MID) = 0.297676352
+      I(VDD) = -2.884286699e-05
+      I(VG1) = 0
+      I(VG2) = 0

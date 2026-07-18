@@ -1,0 +1,23 @@
+[source stepping lambda=0] iter   1  max_update/tol = 0  residual_l2 = 0
+[source stepping lambda=0.100000] iter   1  max_update/tol = 999500.25  residual_l2 = 7.6363453e-13
+[source stepping lambda=0.100000] iter   2  max_update/tol = 0.76363399  residual_l2 = 7.0395853e-20
+[source stepping lambda=1.000000] iter   1  max_update/tol = 529287.23  residual_l2 = 15.75
+         Armijo alpha = 0.125
+[source stepping lambda=1.000000] iter   2  max_update/tol = 188023.78  residual_l2 = 14.765625
+         Armijo alpha = 0.0625
+[source stepping lambda=1.000000] iter   3  max_update/tol = 80997.353  residual_l2 = 14.3042
+         Armijo alpha = 0.03125
+[source stepping lambda=1.000000] iter   4  max_update/tol = 999859.87  residual_l2 = 0.00061413878
+[source stepping lambda=1.000000] iter   5  max_update/tol = 357.78308  residual_l2 = 2.359494e-05
+[source stepping lambda=1.000000] iter   6  max_update/tol = 14.879237  residual_l2 = 3.8637089e-08
+[source stepping lambda=1.000000] iter   7  max_update/tol = 0.024445365  residual_l2 = 1.0391688e-13
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: source stepping
+iterations: 10
+max_update/tol: 0.024445365
+residual_l2: 1.0391688e-13
+      V(VDD) = 20
+      V(OUT) = 5.705634323
+       I(V1) = -0.007147182839

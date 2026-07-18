@@ -1,0 +1,48 @@
+[NR] iter   1  max_update/tol = 999600.16  residual_l2 = 0.0012733648
+[NR] iter   2  max_update/tol = 999897.8  residual_l2 = inf
+[NR] iter   3  max_update/tol = 1985623.4  residual_l2 = inf
+[damped NR] iter   1  max_update/tol = 999600.16  residual_l2 = 0.0012733648
+[damped NR] iter   2  max_update/tol = 999183.02  residual_l2 = 0.00015131633
+         Armijo alpha = 0.125
+[damped NR] iter   3  max_update/tol = 547198.93  residual_l2 = 0.00014182752
+         Armijo alpha = 0.0625
+[damped NR] iter   4  max_update/tol = 566472.82  residual_l2 = 0.00012465851
+         Armijo alpha = 0.03125
+[damped NR] iter   5  max_update/tol = 657057.44  residual_l2 = 0.00012075641
+         Armijo alpha = 0.03125
+[damped NR] iter   6  max_update/tol = 464016.76  residual_l2 = 0.00011981262
+         Armijo alpha = 0.0078125
+[damped NR] iter   7  max_update/tol = 429483.24  residual_l2 = 8.5075394e-05
+         Armijo alpha = 0.00390625
+[damped NR] iter   8  max_update/tol = 752376.6  residual_l2 = 9.0616807e-06
+[damped NR] iter   9  max_update/tol = 12193.579  residual_l2 = 1.4796905e-07
+[damped NR] iter  10  max_update/tol = 257.78718  residual_l2 = 6.3642306e-11
+[damped NR] iter  11  max_update/tol = 0.11512328  residual_l2 = 1.3458963e-17
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: damped NR
+iterations: 11
+max_update/tol: 0.11512328
+residual_l2: 1.3458963e-17
+      V(VDD) = 2.5
+      V(INP) = 0.9
+      V(INN) = 0.9
+      V(VBN) = 1.25
+     V(VBP1) = 1.45
+     V(VBP2) = 1.75
+    V(TAILG) = 0.65
+     V(TAIL) = 0.2535917551
+     V(MIDP) = 0.590272984
+     V(OUTP) = 2.405453904
+     V(MIDN) = 0.590272984
+     V(OUTN) = 2.405453904
+    V(PCASP) = 2.437775042
+    V(PCASN) = 2.437775042
+      I(VDD) = -8.041134202e-05
+     I(VINP) = 0
+     I(VINN) = 0
+      I(VBN) = 0
+     I(VBP1) = 0
+     I(VBP2) = 0
+   I(VTAILG) = -3.964082449e-10

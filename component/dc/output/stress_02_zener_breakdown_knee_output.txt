@@ -1,0 +1,121 @@
+[NR] iter   1  max_update/tol = 999950  residual_l2 = inf
+[NR] iter   2  max_update/tol = 928191.34  residual_l2 = inf
+[NR] iter   3  max_update/tol = 481379.27  residual_l2 = inf
+[NR] iter   4  max_update/tol = 324953.43  residual_l2 = inf
+[NR] iter   5  max_update/tol = 245256.49  residual_l2 = inf
+[NR] iter   6  max_update/tol = 196952.59  residual_l2 = inf
+[NR] iter   7  max_update/tol = 164545.02  residual_l2 = inf
+[NR] iter   8  max_update/tol = 141295.54  residual_l2 = inf
+[NR] iter   9  max_update/tol = 123802.76  residual_l2 = inf
+[NR] iter  10  max_update/tol = 110164.14  residual_l2 = inf
+[NR] iter  11  max_update/tol = 99232.299  residual_l2 = inf
+[NR] iter  12  max_update/tol = 90274.184  residual_l2 = inf
+[NR] iter  13  max_update/tol = 82799.524  residual_l2 = inf
+[NR] iter  14  max_update/tol = 76468.01  residual_l2 = inf
+[NR] iter  15  max_update/tol = 71036.026  residual_l2 = inf
+[NR] iter  16  max_update/tol = 66324.591  residual_l2 = inf
+[NR] iter  17  max_update/tol = 62199.251  residual_l2 = inf
+[NR] iter  18  max_update/tol = 58557.046  residual_l2 = inf
+[NR] iter  19  max_update/tol = 55317.799  residual_l2 = inf
+[NR] iter  20  max_update/tol = 52418.143  residual_l2 = inf
+[NR] iter  21  max_update/tol = 49807.335  residual_l2 = inf
+[NR] iter  22  max_update/tol = 47444.263  residual_l2 = inf
+[NR] iter  23  max_update/tol = 45295.262  residual_l2 = inf
+[NR] iter  24  max_update/tol = 43332.505  residual_l2 = inf
+[NR] iter  25  max_update/tol = 41532.786  residual_l2 = inf
+[NR] iter  26  max_update/tol = 39876.599  residual_l2 = inf
+[NR] iter  27  max_update/tol = 38347.434  residual_l2 = inf
+[NR] iter  28  max_update/tol = 36931.217  residual_l2 = inf
+[NR] iter  29  max_update/tol = 35615.879  residual_l2 = inf
+[NR] iter  30  max_update/tol = 34391.013  residual_l2 = inf
+[NR] iter  31  max_update/tol = 33247.594  residual_l2 = inf
+[NR] iter  32  max_update/tol = 32177.761  residual_l2 = inf
+[NR] iter  33  max_update/tol = 31174.631  residual_l2 = inf
+[NR] iter  34  max_update/tol = 30232.155  residual_l2 = inf
+[NR] iter  35  max_update/tol = 29344.993  residual_l2 = inf
+[NR] iter  36  max_update/tol = 28508.414  residual_l2 = inf
+[NR] iter  37  max_update/tol = 27718.211  residual_l2 = inf
+[NR] iter  38  max_update/tol = 26970.634  residual_l2 = inf
+[NR] iter  39  max_update/tol = 26262.322  residual_l2 = inf
+[NR] iter  40  max_update/tol = 25590.262  residual_l2 = inf
+[NR] iter  41  max_update/tol = 24951.741  residual_l2 = inf
+[NR] iter  42  max_update/tol = 24344.308  residual_l2 = inf
+[NR] iter  43  max_update/tol = 23765.747  residual_l2 = inf
+[NR] iter  44  max_update/tol = 23214.048  residual_l2 = inf
+[NR] iter  45  max_update/tol = 22687.382  residual_l2 = inf
+[NR] iter  46  max_update/tol = 22184.083  residual_l2 = inf
+[NR] iter  47  max_update/tol = 21702.63  residual_l2 = inf
+[NR] iter  48  max_update/tol = 21241.631  residual_l2 = inf
+[NR] iter  49  max_update/tol = 20799.809  residual_l2 = inf
+[NR] iter  50  max_update/tol = 20375.992  residual_l2 = inf
+[NR] iter  51  max_update/tol = 19969.102  residual_l2 = inf
+[NR] iter  52  max_update/tol = 19578.144  residual_l2 = inf
+[NR] iter  53  max_update/tol = 19202.201  residual_l2 = inf
+[NR] iter  54  max_update/tol = 18840.423  residual_l2 = inf
+[NR] iter  55  max_update/tol = 18492.026  residual_l2 = inf
+[NR] iter  56  max_update/tol = 18156.279  residual_l2 = inf
+[NR] iter  57  max_update/tol = 17832.507  residual_l2 = inf
+[NR] iter  58  max_update/tol = 17520.08  residual_l2 = inf
+[NR] iter  59  max_update/tol = 17218.412  residual_l2 = inf
+[NR] iter  60  max_update/tol = 16926.957  residual_l2 = inf
+[NR] iter  61  max_update/tol = 16645.204  residual_l2 = inf
+[NR] iter  62  max_update/tol = 16372.678  residual_l2 = inf
+[NR] iter  63  max_update/tol = 16108.931  residual_l2 = inf
+[NR] iter  64  max_update/tol = 15853.548  residual_l2 = inf
+[NR] iter  65  max_update/tol = 15606.135  residual_l2 = inf
+[NR] iter  66  max_update/tol = 15366.326  residual_l2 = inf
+[NR] iter  67  max_update/tol = 15133.776  residual_l2 = inf
+[NR] iter  68  max_update/tol = 14908.159  residual_l2 = inf
+[NR] iter  69  max_update/tol = 14689.17  residual_l2 = inf
+[NR] iter  70  max_update/tol = 14476.522  residual_l2 = inf
+[NR] iter  71  max_update/tol = 14269.943  residual_l2 = inf
+[NR] iter  72  max_update/tol = 14069.177  residual_l2 = inf
+[NR] iter  73  max_update/tol = 13873.981  residual_l2 = inf
+[NR] iter  74  max_update/tol = 13684.128  residual_l2 = inf
+[NR] iter  75  max_update/tol = 13499.4  residual_l2 = inf
+[NR] iter  76  max_update/tol = 13319.594  residual_l2 = inf
+[NR] iter  77  max_update/tol = 13144.514  residual_l2 = inf
+[NR] iter  78  max_update/tol = 12973.978  residual_l2 = inf
+[NR] iter  79  max_update/tol = 12807.809  residual_l2 = inf
+[NR] iter  80  max_update/tol = 12645.844  residual_l2 = inf
+[NR] iter  81  max_update/tol = 12487.924  residual_l2 = inf
+[NR] iter  82  max_update/tol = 12333.899  residual_l2 = inf
+[NR] iter  83  max_update/tol = 12183.627  residual_l2 = inf
+[NR] iter  84  max_update/tol = 12036.973  residual_l2 = inf
+[NR] iter  85  max_update/tol = 11893.808  residual_l2 = inf
+[NR] iter  86  max_update/tol = 11754.008  residual_l2 = inf
+[NR] iter  87  max_update/tol = 11617.456  residual_l2 = inf
+[NR] iter  88  max_update/tol = 11484.041  residual_l2 = inf
+[NR] iter  89  max_update/tol = 11353.655  residual_l2 = inf
+[NR] iter  90  max_update/tol = 11226.197  residual_l2 = inf
+[NR] iter  91  max_update/tol = 11101.568  residual_l2 = inf
+[NR] iter  92  max_update/tol = 10979.677  residual_l2 = inf
+[NR] iter  93  max_update/tol = 10860.433  residual_l2 = inf
+[NR] iter  94  max_update/tol = 10743.751  residual_l2 = inf
+[NR] iter  95  max_update/tol = 10629.55  residual_l2 = inf
+[NR] iter  96  max_update/tol = 10517.751  residual_l2 = inf
+[NR] iter  97  max_update/tol = 10408.279  residual_l2 = inf
+[NR] iter  98  max_update/tol = 10301.063  residual_l2 = inf
+[NR] iter  99  max_update/tol = 10196.033  residual_l2 = inf
+[NR] iter 100  max_update/tol = 10093.123  residual_l2 = inf
+[damped NR] iter   1  max_update/tol = 999800.04  residual_l2 = 15
+         Armijo alpha = 0.25
+[damped NR] iter   2  max_update/tol = 85698.615  residual_l2 = 14.53125
+         Armijo alpha = 0.03125
+[damped NR] iter   3  max_update/tol = 861712.85  residual_l2 = 14.3042
+         Armijo alpha = 0.015625
+[damped NR] iter   4  max_update/tol = 998987.44  residual_l2 = 0.0046944881
+[damped NR] iter   5  max_update/tol = 1790.8669  residual_l2 = 0.00081757028
+[damped NR] iter   6  max_update/tol = 464.11546  residual_l2 = 4.0439251e-05
+[damped NR] iter   7  max_update/tol = 25.441632  residual_l2 = 1.1314154e-07
+[damped NR] iter   8  max_update/tol = 0.071582963  residual_l2 = 8.9261931e-13
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: damped NR
+iterations: 8
+max_update/tol: 0.071582963
+residual_l2: 8.9261931e-13
+      V(VDD) = 20
+      V(OUT) = 5.705634323
+       I(V1) = -0.007147182839

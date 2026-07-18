@@ -2,6 +2,7 @@
 #define LSPICE_DC_CONVERGENCE_H
 
 #include <list>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -21,17 +22,55 @@ struct DcConvergenceOptions {
     double backtrackingFactor = 0.5;
     double minimumLineSearchScale = 1e-8;
 
-    // Source stepping。
+    // 单工作点 DC 策略模式；Auto 保持默认 fallback 流程。
+    enum class StrategyMode {
+        Auto,
+        NewtonOnly,
+        DampedNewtonOnly,
+        SourceSteppingOnly,
+        JunctionGminSteppingOnly,
+        HomotopyOnly
+    };
+    StrategyMode strategyMode = StrategyMode::Auto;
+
+    // 自动 fallback 流程里的可选策略开关。
     bool enableSourceStepping = true;
+
+    // Source stepping。
     double sourceStepInitial = 0.1;
-    double sourceStepGrowth = 1.5;
+    double sourceStepGrowth = 10.0;
     double sourceStepMin = 1e-3;
+    int sourceStepGrowthIterationLimit = 10;
 
     // Junction Gmin stepping；这里不包含 node-to-ground Gmin。
     bool enableGminStepping = true;
     double junctionGminInitial = 1e-3;
     double junctionGminTarget = 1e-12;
-    double junctionGminReduction = 0.1;
+    double junctionGminReduction = 0.005;
+
+    struct HomotopyOptions {
+        bool enable = true;
+
+        int maxArclengthSteps = 500;
+        double stepInitial = 0.1;
+        double stepMin = 1e-6;
+        double stepMax = 1.0;
+        double stepGrowthFactor = 1.5;
+        double stepReductionFactor = 0.5;
+        int maxConsecutiveFailures = 10;
+
+        int correctorMaxIter = 20;
+        double correctorTol = 1e-8;
+        double targetT = 1.0;
+        //上限是32个解，也就是说最多32个稳态+暂态
+        int maxSolutions = 32;
+        double duplicateSolutionTolerance = 1e-6;
+
+        bool printProgress = true;
+        bool printCorrectorIterations = true;
+    };
+
+    HomotopyOptions homotopy;
 
     bool printIterations = true;
     std::vector<std::string> traceVariables;
@@ -49,6 +88,7 @@ struct DcConvergenceResult {
     bool converged = false;
     int iterations = 0;
     double maxUpdate = 0.0;
+    double residualNorm = std::numeric_limits<double>::infinity();
     std::vector<double> solution;
     std::string strategy;
     std::string errorMessage;
