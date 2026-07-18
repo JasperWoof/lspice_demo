@@ -402,6 +402,4 @@ Chua 也和 SFU MATLAB homotopy 代码做过对照。差异主要有两点：
 - 删除重复内容，保留真正踩坑后得到的关键点；
 - 让 `dc_lab_analysis.md`、`dc收敛方法.md`、`homotopy学习笔记.md`、`arclength学习笔记.md` 之间的职责更明确。
 
-短期目标不是把所有东西写得很漂亮，而是避免后续自己看不懂自己写的东西。
-
 本周暂时不单独写 `idea` 文档，因为主要想法已经分散写进 README 和笔记里了，尤其是 `notes/dc_lab_analysis.md`。
