@@ -93,6 +93,52 @@ void computeDiodeCurrentAndConductance(double vd,
     conductance = junctionConductance + gmin;
 }
 
+void computeDepletionChargeAndCapacitance(double vd,
+                                          double cj0,
+                                          double vj,
+                                          double gradingCoeff,
+                                          double fc,
+                                          double& charge,
+                                          double& capacitance) {
+    charge = 0.0;
+    capacitance = 0.0;
+    if (cj0 <= 0.0) {
+        return;
+    }
+
+    double safeVj = vj > 0.0 ? vj : 1.0;
+    double m = gradingCoeff >= 0.0 ? gradingCoeff : 0.5;
+    if (m >= 0.999) {
+        m = 0.999;
+    }
+    double safeFc = fc > 0.0 ? fc : 0.5;
+    if (safeFc >= 0.95) {
+        safeFc = 0.95;
+    }
+
+    double depCapVoltage = safeFc * safeVj;
+    if (vd < depCapVoltage) {
+        double arg = std::max(1.0 - vd / safeVj, 1e-15);
+        double sarg = std::pow(arg, -m);
+        charge = safeVj * cj0 * (1.0 - arg * sarg) / (1.0 - m);
+        capacitance = cj0 * sarg;
+        return;
+    }
+
+    double arg = 1.0 - safeFc;
+    double sarg = std::pow(arg, -m);
+    double f1 = safeVj * (1.0 - arg * sarg) / (1.0 - m);
+    double f2 = std::pow(arg, 1.0 + m);
+    double f3 = 1.0 - safeFc * (1.0 + m);
+    double invF2 = 1.0 / f2;
+
+    charge = cj0 * (f1 + invF2 *
+        (f3 * (vd - depCapVoltage) +
+         (m / (2.0 * safeVj)) * (vd * vd -
+                                 depCapVoltage * depCapVoltage)));
+    capacitance = cj0 * invF2 * (f3 + m * vd / safeVj);
+}
+
 } // namespace
 
 DiodeLinearization linearizeDiode(double vp, double vm,
@@ -139,6 +185,41 @@ DiodeLinearization linearizeDiode(double vp, double vm,
     // from p to m.
     lin.ieq = lin.id - lin.gd * lin.vd;
     return lin;
+}
+
+DiodeCharge evaluateDiodeCharge(double vp, double vm,
+                                const DiodeModelParams& model,
+                                double temperature) {
+    DiodeCharge charge;
+    charge.vd = vp - vm;
+
+    double safeTemperature = temperature > 0.0 ? temperature : 300.0;
+    double safeEmissionCoeff = model.n > 0.0 ? model.n : 1.0;
+    double vt_eff = kBoltzmannOverQ * safeTemperature * safeEmissionCoeff;
+
+    double current = 0.0;
+    double conductance = 0.0;
+    computeDiodeCurrentAndConductance(charge.vd,
+                                      model.is,
+                                      model.bv,
+                                      model.gmin,
+                                      vt_eff,
+                                      current,
+                                      conductance);
+
+    double depletionCharge = 0.0;
+    double depletionCap = 0.0;
+    computeDepletionChargeAndCapacitance(charge.vd,
+                                         model.junctionCap,
+                                         model.junctionPot,
+                                         model.gradingCoeff,
+                                         model.depletionCapCoeff,
+                                         depletionCharge,
+                                         depletionCap);
+
+    charge.q = depletionCharge + model.transitTime * current;
+    charge.dqDvd = depletionCap + model.transitTime * conductance;
+    return charge;
 }
 
 } // namespace device

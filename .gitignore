@@ -15,7 +15,6 @@ component/ngspice-level1/
 # Local working/reference material not ready for GitHub yet.
 others/
 session/
-component/trans/
 
 # Editor temp files
 *.swp

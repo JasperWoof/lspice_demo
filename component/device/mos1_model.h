@@ -3,6 +3,8 @@
 
 #include "diode_model.h"
 
+#include <array>
+
 namespace device {
 
 // MOS1 .MODEL 参数。
@@ -21,6 +23,21 @@ struct Mos1ModelParams {
     double n = 1.0;              // junction emission/ideality factor (default 1)
     double width = 1.0;
     double length = 1.0;
+    double sourceJunctionCap = 0.0;  // total source-bulk zero-bias cap, CBS or CJ*AS
+    double drainJunctionCap = 0.0;   // total drain-bulk zero-bias cap, CBD or CJ*AD
+    double sourceSidewallCap = 0.0;  // CJSW*PS
+    double drainSidewallCap = 0.0;   // CJSW*PD
+    double bulkJunctionCapDensity = 0.0; // CJ per area
+    double sidewallJunctionCapDensity = 0.0; // CJSW per perimeter
+    double bulkJunctionPot = 0.8;    // PB/VJ
+    double bulkJunctionBotGradingCoeff = 0.5; // MJ
+    double bulkJunctionSideGradingCoeff = 0.5; // MJSW
+    double depletionCapCoeff = 0.5;  // FC
+    double gateSourceOverlapCapFactor = 0.0; // CGSO per width
+    double gateDrainOverlapCapFactor = 0.0;  // CGDO per width
+    double gateBulkOverlapCapFactor = 0.0;   // CGBO per effective length
+    double oxideCapFactor = 0.0;     // COX per area
+    double oxideThickness = 0.0;     // TOX; used to derive COX when COX absent
 };
 
 // 当前工作点下的 MOS1 companion model 数据。
@@ -61,6 +78,15 @@ struct Mos1Linearization {
     double ieq = 0.0;   // clearer alias for cdreq, kept for companion stamp users
 };
 
+struct Mos1Charge {
+    // Terminal order: drain, gate, source, bulk.
+    std::array<double, 4> terminalCharge{{0.0, 0.0, 0.0, 0.0}};
+    double chargeJacobian[4][4] = {{0.0, 0.0, 0.0, 0.0},
+                                   {0.0, 0.0, 0.0, 0.0},
+                                   {0.0, 0.0, 0.0, 0.0},
+                                   {0.0, 0.0, 0.0, 0.0}};
+};
+
 // 在给定四端电压和温度下计算 MOS1 DC 线性化结果。
 // 传入的是外部节点电压 vd/vg/vs/vb，函数内部会根据 NMOS/PMOS 和
 // normal/reverse mode 做 ngspice MOS1 风格的归一化。
@@ -70,6 +96,17 @@ Mos1Linearization linearizeMos1(double vd,
                                 double vb,
                                 const Mos1ModelParams& model,
                                 double temperature = 300.0);
+
+// First transient version of MOS1 charge:
+//   - bulk/source and bulk/drain depletion charge follow MOS1/DIO formulas
+//   - gate charge uses a Meyer-style Cgs/Cgd/Cgb partition and finite-diff
+//     charge Jacobian in terminal order [drain, gate, source, bulk]
+Mos1Charge evaluateMos1Charge(double vd,
+                              double vg,
+                              double vs,
+                              double vb,
+                              const Mos1ModelParams& model,
+                              double temperature = 300.0);
 
 } // namespace device
 

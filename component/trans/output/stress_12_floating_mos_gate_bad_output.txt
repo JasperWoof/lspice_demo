@@ -1,0 +1,37 @@
+[homotopy] step   1  t = 0.046892137  ds = 0.1  corrector_iter = 3
+[homotopy] step   2  t = 0.11139458  ds = 0.15  corrector_iter = 3
+[homotopy] step   3  t = 0.19749073  ds = 0.225  corrector_iter = 3
+[homotopy] step   4  t = 0.30988998  ds = 0.3375  corrector_iter = 4
+[homotopy] step   5  t = 0.46002712  ds = 0.50625  corrector_iter = 4
+[homotopy] step   6  t = 0.70240534  ds = 0.759375  corrector_iter = 4
+[homotopy] step   8  t = 0.88567261  ds = 0.5  corrector_iter = 4
+[homotopy] step  11  t = 0.96707976  ds = 0.1875  corrector_iter = 4
+[homotopy] step  14  t = 0.99338408  ds = 0.0703125  corrector_iter = 6
+[homotopy] step  15  t = 0.99637272  ds = 0.0703125  corrector_iter = 3
+[homotopy] step  16  t = 0.99784178  ds = 0.10546875  corrector_iter = 3
+[homotopy] step  17  t = 0.99866011  ds = 0.15820312  corrector_iter = 3
+[homotopy] step  18  t = 0.99916811  ds = 0.23730469  corrector_iter = 3
+[homotopy] step  19  t = 0.99954655  ds = 0.35595703  corrector_iter = 3
+[homotopy] step  20  t = 0.99987882  ds = 0.53393555  corrector_iter = 2
+[homotopy] step  23  t = 0.99997551  ds = 0.20022583  corrector_iter = 2
+[homotopy] step  27  t = 0.99999265  ds = 0.037542343  corrector_iter = 2
+[homotopy] step  30  t = 0.99999901  ds = 0.014078379  corrector_iter = 1
+[homotopy] step  35  t = 0.99999961  ds = 0.001319848  corrector_iter = 1
+[homotopy] step  38  t = 0.99999983  ds = 0.000494943  corrector_iter = 1
+[homotopy] step  40  t = 1  ds = 0.00037120725  corrector_iter = 1
+[homotopy] step  48  t = 1  ds = 4.350085e-06  corrector_iter = 1
+[homotopy] step  50  t = 1  ds = 3.2625637e-06  corrector_iter = 1
+
+--- Nonlinear DC solution ---
+converged: no
+strategy: homotopy arclength
+iterations: 65
+max_update/tol: 4.4278203e-10
+residual_l2: inf
+last error: homotopy corrector 失败，步长已缩到下限
+      V(VDD) = 1.8
+      V(CLK) = 0
+       V(IN) = 6.773627476e-23
+      V(OUT) = 1.799997794
+      I(VDD) = -1.774041737e-09
+     I(VCLK) = 0

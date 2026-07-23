@@ -8,6 +8,7 @@ namespace {
 
 constexpr double kBoltzmannOverQ = 8.617333262145e-5; // eV/K
 constexpr double kMaxExpArg = 700.0;
+constexpr double kSiliconDioxidePermittivity = 3.9 * 8.854214871e-12;
 
 inline double clampExpArg(double x) {
     // exp(700) is an overflow guard for double. MOS1load normally relies on
@@ -25,6 +26,11 @@ inline double clampExpArg(double x) {
 struct JunctionValues {
     double current = 0.0;
     double conductance = 0.0;
+};
+
+struct JunctionChargeValues {
+    double charge = 0.0;
+    double capacitance = 0.0;
 };
 
 inline JunctionValues computeJunctionValues(double vd,
@@ -56,6 +62,190 @@ inline JunctionValues computeJunctionValues(double vd,
         values.current = values.conductance * vd - is;
     }
     return values;
+}
+
+JunctionChargeValues computeJunctionCharge(double v,
+                                           double bottomCap,
+                                           double sidewallCap,
+                                           double potential,
+                                           double bottomGradingCoeff,
+                                           double sidewallGradingCoeff,
+                                           double fc) {
+    auto singleCharge = [](double voltage,
+                           double cap0,
+                           double vj,
+                           double m,
+                           double depFc,
+                           double& charge,
+                           double& capacitance) {
+        charge = 0.0;
+        capacitance = 0.0;
+        if (cap0 <= 0.0) {
+            return;
+        }
+        double safeVj = vj > 0.0 ? vj : 0.8;
+        double safeM = m >= 0.0 ? m : 0.5;
+        if (safeM >= 0.999) {
+            safeM = 0.999;
+        }
+        double safeFc = depFc > 0.0 ? depFc : 0.5;
+        if (safeFc >= 0.95) {
+            safeFc = 0.95;
+        }
+
+        double depCapVoltage = safeFc * safeVj;
+        if (voltage < depCapVoltage) {
+            double arg = std::max(1.0 - voltage / safeVj, 1e-15);
+            double sarg = std::pow(arg, -safeM);
+            charge = safeVj * cap0 * (1.0 - arg * sarg) /
+                     (1.0 - safeM);
+            capacitance = cap0 * sarg;
+            return;
+        }
+
+        double arg = 1.0 - safeFc;
+        double sarg = std::pow(arg, -safeM);
+        double f1 = safeVj * (1.0 - arg * sarg) / (1.0 - safeM);
+        double f2 = std::pow(arg, 1.0 + safeM);
+        double f3 = 1.0 - safeFc * (1.0 + safeM);
+        double invF2 = 1.0 / f2;
+        charge = cap0 * (f1 + invF2 *
+            (f3 * (voltage - depCapVoltage) +
+             (safeM / (2.0 * safeVj)) *
+                 (voltage * voltage -
+                  depCapVoltage * depCapVoltage)));
+        capacitance = cap0 * invF2 * (f3 + safeM * voltage / safeVj);
+    };
+
+    JunctionChargeValues total;
+    double q = 0.0;
+    double c = 0.0;
+    singleCharge(v, bottomCap, potential, bottomGradingCoeff, fc, q, c);
+    total.charge += q;
+    total.capacitance += c;
+    singleCharge(v, sidewallCap, potential, sidewallGradingCoeff, fc, q, c);
+    total.charge += q;
+    total.capacitance += c;
+    return total;
+}
+
+double oxideCapacitance(const Mos1ModelParams& model) {
+    if (model.oxideCapFactor > 0.0) {
+        return model.oxideCapFactor * model.width *
+               std::max(model.length, 0.0);
+    }
+    if (model.oxideThickness > 0.0) {
+        return kSiliconDioxidePermittivity / model.oxideThickness *
+               model.width * std::max(model.length, 0.0);
+    }
+    return 0.0;
+}
+
+void meyerCapacitances(double vgs,
+                       double vgd,
+                       double vgb,
+                       double von,
+                       double vdsat,
+                       double phi,
+                       double cox,
+                       double& cgs,
+                       double& cgd,
+                       double& cgb) {
+    (void)vgb;
+    cgs = 0.0;
+    cgd = 0.0;
+    cgb = 0.0;
+    if (cox <= 0.0) {
+        return;
+    }
+
+    double safePhi = phi > 0.0 ? phi : 0.6;
+    if (vgs <= von - safePhi) {
+        cgb = cox;
+        return;
+    }
+    if (vgs < von) {
+        double x = (vgs - (von - safePhi)) / safePhi;
+        cgs = 0.5 * cox * x;
+        cgb = cox * (1.0 - x);
+        return;
+    }
+
+    double overdrive = std::max(vgs - von, 1e-15);
+    if (vdsat > 0.0 && vgd < von) {
+        cgs = (2.0 / 3.0) * cox;
+        return;
+    }
+
+    double vds = std::max(vgs - vgd, 0.0);
+    double ratio = std::min(1.0, vds / overdrive);
+    cgs = cox * (0.5 + ratio / 6.0);
+    cgd = cox * (0.5 - ratio / 3.0);
+    if (cgd < 0.0) {
+        cgd = 0.0;
+    }
+}
+
+std::array<double, 4> mosTerminalChargeOnly(double vd,
+                                            double vg,
+                                            double vs,
+                                            double vb,
+                                            const Mos1ModelParams& model,
+                                            double temperature) {
+    (void)temperature;
+    std::array<double, 4> q{{0.0, 0.0, 0.0, 0.0}};
+
+    double type = model.type >= 0 ? 1.0 : -1.0;
+    double vdsNorm = type * (vd - vs);
+    double vgsNorm = type * (vg - vs);
+    double vbsNorm = type * (vb - vs);
+    double vbdNorm = vbsNorm - vdsNorm;
+    double vgdNorm = vgsNorm - vdsNorm;
+
+    Mos1Linearization lin =
+        linearizeMos1(vd, vg, vs, vb, model, temperature);
+
+    JunctionChargeValues qbs = computeJunctionCharge(
+        vbsNorm, model.sourceJunctionCap, model.sourceSidewallCap,
+        model.bulkJunctionPot, model.bulkJunctionBotGradingCoeff,
+        model.bulkJunctionSideGradingCoeff, model.depletionCapCoeff);
+    JunctionChargeValues qbd = computeJunctionCharge(
+        vbdNorm, model.drainJunctionCap, model.drainSidewallCap,
+        model.bulkJunctionPot, model.bulkJunctionBotGradingCoeff,
+        model.bulkJunctionSideGradingCoeff, model.depletionCapCoeff);
+
+    q[3] += type * (qbs.charge + qbd.charge);
+    q[2] -= type * qbs.charge;
+    q[0] -= type * qbd.charge;
+
+    double cox = oxideCapacitance(model);
+    double cgsMeyer = 0.0;
+    double cgdMeyer = 0.0;
+    double cgbMeyer = 0.0;
+    double vgsForMeyer = lin.mode >= 0 ? vgsNorm : vgdNorm;
+    double vgdForMeyer = lin.mode >= 0 ? vgdNorm : vgsNorm;
+    meyerCapacitances(vgsForMeyer, vgdForMeyer, vgsNorm - vbsNorm,
+                      type * lin.von, std::fabs(lin.vdsat), model.phi, cox,
+                      cgsMeyer, cgdMeyer, cgbMeyer);
+    if (lin.mode < 0) {
+        std::swap(cgsMeyer, cgdMeyer);
+    }
+
+    double cgs = cgsMeyer + model.gateSourceOverlapCapFactor * model.width;
+    double cgd = cgdMeyer + model.gateDrainOverlapCapFactor * model.width;
+    double cgb = cgbMeyer +
+                 model.gateBulkOverlapCapFactor *
+                     std::max(model.length, 0.0);
+
+    double qgs = cgs * (vg - vs);
+    double qgd = cgd * (vg - vd);
+    double qgb = cgb * (vg - vb);
+
+    q[1] += qgs + qgd + qgb;
+    q[2] -= qgs;
+    q[0] -= qgd;
+    q[3] -= qgb;
+    return q;
 }
 
 } // namespace
@@ -355,6 +545,39 @@ Mos1Linearization linearizeMos1(double vd,
     // Backward-compatible alias for the channel equivalent current source.
     lin.ieq = cdreq;
     return lin;
+}
+
+Mos1Charge evaluateMos1Charge(double vd,
+                              double vg,
+                              double vs,
+                              double vb,
+                              const Mos1ModelParams& model,
+                              double temperature) {
+    Mos1Charge charge;
+    charge.terminalCharge =
+        mosTerminalChargeOnly(vd, vg, vs, vb, model, temperature);
+
+    double terminals[4] = {vd, vg, vs, vb};
+    for (int col = 0; col < 4; col++) {
+        double base = std::max(1.0, std::fabs(terminals[col]));
+        double delta = 1e-6 * base;
+        double plus[4] = {vd, vg, vs, vb};
+        double minus[4] = {vd, vg, vs, vb};
+        plus[col] += delta;
+        minus[col] -= delta;
+        std::array<double, 4> qp =
+            mosTerminalChargeOnly(plus[0], plus[1], plus[2], plus[3],
+                                  model, temperature);
+        std::array<double, 4> qm =
+            mosTerminalChargeOnly(minus[0], minus[1], minus[2], minus[3],
+                                  model, temperature);
+        for (int row = 0; row < 4; row++) {
+            charge.chargeJacobian[row][col] =
+                (qp[row] - qm[row]) / (2.0 * delta);
+        }
+    }
+
+    return charge;
 }
 
 } // namespace device

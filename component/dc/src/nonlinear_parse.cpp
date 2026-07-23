@@ -81,6 +81,30 @@ void applyDiodeParams(device::DiodeModelParams& model,
     if (hasParam(params, "GMIN")) {
         model.gmin = paramValue(params, "GMIN");
     }
+    if (hasParam(params, "CJO")) {
+        model.junctionCap = paramValue(params, "CJO");
+    }
+    if (hasParam(params, "CJ")) {
+        model.junctionCap = paramValue(params, "CJ");
+    }
+    if (hasParam(params, "VJ")) {
+        model.junctionPot = paramValue(params, "VJ");
+    }
+    if (hasParam(params, "PB")) {
+        model.junctionPot = paramValue(params, "PB");
+    }
+    if (hasParam(params, "M")) {
+        model.gradingCoeff = paramValue(params, "M");
+    }
+    if (hasParam(params, "MJ")) {
+        model.gradingCoeff = paramValue(params, "MJ");
+    }
+    if (hasParam(params, "FC")) {
+        model.depletionCapCoeff = paramValue(params, "FC");
+    }
+    if (hasParam(params, "TT")) {
+        model.transitTime = paramValue(params, "TT");
+    }
 }
 
 // SFU homotopy examples use a simple Ebers-Moll BJT model with
@@ -116,6 +140,33 @@ void applyBjtParams(device::BjtModelParams& model,
     }
     if (hasParam(params, "GMIN")) {
         model.gmin = paramValue(params, "GMIN");
+    }
+    if (hasParam(params, "CJE")) {
+        model.cje = paramValue(params, "CJE");
+    }
+    if (hasParam(params, "CJC")) {
+        model.cjc = paramValue(params, "CJC");
+    }
+    if (hasParam(params, "VJE")) {
+        model.vje = paramValue(params, "VJE");
+    }
+    if (hasParam(params, "VJC")) {
+        model.vjc = paramValue(params, "VJC");
+    }
+    if (hasParam(params, "MJE")) {
+        model.mje = paramValue(params, "MJE");
+    }
+    if (hasParam(params, "MJC")) {
+        model.mjc = paramValue(params, "MJC");
+    }
+    if (hasParam(params, "FC")) {
+        model.fc = paramValue(params, "FC");
+    }
+    if (hasParam(params, "TF")) {
+        model.tf = paramValue(params, "TF");
+    }
+    if (hasParam(params, "TR")) {
+        model.tr = paramValue(params, "TR");
     }
 }
 
@@ -173,6 +224,48 @@ void applyMosParams(device::Mos1ModelParams& model,
     if (hasParam(params, "L")) {
         model.length = paramValue(params, "L");
     }
+    if (hasParam(params, "CBS")) {
+        model.sourceJunctionCap = paramValue(params, "CBS");
+    }
+    if (hasParam(params, "CBD")) {
+        model.drainJunctionCap = paramValue(params, "CBD");
+    }
+    if (hasParam(params, "CJ")) {
+        model.bulkJunctionCapDensity = paramValue(params, "CJ");
+    }
+    if (hasParam(params, "CJSW")) {
+        model.sidewallJunctionCapDensity = paramValue(params, "CJSW");
+    }
+    if (hasParam(params, "PB")) {
+        model.bulkJunctionPot = paramValue(params, "PB");
+    }
+    if (hasParam(params, "VJ")) {
+        model.bulkJunctionPot = paramValue(params, "VJ");
+    }
+    if (hasParam(params, "MJ")) {
+        model.bulkJunctionBotGradingCoeff = paramValue(params, "MJ");
+    }
+    if (hasParam(params, "MJSW")) {
+        model.bulkJunctionSideGradingCoeff = paramValue(params, "MJSW");
+    }
+    if (hasParam(params, "FC")) {
+        model.depletionCapCoeff = paramValue(params, "FC");
+    }
+    if (hasParam(params, "CGSO")) {
+        model.gateSourceOverlapCapFactor = paramValue(params, "CGSO");
+    }
+    if (hasParam(params, "CGDO")) {
+        model.gateDrainOverlapCapFactor = paramValue(params, "CGDO");
+    }
+    if (hasParam(params, "CGBO")) {
+        model.gateBulkOverlapCapFactor = paramValue(params, "CGBO");
+    }
+    if (hasParam(params, "COX")) {
+        model.oxideCapFactor = paramValue(params, "COX");
+    }
+    if (hasParam(params, "TOX")) {
+        model.oxideThickness = paramValue(params, "TOX");
+    }
 }
 
 // 下面两个主要处理元件大小的缩放（二极管面积，MOSFET宽度（实际工艺中一般长度固定））
@@ -194,6 +287,7 @@ void applyDiodeInstanceParams(device::DiodeModelParams& model,
         area *= paramValue(params, "M");
     }
     model.is *= area;
+    model.junctionCap *= area;
 }
 
 void applyBjtInstanceParams(device::BjtModelParams& model,
@@ -214,6 +308,8 @@ void applyBjtInstanceParams(device::BjtModelParams& model,
         area *= paramValue(params, "M");
     }
     model.is *= area;
+    model.cje *= area;
+    model.cjc *= area;
 }
 
 void applyMosInstanceParams(device::Mos1ModelParams& model,
@@ -221,9 +317,32 @@ void applyMosInstanceParams(device::Mos1ModelParams& model,
     map<string, string> params = collectNamedParams(mos.params, 0);
     applyMosParams(model, params);
 
+    double multiplier = hasParam(params, "M") ? paramValue(params, "M") : 1.0;
     if (hasParam(params, "M")) {
-        model.width *= paramValue(params, "M");
+        model.width *= multiplier;
     }
+
+    if (hasParam(params, "AD")) {
+        model.drainJunctionCap +=
+            model.bulkJunctionCapDensity * paramValue(params, "AD");
+    }
+    if (hasParam(params, "AS")) {
+        model.sourceJunctionCap +=
+            model.bulkJunctionCapDensity * paramValue(params, "AS");
+    }
+    if (hasParam(params, "PD")) {
+        model.drainSidewallCap +=
+            model.sidewallJunctionCapDensity * paramValue(params, "PD");
+    }
+    if (hasParam(params, "PS")) {
+        model.sourceSidewallCap +=
+            model.sidewallJunctionCapDensity * paramValue(params, "PS");
+    }
+
+    model.sourceJunctionCap *= multiplier;
+    model.drainJunctionCap *= multiplier;
+    model.sourceSidewallCap *= multiplier;
+    model.drainSidewallCap *= multiplier;
 }
 
 } // namespace

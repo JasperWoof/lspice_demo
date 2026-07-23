@@ -20,6 +20,15 @@ struct BjtModelParams {
     double ar = 0.5;     // reverse common-base current gain alpha_R
     double n = 0.0;      // inverse thermal voltage coefficient, 0 = compute
     double gmin = 0.0;   // reserved for later junction leakage support
+    double cje = 0.0;    // BE zero-bias depletion capacitance
+    double cjc = 0.0;    // BC zero-bias depletion capacitance
+    double vje = 0.75;   // BE junction potential
+    double vjc = 0.75;   // BC junction potential
+    double mje = 0.33;   // BE grading coefficient
+    double mjc = 0.33;   // BC grading coefficient
+    double fc = 0.5;     // depletion-capacitance forward-bias splice
+    double tf = 0.0;     // forward transit time, BE diffusion charge
+    double tr = 0.0;     // reverse transit time, BC diffusion charge
 };
 
 // Current convention:
@@ -46,11 +55,26 @@ struct BjtLinearization {
                              {0.0, 0.0, 0.0}};
 };
 
+struct BjtCharge {
+    double vbe = 0.0;
+    double vbc = 0.0;
+    double qbe = 0.0;
+    double qbc = 0.0;
+    double dqbeDvbe = 0.0;
+    double dqbcDvbc = 0.0;
+};
+
 BjtLinearization linearizeBjt(double vc,
                               double vb,
                               double ve,
                               const BjtModelParams& model,
                               double temperature = 300.0);
+
+BjtCharge evaluateBjtCharge(double vc,
+                            double vb,
+                            double ve,
+                            const BjtModelParams& model,
+                            double temperature = 300.0);
 
 } // namespace device
 

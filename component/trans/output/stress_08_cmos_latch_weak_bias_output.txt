@@ -1,0 +1,19 @@
+[NR] iter   1  max_update/tol = 999444.75
+[NR] iter   2  max_update/tol = 998482.36
+[NR] iter   3  max_update/tol = 991161.39
+[NR] iter   4  max_update/tol = 914796.88
+[NR] iter   5  max_update/tol = 712521.52
+[NR] iter   6  max_update/tol = 9859.818
+[NR] iter   7  max_update/tol = 0.14527064
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: NR
+iterations: 7
+max_update/tol: 0.14527064
+      V(VDD) = 1.8
+     V(BIAS) = 1.8
+        V(Q) = 1.799998333
+       V(QB) = 2.592593389e-11
+      I(VDD) = -1.800051e-09
+    I(VBIAS) = -3.333377871e-15

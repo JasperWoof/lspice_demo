@@ -14,6 +14,51 @@ double clampExpArg(double x) {
     return std::max(-kMaxExpArg, std::min(kMaxExpArg, x));
 }
 
+void computeDepletionChargeAndCapacitance(double v,
+                                          double cj0,
+                                          double vj,
+                                          double gradingCoeff,
+                                          double fc,
+                                          double& charge,
+                                          double& capacitance) {
+    charge = 0.0;
+    capacitance = 0.0;
+    if (cj0 <= 0.0) {
+        return;
+    }
+
+    double safeVj = vj > 0.0 ? vj : 0.75;
+    double m = gradingCoeff >= 0.0 ? gradingCoeff : 0.33;
+    if (m >= 0.999) {
+        m = 0.999;
+    }
+    double safeFc = fc > 0.0 ? fc : 0.5;
+    if (safeFc >= 0.95) {
+        safeFc = 0.95;
+    }
+
+    double depCapVoltage = safeFc * safeVj;
+    if (v < depCapVoltage) {
+        double arg = std::max(1.0 - v / safeVj, 1e-15);
+        double sarg = std::pow(arg, -m);
+        charge = safeVj * cj0 * (1.0 - arg * sarg) / (1.0 - m);
+        capacitance = cj0 * sarg;
+        return;
+    }
+
+    double arg = 1.0 - safeFc;
+    double sarg = std::pow(arg, -m);
+    double f1 = safeVj * (1.0 - arg * sarg) / (1.0 - m);
+    double f2 = std::pow(arg, 1.0 + m);
+    double f3 = 1.0 - safeFc * (1.0 + m);
+    double invF2 = 1.0 / f2;
+    charge = cj0 * (f1 + invF2 *
+        (f3 * (v - depCapVoltage) +
+         (m / (2.0 * safeVj)) * (v * v -
+                                 depCapVoltage * depCapVoltage)));
+    capacitance = cj0 * invF2 * (f3 + m * v / safeVj);
+}
+
 } // namespace
 
 BjtLinearization linearizeBjt(double vc,
@@ -79,6 +124,49 @@ BjtLinearization linearizeBjt(double vc,
     }
 
     return lin;
+}
+
+BjtCharge evaluateBjtCharge(double vc,
+                            double vb,
+                            double ve,
+                            const BjtModelParams& model,
+                            double temperature) {
+    BjtCharge charge;
+
+    double safeTemperature = temperature > 0.0 ? temperature : 300.0;
+    double inverseVt = model.n > 0.0 ?
+        model.n : 1.0 / (kBoltzmannOverQ * safeTemperature);
+    double alphaF = model.af > 0.0 ? model.af : 0.99;
+    double alphaR = model.ar > 0.0 ? model.ar : 0.5;
+    int type = model.type >= 0 ? 1 : -1;
+
+    charge.vbe = type * (vb - ve);
+    charge.vbc = type * (vb - vc);
+
+    double qbeDepl = 0.0;
+    double cbeDepl = 0.0;
+    computeDepletionChargeAndCapacitance(charge.vbe, model.cje,
+                                         model.vje, model.mje, model.fc,
+                                         qbeDepl, cbeDepl);
+
+    double qbcDepl = 0.0;
+    double cbcDepl = 0.0;
+    computeDepletionChargeAndCapacitance(charge.vbc, model.cjc,
+                                         model.vjc, model.mjc, model.fc,
+                                         qbcDepl, cbcDepl);
+
+    double ebe = std::exp(clampExpArg(inverseVt * charge.vbe));
+    double ebc = std::exp(clampExpArg(inverseVt * charge.vbc));
+    double ibe = model.is / alphaF * (ebe - 1.0);
+    double ibc = model.is / alphaR * (ebc - 1.0);
+    double gbe = model.is / alphaF * inverseVt * ebe;
+    double gbc = model.is / alphaR * inverseVt * ebc;
+
+    charge.qbe = qbeDepl + model.tf * ibe;
+    charge.qbc = qbcDepl + model.tr * ibc;
+    charge.dqbeDvbe = cbeDepl + model.tf * gbe;
+    charge.dqbcDvbc = cbcDepl + model.tr * gbc;
+    return charge;
 }
 
 } // namespace device

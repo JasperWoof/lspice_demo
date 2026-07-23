@@ -73,3 +73,21 @@ add_executable(lspice_device_smoke
 )
 target_link_libraries(lspice_device_smoke PRIVATE lspice_device)
 lspice_apply_warnings(lspice_device_smoke)
+
+add_library(lspice_trans STATIC
+    component/trans/src/transient_mna.cpp
+    component/trans/src/transient_parse.cpp
+    component/trans/src/transient_solver.cpp
+    component/trans/src/transient_state.cpp
+)
+target_include_directories(lspice_trans PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/component/trans/src
+)
+target_link_libraries(lspice_trans PUBLIC lspice_dc)
+lspice_apply_warnings(lspice_trans)
+
+add_executable(lspice_transient
+    component/trans/src/transient_runner.cpp
+)
+target_link_libraries(lspice_transient PRIVATE lspice_trans)
+lspice_apply_warnings(lspice_transient)

@@ -12,6 +12,11 @@ struct DiodeModelParams {
     double n = 1.0;             // emission coefficient
     double bv = 0.0;            // breakdown voltage, 0 = no breakdown
     double gmin = 1e-12;        // numerical conductance floor
+    double junctionCap = 0.0;   // CJO/CJ: zero-bias depletion capacitance
+    double junctionPot = 1.0;   // VJ/PB: junction potential
+    double gradingCoeff = 0.5;  // M/MJ: depletion grading coefficient
+    double depletionCapCoeff = 0.5; // FC: forward-bias capacitance splice
+    double transitTime = 0.0;   // TT: diffusion charge coefficient
 };
 
 // 当前工作点下的 diode companion model。
@@ -31,10 +36,23 @@ struct DiodeLinearization {
     double ieq = 0.0;  // equivalent current for linearized stamp
 };
 
+struct DiodeCharge {
+    double vd = 0.0;
+    double q = 0.0;
+    double dqDvd = 0.0;
+};
+
 // 在给定端电压和温度下计算 diode DC 线性化结果。
 DiodeLinearization linearizeDiode(double vp, double vm,
                                   const DiodeModelParams& model,
                                   double temperature = 300.0);
+
+// Charge model used by transient BE companion:
+//   q(vd) = depletion_charge(vd) + TT * diode_current(vd)
+//   dq/dv = depletion_cap(vd) + TT * diode_conductance(vd)
+DiodeCharge evaluateDiodeCharge(double vp, double vm,
+                                const DiodeModelParams& model,
+                                double temperature = 300.0);
 
 } // namespace device
 
