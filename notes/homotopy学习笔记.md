@@ -2134,7 +2134,122 @@ $$
 
 这个多解和稳定/不稳定交替的区别，在 `dc_lab_analysis.md` 里有更具体的电路例子。比如 Schmitt trigger 的三个 DC 解里，solution #1 和 solution #3 是两个稳定分支，中间的 solution #2 是不稳定/亚稳平衡点。看代码输出时再回头读这里，会更容易理解为什么 homotopy 不只是“找到一个数学根”，还要关心这条曲线在 \(t=1\) 上穿过的是稳定分支还是不稳定分支。
 
-## 12. 实现算法看 arclength
+## 12. 重排版 A=I 也能起到类似作用
+
+前面主线讲的是论文里的 modified FP homotopy：
+
+$$
+A_{\mathrm{mod}}=
+\begin{bmatrix}
+I_N&0\\
+0&-I_M
+\end{bmatrix}.
+$$
+
+它的关键是把电压源电流块取负号，让 \(h_E=0\) 推出 \(i\) 和
+\(u_E\) 同方向耦合，从而在 \(u_E^T i\) 中得到正二次项。
+
+SFU/Matlab 代码里还有另一种等价直觉：不改成 \(-I_M\)，而是把
+电压源约束行和含电压源电流的 KCL 行重排，然后使用普通 FP 的
+\(A=I\)。
+
+在 fundamental MC 坐标里，令：
+
+$$
+y=
+\begin{bmatrix}
+u_E\\
+u_g\\
+i
+\end{bmatrix}.
+$$
+
+原来的方程块可写成：
+
+$$
+\begin{bmatrix}
+F_{gE}\\
+F_{gg}\\
+F_E
+\end{bmatrix},
+$$
+
+其中：
+
+```text
+F_gE：电压源树支路对应的 cut-set KCL，里面直接含有 +i
+F_gg：其余 g 支路 cut-set KCL，主要靠 passivity 控制 u_g
+F_E：独立电压源约束，也就是 u_E - E
+```
+
+重排版把它改成：
+
+$$
+\widetilde F(y)=
+\begin{bmatrix}
+F_E\\
+F_{gg}\\
+F_{gE}
+\end{bmatrix}.
+$$
+
+然后取普通 fixed-point homotopy：
+
+$$
+H(y,t)=t\widetilde F(y)+(1-t)(y-y^0).
+$$
+
+也就是：
+
+$$
+H_E=t(u_E-E)+(1-t)(u_E-u_E^0),
+$$
+
+$$
+H_g=t\left[D_{gg}g(D_g^Tu)+J_g\right]
++(1-t)(u_g-u_g^0),
+$$
+
+$$
+H_i=t\left[D_{gE}g(D_g^Tu)+i+J_E\right]
++(1-t)(i-i^0).
+$$
+
+这样有界性证明的图像变得很直接：
+
+```text
+H_E=0：
+    u_E = tE + (1-t)u_E^0
+    所以 u_E 有界。
+
+H_g=0：
+    在 u_E 有界后，用 passivity 控制 u_g。
+    粗略估计为
+        u_g^T H_g
+        >= [tγ+(1-t)]||u_g||^2 - C1||u_g|| - C2
+    由于 tγ+(1-t) >= min(γ,1)>0，所以 u_g 不能无界。
+
+H_i=0：
+    i = (1-t)i^0 - tD_gE g(D_g^T u) - tJ_E
+    当前面 u_E、u_g 有界，且 g Lipschitz 连续时，i 也有界。
+```
+
+所以在 MC 坐标下，重排版 \(A=I\) 和 modified FP 的 \(-I_M\)
+是在处理同一个结构问题：电压源让方程行和未知量块天然错位。
+
+```text
+modified FP：
+    保持原方程块顺序，用 -I_M 修正电压源电流块符号。
+
+重排版 A=I：
+    交换 F_E 和 F_gE，让电压源约束直接控制 u_E，
+    让含 i 的 KCL 直接控制 i。
+```
+
+当前代码默认采用这个重排版 \(A=I\) 思路：对电压源相关方程行做
+row reorder，然后用 \(A_h=I\) 构造 homotopy。
+
+## 13. 实现算法看 arclength
 
 这篇 homotopy 笔记到这里先收住。论文核心是 modified FP homotopy 为什么要这样构造、为什么电压源电流块要取负号、为什么曲线有界并到达 \(t=1\)，以及稳定解符号判据。
 

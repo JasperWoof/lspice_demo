@@ -68,7 +68,7 @@ set<string> assignedNodeNames(const vector<TransientInitialAssignment>& assignme
     set<string> names;
     for (const TransientInitialAssignment& assignment : assignments) {
         if (assignment.kind == TransientInitialAssignment::Kind::NodeVoltage) {
-            names.insert(upperCopy(assignment.name));
+            names.insert(toUpperCopy(assignment.name));
         }
     }
     return names;
@@ -78,7 +78,7 @@ set<string> assignedBranchNames(const vector<TransientInitialAssignment>& assign
     set<string> names;
     for (const TransientInitialAssignment& assignment : assignments) {
         if (assignment.kind == TransientInitialAssignment::Kind::BranchCurrent) {
-            names.insert(upperCopy(assignment.name));
+            names.insert(toUpperCopy(assignment.name));
         }
     }
     return names;
@@ -90,8 +90,23 @@ bool capacitorIsCoveredByNodeAssignment(
     if (e.nodes.size() < 2) {
         return false;
     }
-    return nodeAssignments.count(upperCopy(e.nodes[0])) > 0 ||
-           nodeAssignments.count(upperCopy(e.nodes[1])) > 0;
+    return nodeAssignments.count(toUpperCopy(e.nodes[0])) > 0 ||
+           nodeAssignments.count(toUpperCopy(e.nodes[1])) > 0;
+}
+
+double updatedDerivative(double value,
+                         double previousValue,
+                         double previousDerivative,
+                         TransientIntegrationMethod method,
+                         double timeStep) {
+    if (timeStep <= 0.0) {
+        return 0.0;
+    }
+    double slope = (value - previousValue) / timeStep;
+    if (method == TransientIntegrationMethod::Trapezoidal) {
+        return 2.0 * slope - previousDerivative;
+    }
+    return slope;
 }
 
 } // namespace
@@ -138,14 +153,17 @@ InitialTransientCondition initializeTransientCondition(
             }
             state.capacitorVoltage[e.name] =
                 (hasDeviceIc && !coveredByNodeIc) ? ic : voltageBetweenNodes(index, x, e);
+            state.capacitorCurrent[e.name] = 0.0;
         } else if (e.type == 'L') {
             int branch = lookupBranchIndex(index, e.name);
-            bool coveredByBranchIc = branchAssignments.count(upperCopy(e.name)) > 0;
+            bool coveredByBranchIc =
+                branchAssignments.count(toUpperCopy(e.name)) > 0;
             if (hasDeviceIc && !coveredByBranchIc) {
                 x[branch] = ic;
             }
             state.inductorCurrent[e.name] =
                 (hasDeviceIc && !coveredByBranchIc) ? ic : valueAtIndex(x, branch);
+            state.inductorVoltage[e.name] = voltageBetweenNodes(index, x, e);
         }
     }
 
@@ -156,13 +174,27 @@ InitialTransientCondition initializeTransientCondition(
 void updateTransientState(const list<Element>& circuit,
                           const CircuitIndex& index,
                           const vector<double>& x,
-                          TransientState& state) {
+                          TransientState& state,
+                          TransientIntegrationMethod method,
+                          double timeStep) {
     for (const Element& e : circuit) {
         if (e.type == 'C') {
-            state.capacitorVoltage[e.name] = voltageBetweenNodes(index, x, e);
+            double voltage = voltageBetweenNodes(index, x, e);
+            double previousVoltage = state.capacitorVoltage[e.name];
+            double previousCurrent = state.capacitorCurrent[e.name];
+            double current = timeStep > 0.0
+                                 ? e.value * (voltage - previousVoltage) /
+                                       timeStep
+                                 : 0.0;
+            state.capacitorCurrent[e.name] =
+                method == TransientIntegrationMethod::Trapezoidal
+                    ? 2.0 * current - previousCurrent
+                    : current;
+            state.capacitorVoltage[e.name] = voltage;
         } else if (e.type == 'L') {
             int branch = lookupBranchIndex(index, e.name);
             state.inductorCurrent[e.name] = valueAtIndex(x, branch);
+            state.inductorVoltage[e.name] = voltageBetweenNodes(index, x, e);
         }
     }
 }
@@ -172,6 +204,8 @@ void updateNonlinearTransientState(const list<Element>& circuit,
                                    const NonlinearModelLibrary& models,
                                    const vector<double>& x,
                                    TransientState& state,
+                                   TransientIntegrationMethod method,
+                                   double timeStep,
                                    double temperature) {
     for (const Element& e : circuit) {
         if (e.type == 'D') {
@@ -184,6 +218,11 @@ void updateNonlinearTransientState(const list<Element>& circuit,
             double vm = valueAtIndex(x, nodeOf(index, e, 1));
             device::DiodeCharge q =
                 device::evaluateDiodeCharge(vp, vm, params, temperature);
+            double previousCharge = state.diodeCharge[e.name];
+            double previousCurrent = state.diodeChargeCurrent[e.name];
+            state.diodeChargeCurrent[e.name] =
+                updatedDerivative(q.q, previousCharge, previousCurrent,
+                                  method, timeStep);
             state.diodeCharge[e.name] = q.q;
         } else if (e.type == 'Q') {
             if (e.nodes.size() < 3) {
@@ -195,7 +234,15 @@ void updateNonlinearTransientState(const list<Element>& circuit,
             double ve = valueAtIndex(x, nodeOf(index, e, 2));
             device::BjtCharge q =
                 device::evaluateBjtCharge(vc, vb, ve, params, temperature);
-            state.bjtCharge[e.name] = BjtChargeState{q.qbe, q.qbc};
+            BjtChargeState previous = state.bjtCharge[e.name];
+            BjtChargeState stored;
+            stored.qbe = q.qbe;
+            stored.qbc = q.qbc;
+            stored.ibe = updatedDerivative(q.qbe, previous.qbe, previous.ibe,
+                                           method, timeStep);
+            stored.ibc = updatedDerivative(q.qbc, previous.qbc, previous.ibc,
+                                           method, timeStep);
+            state.bjtCharge[e.name] = stored;
         } else if (e.type == 'M') {
             if (e.nodes.size() < 4) {
                 throw runtime_error(e.name + " 缺少 MOS 节点");
@@ -210,6 +257,14 @@ void updateNonlinearTransientState(const list<Element>& circuit,
                                            temperature);
             MosChargeState stored;
             stored.terminalCharge = q.terminalCharge;
+            MosChargeState previous = state.mosCharge[e.name];
+            for (int terminal = 0; terminal < 4; terminal++) {
+                stored.terminalCurrent[terminal] = updatedDerivative(
+                    q.terminalCharge[terminal],
+                    previous.terminalCharge[terminal],
+                    previous.terminalCurrent[terminal],
+                    method, timeStep);
+            }
             state.mosCharge[e.name] = stored;
         }
     }

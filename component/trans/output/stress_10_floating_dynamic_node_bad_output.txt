@@ -1,1 +1,0 @@
-nonlinear_solver 失败: Gauss row pivoting 找不到可用主元

@@ -6,16 +6,15 @@
 
 #include "mna.h"
 #include "nonlinear_mna.h"
+#include "transient_method.h"
 #include "transient_state.h"
-
-void checkSupportedLinearTransientCircuit(const std::list<Element>& circuit);
 
 MnaSystem generateLinearTransientMnaForStep(const std::list<Element>& circuit,
                                             const CircuitIndex& index,
                                             const TransientState& state,
                                             double time,
                                             double timeStep,
-                                            double nodeGmin = 0.0);
+                                            TransientIntegrationMethod method);
 
 MnaSystem generateNonlinearTransientMnaForIteration(
     const std::list<Element>& circuit,
@@ -25,7 +24,7 @@ MnaSystem generateNonlinearTransientMnaForIteration(
     const std::vector<double>& x,
     double time,
     double timeStep,
-    const NonlinearMnaOptions& options = {},
-    double nodeGmin = 0.0);
+    TransientIntegrationMethod method,
+    const NonlinearMnaOptions& options = {});
 
 #endif

@@ -168,6 +168,7 @@ Element parseElementLine(const string& line, int lineNumber) {
     // 点命令先只保留参数，例如 .MODEL dmod D IS=1e-14。
     // 模型表会在 parser 之后的阶段单独建立。
     if (e.type == '.') {
+        //这里把后面的所有token都作为params保存起来
         appendParams(e, tokens, 1);
         return e;
     }

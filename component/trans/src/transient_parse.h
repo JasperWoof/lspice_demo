@@ -27,6 +27,13 @@ bool findInitialCondition(const Element& e, double& value);
 std::vector<TransientInitialAssignment> collectInitialAssignments(
     const std::list<Element>& circuit);
 
+std::vector<std::string> collectProbeVariables(
+    const std::list<Element>& circuit);
+
 double transientSourceValue(const Element& e, double time);
+
+double nextTransientSourceBreakpoint(const std::list<Element>& circuit,
+                                     double time,
+                                     double stop);
 
 #endif

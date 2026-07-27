@@ -12,20 +12,6 @@ using namespace std;
 
 namespace {
 
-bool isBranchCurrentUnknown(const string& variableName) {
-    return variableName.size() >= 2 && variableName[0] == 'I' &&
-           variableName[1] == '(';
-}
-
-// homotopy学习笔记里的 modified FP homotopy 要用
-// A_h = diag(+I_N, -I_M)：
-//
-//   V(...) 这类节点电压未知量属于 v 块，对角元取 +1；
-//   I(...) 这类支路电流未知量属于 i 块，对角元取 -1。
-double homotopyDiagonalSign(const string& variableName) {
-    return isBranchCurrentUnknown(variableName) ? -1.0 : 1.0;
-}
-
 double dotProduct(const vector<double>& a, const vector<double>& b) {
     if (a.size() != b.size()) {
         throw runtime_error("向量点积长度不一致");
@@ -69,6 +55,102 @@ MnaSystem generateTargetSystem(const DcConvergenceProblem& problem,
 
     return generateNonlinearMnaForIteration(problem.circuit, problem.index,
                                             problem.models, x, mnaOptions);
+}
+
+vector<int> buildHomotopyRowOrder(const DcConvergenceProblem& problem) {
+    int n = static_cast<int>(problem.index.variableNames.size());
+    vector<int> rowOrder(static_cast<size_t>(n), 0);
+    for (int i = 0; i < n; i++) {
+        rowOrder[static_cast<size_t>(i)] = i;
+    }
+
+    // SFU/weg 对照实验里的行重排规则：
+    // 对每个独立电压源，找一个非地端节点，把该节点的 KCL 行和
+    // 电压源支路电流对应的约束行交换。
+    //
+    // 注意：这不是 modified FP homotopy 理论里必须的 MNA 结构，
+    // 而是为了复现 SFU 手写 equation.m 的方程行顺序。
+    for (const Element& e : problem.circuit) {
+        if (e.type != 'V' || e.nodes.size() < 2) {
+            continue;
+        }
+
+        int nodeRow = nodeOf(problem.index, e, 0);
+        if (nodeRow < 0) {
+            nodeRow = nodeOf(problem.index, e, 1);
+        }
+        if (nodeRow < 0) {
+            continue;
+        }
+
+        int branchRow = lookupBranchIndex(problem.index, e.name);
+        swap(rowOrder[static_cast<size_t>(nodeRow)],
+             rowOrder[static_cast<size_t>(branchRow)]);
+    }
+
+    return rowOrder;
+}
+
+vector<double> reorderVectorRows(const vector<double>& values,
+                                 const vector<int>& rowOrder) {
+    if (values.size() != rowOrder.size()) {
+        throw runtime_error("homotopy 行重排向量维度不一致");
+    }
+
+    vector<double> ordered(values.size(), 0.0);
+    for (size_t row = 0; row < rowOrder.size(); row++) {
+        ordered[row] = values[static_cast<size_t>(rowOrder[row])];
+    }
+    return ordered;
+}
+
+SparseMatrix reorderSparseRows(const SparseMatrix& matrix,
+                               const vector<int>& rowOrder) {
+    if (matrix.n != static_cast<int>(rowOrder.size())) {
+        throw runtime_error("homotopy 行重排矩阵维度不一致");
+    }
+
+    SparseMatrix ordered(matrix.n);
+    for (int row = 0; row < matrix.n; row++) {
+        int sourceRow = rowOrder[static_cast<size_t>(row)];
+        for (MatrixEntry* entry = matrix.rowHead[sourceRow];
+             entry != nullptr; entry = entry->next) {
+            addToMatrix(ordered, row, entry->col, entry->value);
+        }
+    }
+    return ordered;
+}
+
+SparseMatrix reorderSparseRowsAndColumns(const SparseMatrix& matrix,
+                                          const vector<int>& rowOrder) {
+    if (matrix.n != static_cast<int>(rowOrder.size())) {
+        throw runtime_error("homotopy 行列重排矩阵维度不一致");
+    }
+
+    // rowOrder[newIndex] = oldIndex。
+    // 行列同时重排对应 A_new = P * A_old * P^T：
+    //
+    //     A_new(newRow, newCol)
+    //       = A_old(rowOrder[newRow], rowOrder[newCol])
+    //
+    // 这样对角矩阵重排后仍然是对角矩阵。这里特别用于 homotopy 的
+    // A_h，因为 A_h 本来就是 fixed-point 辅助方程的 diagonal G/A。
+    vector<int> oldToNew(rowOrder.size(), 0);
+    for (size_t newIndex = 0; newIndex < rowOrder.size(); newIndex++) {
+        oldToNew[static_cast<size_t>(rowOrder[newIndex])] =
+            static_cast<int>(newIndex);
+    }
+
+    SparseMatrix ordered(matrix.n);
+    for (int newRow = 0; newRow < matrix.n; newRow++) {
+        int oldRow = rowOrder[static_cast<size_t>(newRow)];
+        for (MatrixEntry* entry = matrix.rowHead[oldRow];
+             entry != nullptr; entry = entry->next) {
+            int newCol = oldToNew[static_cast<size_t>(entry->col)];
+            addToMatrix(ordered, newRow, newCol, entry->value);
+        }
+    }
+    return ordered;
 }
 
 DenseMatrix buildAugmentedMatrix(const SparseMatrix& jacobianX,
@@ -211,20 +293,22 @@ int determinantSignFromGaussRowPivoting(const DenseMatrix& matrix) {
 
 // ============================================================
 // Homotopy 方程构造
-// 对应 homotopy学习笔记：
+// 默认采用 SFU/Matlab 风格的 row-reordered fixed-point homotopy：
 //
-//     h(x,t) = t * f(x) + (1 - t) * A_h * (x - x0)
+//     h(x,t) = t * P*f(x) + (1 - t) * I * (x - x0)
 //
-// 其中 f(x) 是原始 DC 方程残差，A_h=diag(+I_N,-I_M)。
+// 其中 P 是 buildHomotopyRowOrder 给出的电压源相关方程行重排。
 // ============================================================
 
 SparseMatrix buildHomotopyA(const CircuitIndex& index) {
-    // 构造 A_h=diag(+1 for V(...), -1 for I(...))。
+    // A_h = I。
+    // 对应 MC 坐标下把 [F_gE; F_gg; F_E] 重排为
+    // [F_E; F_gg; F_gE] 后使用普通 fixed-point homotopy。
+    // 这里不再乘 1e-3，也不再使用 modified FP 的 +/- 对角符号。
     int n = static_cast<int>(index.variableNames.size());
     SparseMatrix homotopyA(n);
     for (int i = 0; i < n; i++) {
-        addToMatrix(homotopyA, i, i,
-                    homotopyDiagonalSign(index.variableNames[i]));
+        addToMatrix(homotopyA, i, i, 1.0);
     }
     return homotopyA;
 }
@@ -250,7 +334,11 @@ vector<double> evalHomotopyResidual(const DcConvergenceProblem& problem,
     // A*x-b 就会回到原始非线性残差 f(x)。如果用旧点 stamp 出来的
     // A、b 去乘新点 x，就只是线性近似残差，不是真实 f(x)。
     MnaSystem system = generateTargetSystem(problem, x);
-    vector<double> f = computeMnaResidual(system, x);
+    vector<int> rowOrder = buildHomotopyRowOrder(problem);
+    vector<double> f =
+        reorderVectorRows(computeMnaResidual(system, x), rowOrder);
+    SparseMatrix orderedHomotopyA =
+        reorderSparseRowsAndColumns(homotopyA, rowOrder);
 
     // 线性辅助项 A_h * (x - x0)，其中 x0 是 t=0 时的起点。
     vector<double> deltaX(x.size(), 0.0);
@@ -258,7 +346,7 @@ vector<double> evalHomotopyResidual(const DcConvergenceProblem& problem,
         deltaX[i] = x[i] - x0[i];
     }
     // A_h*(x-x0) 
-    vector<double> linear = sparseMatVec(homotopyA, deltaX);
+    vector<double> linear = sparseMatVec(orderedHomotopyA, deltaX);
 
     vector<double> residual(x.size(), 0.0);
     for (size_t i = 0; i < x.size(); i++) {
@@ -279,17 +367,21 @@ SparseMatrix evalHomotopyJacobianX(const DcConvergenceProblem& problem,
     // Ieq/cdreq 等常数修正项已经进入 RHS system.b，不进入 A；
     // 它们参与残差 f(x)=A*x-b，但对 x 的偏导为 0。（b项不参与偏导）
     MnaSystem system = generateTargetSystem(problem, x);
+    vector<int> rowOrder = buildHomotopyRowOrder(problem);
+    SparseMatrix targetJacobian = reorderSparseRows(system.A, rowOrder);
+    SparseMatrix orderedHomotopyA =
+        reorderSparseRowsAndColumns(homotopyA, rowOrder);
     SparseMatrix jacobian(system.A.n);
 
-    for (int row = 0; row < system.A.n; row++) {
-        for (MatrixEntry* entry = system.A.rowHead[row];
+    for (int row = 0; row < targetJacobian.n; row++) {
+        for (MatrixEntry* entry = targetJacobian.rowHead[row];
              entry != nullptr; entry = entry->next) {
             addToMatrix(jacobian, row, entry->col, t * entry->value);
         }
     }
 
-    for (int row = 0; row < homotopyA.n; row++) {
-        for (MatrixEntry* entry = homotopyA.rowHead[row];
+    for (int row = 0; row < orderedHomotopyA.n; row++) {
+        for (MatrixEntry* entry = orderedHomotopyA.rowHead[row];
              entry != nullptr; entry = entry->next) {
             addToMatrix(jacobian, row, entry->col,
                         (1.0 - t) * entry->value);
@@ -310,13 +402,17 @@ vector<double> evalHomotopyJacobianT(const DcConvergenceProblem& problem,
     // 这里 h_t 是 n x 1 列向量，代码里用 vector<double> 保存。
     MnaSystem system = generateTargetSystem(problem, x);
     // f=Ax-b
-    vector<double> f = computeMnaResidual(system, x);
+    vector<int> rowOrder = buildHomotopyRowOrder(problem);
+    vector<double> f =
+        reorderVectorRows(computeMnaResidual(system, x), rowOrder);
+    SparseMatrix orderedHomotopyA =
+        reorderSparseRowsAndColumns(homotopyA, rowOrder);
 
     vector<double> deltaX(x.size(), 0.0);
     for (size_t i = 0; i < x.size(); i++) {
         deltaX[i] = x[i] - x0[i];
     }
-    vector<double> linear = sparseMatVec(homotopyA, deltaX);
+    vector<double> linear = sparseMatVec(orderedHomotopyA, deltaX);
 
     vector<double> jacobianT(x.size(), 0.0);
     for (size_t i = 0; i < x.size(); i++) {

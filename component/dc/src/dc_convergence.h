@@ -53,7 +53,7 @@ struct DcConvergenceOptions {
 
         int maxArclengthSteps = 500;
         double stepInitial = 0.1;
-        double stepMin = 1e-6;
+        double stepMin = 1e-8;
         double stepMax = 1.0;
         double stepGrowthFactor = 1.5;
         double stepReductionFactor = 0.5;

@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.16)
 
 project(lspice LANGUAGES CXX)
 
+include(CTest)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -91,3 +93,12 @@ add_executable(lspice_transient
 )
 target_link_libraries(lspice_transient PRIVATE lspice_trans)
 lspice_apply_warnings(lspice_transient)
+
+if(BUILD_TESTING)
+    add_executable(lspice_transient_test
+        component/trans/tests/transient_integration_test.cpp
+    )
+    target_link_libraries(lspice_transient_test PRIVATE lspice_trans)
+    lspice_apply_warnings(lspice_transient_test)
+    add_test(NAME transient_integration COMMAND lspice_transient_test)
+endif()

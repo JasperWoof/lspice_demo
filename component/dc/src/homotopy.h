@@ -10,11 +10,11 @@
 // 代码分成两层，对应两份笔记：
 //
 //   1. homotopy学习笔记：
-//      构造 modified FP homotopy 方程
+//      构造 row-reordered fixed-point homotopy 方程
 //
-//          h(x,t) = t * f(x) + (1 - t) * A_h * (x - x0)
+//          h(x,t) = t * P*f(x) + (1 - t) * I * (x - x0)
 //
-//      其中 A_h = diag(+1 for V(...), -1 for I(...))。
+//      其中 P 是电压源相关方程行重排。
 //
 //   2. arclength学习笔记：
 //      把 z = [x; t] 看成曲线变量，用切向量 predictor +

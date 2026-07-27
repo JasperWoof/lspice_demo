@@ -1,0 +1,20 @@
+* 3-stage CMOS ring oscillator with explicit startup state.
+VDD vdd 0 1.8
+MP1 n1 n3 vdd vdd PM W=8u L=1u AD=8p AS=8p PD=18u PS=18u
+MN1 n1 n3 0 0 NM W=4u L=1u AD=4p AS=4p PD=10u PS=10u
+MP2 n2 n1 vdd vdd PM W=8u L=1u AD=8p AS=8p PD=18u PS=18u
+MN2 n2 n1 0 0 NM W=4u L=1u AD=4p AS=4p PD=10u PS=10u
+MP3 n3 n2 vdd vdd PM W=8u L=1u AD=8p AS=8p PD=18u PS=18u
+MN3 n3 n2 0 0 NM W=4u L=1u AD=4p AS=4p PD=10u PS=10u
+C1 n1 0 20f
+C2 n2 0 20f
+C3 n3 0 20f
+RLEAK1 n1 0 1gig
+RLEAK2 n2 0 1gig
+RLEAK3 n3 0 1gig
+.MODEL NM NMOS KP=200u VTO=0.45 LAMBDA=0.02 GAMMA=0.1 PHI=0.7 IS=1e-14 GMIN=1e-14 TOX=20n CGSO=0.2n CGDO=0.2n CGBO=0.05n CJ=0.2m CJSW=0.1n PB=0.8 MJ=0.5 MJSW=0.33
+.MODEL PM PMOS KP=100u VTO=-0.45 LAMBDA=0.02 GAMMA=0.1 PHI=0.7 IS=1e-14 GMIN=1e-14 TOX=20n CGSO=0.2n CGDO=0.2n CGBO=0.05n CJ=0.2m CJSW=0.1n PB=0.8 MJ=0.5 MJSW=0.33
+.TRAN 5p 3n UIC
+.IC V(n1)=1.8 V(n2)=0 V(n3)=0.9
+.PROBE V(n1) V(n2) V(n3)
+.END
