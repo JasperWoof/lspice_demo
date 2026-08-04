@@ -1,0 +1,16 @@
+[NR] iter   1  max_update/tol = 999444.75  residual_l2 = 0.0014017282
+[NR] iter   2  max_update/tol = 997442.96  residual_l2 = 0.00033143509
+[NR] iter   3  max_update/tol = 993037.07  residual_l2 = 2.2233578e-05
+[NR] iter   4  max_update/tol = 133816.94  residual_l2 = 2.3062548e-12
+[NR] iter   5  max_update/tol = 0.013900045  residual_l2 = 8.9188065e-19
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: NR
+iterations: 5
+max_update/tol: 0.013900045
+residual_l2: 8.9188065e-19
+      V(VDD) = 1.8
+        V(Q) = 0.8999987721
+       V(QB) = 0.9000000042
+      I(VDD) = -0.0001649164505

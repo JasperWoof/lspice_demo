@@ -1,0 +1,2042 @@
+[NR] iter   1  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter   2  max_update/tol = 1000006.7  residual_l2 = inf
+[NR] iter   3  max_update/tol = 1000140.5  residual_l2 = inf
+[NR] iter   4  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter   5  max_update/tol = 492.65226  residual_l2 = inf
+[NR] iter   6  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter   7  max_update/tol = 493.13815  residual_l2 = inf
+[NR] iter   8  max_update/tol = 493.38145  residual_l2 = inf
+[NR] iter   9  max_update/tol = 493.625  residual_l2 = inf
+[NR] iter  10  max_update/tol = 493.86878  residual_l2 = inf
+[NR] iter  11  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  12  max_update/tol = 494.35708  residual_l2 = inf
+[NR] iter  13  max_update/tol = 494.60159  residual_l2 = inf
+[NR] iter  14  max_update/tol = 494.84634  residual_l2 = inf
+[NR] iter  15  max_update/tol = 495.09133  residual_l2 = inf
+[NR] iter  16  max_update/tol = 495.33657  residual_l2 = inf
+[NR] iter  17  max_update/tol = 495.58205  residual_l2 = inf
+[NR] iter  18  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  19  max_update/tol = 496.07374  residual_l2 = inf
+[NR] iter  20  max_update/tol = 496.31995  residual_l2 = inf
+[NR] iter  21  max_update/tol = 496.56641  residual_l2 = inf
+[NR] iter  22  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  23  max_update/tol = 497.06005  residual_l2 = inf
+[NR] iter  24  max_update/tol = 497.30725  residual_l2 = inf
+[NR] iter  25  max_update/tol = 497.55468  residual_l2 = inf
+[NR] iter  26  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  27  max_update/tol = 498.0503  residual_l2 = inf
+[NR] iter  28  max_update/tol = 498.29848  residual_l2 = inf
+[NR] iter  29  max_update/tol = 498.5469  residual_l2 = inf
+[NR] iter  30  max_update/tol = 498.79557  residual_l2 = inf
+[NR] iter  31  max_update/tol = 499.0445  residual_l2 = inf
+[NR] iter  32  max_update/tol = 499.29367  residual_l2 = inf
+[NR] iter  33  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  34  max_update/tol = 499.79275  residual_l2 = inf
+[NR] iter  35  max_update/tol = 500.04267  residual_l2 = inf
+[NR] iter  36  max_update/tol = 500.29284  residual_l2 = inf
+[NR] iter  37  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  38  max_update/tol = 500.79392  residual_l2 = inf
+[NR] iter  39  max_update/tol = 501.04484  residual_l2 = inf
+[NR] iter  40  max_update/tol = 501.29602  residual_l2 = inf
+[NR] iter  41  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  42  max_update/tol = 501.79912  residual_l2 = inf
+[NR] iter  43  max_update/tol = 502.05105  residual_l2 = inf
+[NR] iter  44  max_update/tol = 502.30323  residual_l2 = inf
+[NR] iter  45  max_update/tol = 502.55566  residual_l2 = inf
+[NR] iter  46  max_update/tol = 502.80835  residual_l2 = inf
+[NR] iter  47  max_update/tol = 503.0613  residual_l2 = inf
+[NR] iter  48  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  49  max_update/tol = 503.56795  residual_l2 = inf
+[NR] iter  50  max_update/tol = 503.82165  residual_l2 = inf
+[NR] iter  51  max_update/tol = 504.07562  residual_l2 = inf
+[NR] iter  52  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  53  max_update/tol = 504.58432  residual_l2 = inf
+[NR] iter  54  max_update/tol = 504.83905  residual_l2 = inf
+[NR] iter  55  max_update/tol = 505.09404  residual_l2 = inf
+[NR] iter  56  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  57  max_update/tol = 505.6048  residual_l2 = inf
+[NR] iter  58  max_update/tol = 505.86056  residual_l2 = inf
+[NR] iter  59  max_update/tol = 506.11659  residual_l2 = inf
+[NR] iter  60  max_update/tol = 506.37287  residual_l2 = inf
+[NR] iter  61  max_update/tol = 506.62941  residual_l2 = inf
+[NR] iter  62  max_update/tol = 506.88622  residual_l2 = inf
+[NR] iter  63  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  64  max_update/tol = 507.40061  residual_l2 = inf
+[NR] iter  65  max_update/tol = 507.65819  residual_l2 = inf
+[NR] iter  66  max_update/tol = 507.91604  residual_l2 = inf
+[NR] iter  67  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  68  max_update/tol = 508.43252  residual_l2 = inf
+[NR] iter  69  max_update/tol = 508.69116  residual_l2 = inf
+[NR] iter  70  max_update/tol = 508.95006  residual_l2 = inf
+[NR] iter  71  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  72  max_update/tol = 509.46864  residual_l2 = inf
+[NR] iter  73  max_update/tol = 509.72833  residual_l2 = inf
+[NR] iter  74  max_update/tol = 509.98829  residual_l2 = inf
+[NR] iter  75  max_update/tol = 510.24851  residual_l2 = inf
+[NR] iter  76  max_update/tol = 510.509  residual_l2 = inf
+[NR] iter  77  max_update/tol = 510.76975  residual_l2 = inf
+[NR] iter  78  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  79  max_update/tol = 511.29205  residual_l2 = inf
+[NR] iter  80  max_update/tol = 511.55361  residual_l2 = inf
+[NR] iter  81  max_update/tol = 511.81543  residual_l2 = inf
+[NR] iter  82  max_update/tol = 512.07752  residual_l2 = inf
+[NR] iter  83  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  84  max_update/tol = 512.6025  residual_l2 = inf
+[NR] iter  85  max_update/tol = 512.8654  residual_l2 = inf
+[NR] iter  86  max_update/tol = 513.12856  residual_l2 = inf
+[NR] iter  87  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  88  max_update/tol = 513.65571  residual_l2 = inf
+[NR] iter  89  max_update/tol = 513.91969  residual_l2 = inf
+[NR] iter  90  max_update/tol = 514.18393  residual_l2 = inf
+[NR] iter  91  max_update/tol = 514.44846  residual_l2 = inf
+[NR] iter  92  max_update/tol = 514.71325  residual_l2 = inf
+[NR] iter  93  max_update/tol = 514.97832  residual_l2 = inf
+[NR] iter  94  max_update/tol = 1000000  residual_l2 = inf
+[NR] iter  95  max_update/tol = 515.50927  residual_l2 = inf
+[NR] iter  96  max_update/tol = 515.77515  residual_l2 = inf
+[NR] iter  97  max_update/tol = 516.04132  residual_l2 = inf
+[NR] iter  98  max_update/tol = 2000000  residual_l2 = inf
+[NR] iter  99  max_update/tol = 516.57446  residual_l2 = inf
+[NR] iter 100  max_update/tol = 516.84145  residual_l2 = inf
+[source stepping lambda=0] iter   1  max_update/tol = 0  residual_l2 = 0
+[source stepping lambda=0.100000] iter   1  max_update/tol = 996682.3  residual_l2 = 0.38206674
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.100000] iter   2  max_update/tol = 546095.81  residual_l2 = 0.38058535
+         Armijo alpha = 0.00390625
+[source stepping lambda=0.100000] iter   3  max_update/tol = 998296.11  residual_l2 = 0.3776115
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.100000] iter   4  max_update/tol = 997717.88  residual_l2 = 0.37613646
+         Armijo alpha = 0.00390625
+[source stepping lambda=0.100000] iter   5  max_update/tol = 926414.46  residual_l2 = 0.28227236
+         Armijo alpha = 0.25
+[source stepping lambda=0.100000] iter   6  max_update/tol = 735396.77  residual_l2 = 0.0037141278
+[source stepping lambda=0.100000] iter   7  max_update/tol = 42507.542  residual_l2 = 0.0013803376
+[source stepping lambda=0.100000] iter   8  max_update/tol = 43776.439  residual_l2 = 0.00051614436
+[source stepping lambda=0.100000] iter   9  max_update/tol = 45297.495  residual_l2 = 0.00019416679
+[source stepping lambda=0.100000] iter  10  max_update/tol = 50529.566  residual_l2 = 7.2702404e-05
+[source stepping lambda=0.100000] iter  11  max_update/tol = 55822.368  residual_l2 = 2.5611187e-05
+[source stepping lambda=0.100000] iter  12  max_update/tol = 54907.849  residual_l2 = 7.6384842e-06
+[source stepping lambda=0.100000] iter  13  max_update/tol = 41390.542  residual_l2 = 1.8109444e-06
+[source stepping lambda=0.100000] iter  14  max_update/tol = 20032.814  residual_l2 = 2.6211348e-07
+[source stepping lambda=0.100000] iter  15  max_update/tol = 4015.7664  residual_l2 = 8.9597787e-09
+[source stepping lambda=0.100000] iter  16  max_update/tol = 138.86674  residual_l2 = 7.9849985e-11
+[source stepping lambda=0.100000] iter  17  max_update/tol = 0.28045529  residual_l2 = 1.8787814e-13
+[source stepping lambda=0.200000] iter   1  max_update/tol = 499002  residual_l2 = 3.1591859e-06
+[source stepping lambda=0.200000] iter   2  max_update/tol = 13889.882  residual_l2 = 3.5271041e-07
+[source stepping lambda=0.200000] iter   3  max_update/tol = 2203.5829  residual_l2 = 7.5380333e-09
+[source stepping lambda=0.200000] iter   4  max_update/tol = 47.172196  residual_l2 = 3.8674835e-11
+[source stepping lambda=0.200000] iter   5  max_update/tol = 0.054237741  residual_l2 = 4.6249356e-14
+[source stepping lambda=1.000000] iter   1  max_update/tol = 799680.13  residual_l2 = 0.0010711219
+[source stepping lambda=1.000000] iter   2  max_update/tol = 996453.2  residual_l2 = 0.00031562893
+[source stepping lambda=1.000000] iter   3  max_update/tol = 181507.17  residual_l2 = 0.00011112486
+[source stepping lambda=1.000000] iter   4  max_update/tol = 194614.08  residual_l2 = 8.0365052e-05
+[source stepping lambda=1.000000] iter   5  max_update/tol = 1235775.7  residual_l2 = 6.2748397e-05
+         Armijo alpha = 0.25
+[source stepping lambda=1.000000] iter   6  max_update/tol = 1154960.2  residual_l2 = 6.2730497e-05
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=1.000000] iter   7  max_update/tol = 120002.99  residual_l2 = 6.2730266e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter   8  max_update/tol = 106355.63  residual_l2 = 6.2730069e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter   9  max_update/tol = 95391.918  residual_l2 = 6.2729907e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  10  max_update/tol = 86386.532  residual_l2 = 6.2729781e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  11  max_update/tol = 78853.677  residual_l2 = 6.2729692e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  12  max_update/tol = 72455.752  residual_l2 = 6.2729642e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  13  max_update/tol = 66950.834  residual_l2 = 6.2729632e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  14  max_update/tol = 32077.491  residual_l2 = 6.2729518e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  15  max_update/tol = 30925.267  residual_l2 = 6.2729409e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  16  max_update/tol = 29844.98  residual_l2 = 6.2729303e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  17  max_update/tol = 28829.893  residual_l2 = 6.2729202e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  18  max_update/tol = 27874.093  residual_l2 = 6.2729105e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  19  max_update/tol = 26972.354  residual_l2 = 6.2729012e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  20  max_update/tol = 26120.038  residual_l2 = 6.2728924e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  21  max_update/tol = 25313.02  residual_l2 = 6.272884e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  22  max_update/tol = 24547.618  residual_l2 = 6.2728761e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  23  max_update/tol = 23820.533  residual_l2 = 6.2728685e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  24  max_update/tol = 23128.8  residual_l2 = 6.2728615e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  25  max_update/tol = 22469.751  residual_l2 = 6.2728548e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  26  max_update/tol = 21840.973  residual_l2 = 6.2728487e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  27  max_update/tol = 21240.283  residual_l2 = 6.272843e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  28  max_update/tol = 20665.698  residual_l2 = 6.2728377e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  29  max_update/tol = 20115.414  residual_l2 = 6.2728329e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  30  max_update/tol = 19587.786  residual_l2 = 6.2728285e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  31  max_update/tol = 19081.311  residual_l2 = 6.2728247e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  32  max_update/tol = 18594.613  residual_l2 = 6.2728212e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  33  max_update/tol = 18126.428  residual_l2 = 6.2728183e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  34  max_update/tol = 17675.595  residual_l2 = 6.2728157e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  35  max_update/tol = 17241.047  residual_l2 = 6.2728137e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  36  max_update/tol = 16821.797  residual_l2 = 6.2728121e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  37  max_update/tol = 16416.935  residual_l2 = 6.272811e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  38  max_update/tol = 16025.619  residual_l2 = 6.2728103e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  39  max_update/tol = 15647.067  residual_l2 = 6.27281e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  40  max_update/tol = 7699.1016  residual_l2 = 6.2728041e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  41  max_update/tol = 7608.3398  residual_l2 = 6.2727982e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  42  max_update/tol = 7518.9928  residual_l2 = 6.2727923e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  43  max_update/tol = 7431.0208  residual_l2 = 6.2727865e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  44  max_update/tol = 7344.3857  residual_l2 = 6.2727807e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  45  max_update/tol = 7259.0505  residual_l2 = 6.272775e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  46  max_update/tol = 7174.9798  residual_l2 = 6.2727693e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  47  max_update/tol = 7092.139  residual_l2 = 6.2727637e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  48  max_update/tol = 7010.4949  residual_l2 = 6.272758e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  49  max_update/tol = 6930.0156  residual_l2 = 6.2727525e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  50  max_update/tol = 6850.6698  residual_l2 = 6.2727469e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  51  max_update/tol = 6772.4277  residual_l2 = 6.2727414e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  52  max_update/tol = 6695.2601  residual_l2 = 6.272736e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  53  max_update/tol = 6619.1391  residual_l2 = 6.2727305e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  54  max_update/tol = 6544.0376  residual_l2 = 6.2727251e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  55  max_update/tol = 6469.9291  residual_l2 = 6.2727198e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  56  max_update/tol = 6396.7884  residual_l2 = 6.2727145e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  57  max_update/tol = 6324.5908  residual_l2 = 6.2727092e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  58  max_update/tol = 6253.3124  residual_l2 = 6.2727039e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  59  max_update/tol = 6182.9301  residual_l2 = 6.2726987e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  60  max_update/tol = 6113.4216  residual_l2 = 6.2726935e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  61  max_update/tol = 6044.7652  residual_l2 = 6.2726883e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  62  max_update/tol = 5976.9399  residual_l2 = 6.2726832e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  63  max_update/tol = 5909.9253  residual_l2 = 6.272678e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  64  max_update/tol = 5843.7017  residual_l2 = 6.272673e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  65  max_update/tol = 5778.2499  residual_l2 = 6.2726679e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  66  max_update/tol = 5713.5514  residual_l2 = 6.2726628e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  67  max_update/tol = 5649.5881  residual_l2 = 6.2726578e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  68  max_update/tol = 5586.3426  residual_l2 = 6.2726528e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  69  max_update/tol = 5523.7979  residual_l2 = 6.2726478e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  70  max_update/tol = 5461.9376  residual_l2 = 6.2726429e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  71  max_update/tol = 5400.7457  residual_l2 = 6.2726379e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  72  max_update/tol = 5340.2067  residual_l2 = 6.272633e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  73  max_update/tol = 5280.3056  residual_l2 = 6.2726281e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  74  max_update/tol = 5221.0278  residual_l2 = 6.2726232e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  75  max_update/tol = 5162.359  residual_l2 = 6.2726183e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  76  max_update/tol = 5119.4368  residual_l2 = 6.2726134e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  77  max_update/tol = 5086.3824  residual_l2 = 6.2726085e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  78  max_update/tol = 5053.6629  residual_l2 = 6.2726036e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  79  max_update/tol = 5021.2725  residual_l2 = 6.2725987e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  80  max_update/tol = 4989.2052  residual_l2 = 6.2725939e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  81  max_update/tol = 4957.4556  residual_l2 = 6.272589e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  82  max_update/tol = 4926.018  residual_l2 = 6.2725841e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  83  max_update/tol = 4894.887  residual_l2 = 6.2725793e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  84  max_update/tol = 4864.0574  residual_l2 = 6.2725744e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  85  max_update/tol = 4833.5239  residual_l2 = 6.2725695e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  86  max_update/tol = 4803.2814  residual_l2 = 6.2725646e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  87  max_update/tol = 4773.3251  residual_l2 = 6.2725597e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  88  max_update/tol = 4743.6499  residual_l2 = 6.2725547e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  89  max_update/tol = 4714.2511  residual_l2 = 6.2725498e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  90  max_update/tol = 4685.1241  residual_l2 = 6.2725448e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  91  max_update/tol = 4656.2641  residual_l2 = 6.2725398e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  92  max_update/tol = 4627.6668  residual_l2 = 6.2725348e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  93  max_update/tol = 4599.3277  residual_l2 = 6.2725298e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  94  max_update/tol = 4571.2424  residual_l2 = 6.2725247e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  95  max_update/tol = 4543.4068  residual_l2 = 6.2725196e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  96  max_update/tol = 4515.8166  residual_l2 = 6.2725145e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  97  max_update/tol = 4488.4677  residual_l2 = 6.2725093e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  98  max_update/tol = 4461.3563  residual_l2 = 6.2725041e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  99  max_update/tol = 4434.4782  residual_l2 = 6.2724989e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter 100  max_update/tol = 4407.8297  residual_l2 = 6.2724936e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.600000] iter   1  max_update/tol = 666222.52  residual_l2 = 9.4780487e-05
+[source stepping lambda=0.600000] iter   2  max_update/tol = 56470.597  residual_l2 = 2.3623003e-05
+[source stepping lambda=0.600000] iter   3  max_update/tol = 30153.871  residual_l2 = 5.4049769e-06
+[source stepping lambda=0.600000] iter   4  max_update/tol = 15601.373  residual_l2 = 1.2799854e-06
+[source stepping lambda=0.600000] iter   5  max_update/tol = 7937.4446  residual_l2 = 3.1903423e-07
+[source stepping lambda=0.600000] iter   6  max_update/tol = 4003.6578  residual_l2 = 7.9780212e-08
+[source stepping lambda=0.600000] iter   7  max_update/tol = 2010.6673  residual_l2 = 1.9947652e-08
+[source stepping lambda=0.600000] iter   8  max_update/tol = 1007.5557  residual_l2 = 4.9872271e-09
+[source stepping lambda=0.600000] iter   9  max_update/tol = 504.33297  residual_l2 = 1.2468357e-09
+[source stepping lambda=0.600000] iter  10  max_update/tol = 252.30133  residual_l2 = 3.1170231e-10
+[source stepping lambda=0.600000] iter  11  max_update/tol = 126.17611  residual_l2 = 7.7914511e-11
+[source stepping lambda=0.600000] iter  12  max_update/tol = 63.077842  residual_l2 = 1.9467011e-11
+[source stepping lambda=0.600000] iter  13  max_update/tol = 31.503246  residual_l2 = 4.8550867e-12
+[source stepping lambda=0.600000] iter  14  max_update/tol = 15.676768  residual_l2 = 1.2021811e-12
+[source stepping lambda=0.600000] iter  15  max_update/tol = 7.6902139  residual_l2 = 2.8928016e-13
+[source stepping lambda=0.600000] iter  16  max_update/tol = 3.5673062  residual_l2 = 6.2246519e-14
+[source stepping lambda=0.600000] iter  17  max_update/tol = 1.3475169  residual_l2 = 8.881843e-15
+[source stepping lambda=0.600000] iter  18  max_update/tol = 0.26905451  residual_l2 = 3.5391225e-16
+[source stepping lambda=1.000000] iter   1  max_update/tol = 399840.06  residual_l2 = 0.00026765015
+[source stepping lambda=1.000000] iter   2  max_update/tol = 707980.37  residual_l2 = 0.00024418382
+         Armijo alpha = 0.015625
+[source stepping lambda=1.000000] iter   3  max_update/tol = 984308.48  residual_l2 = 6.9055901e-05
+[source stepping lambda=1.000000] iter   4  max_update/tol = 1082825.1  residual_l2 = 6.1948852e-05
+[source stepping lambda=1.000000] iter   5  max_update/tol = 244026.1  residual_l2 = 6.1948741e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter   6  max_update/tol = 322564.65  residual_l2 = 6.1948633e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter   7  max_update/tol = 475812.11  residual_l2 = 6.1948525e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter   8  max_update/tol = 907056.54  residual_l2 = 6.194842e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter   9  max_update/tol = 483789.37  residual_l2 = 6.1948319e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  10  max_update/tol = 325890.25  residual_l2 = 6.1948222e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  11  max_update/tol = 245654.78  residual_l2 = 6.1948129e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  12  max_update/tol = 197093.82  residual_l2 = 6.1948041e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  13  max_update/tol = 164542.99  residual_l2 = 6.1947956e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  14  max_update/tol = 141205.09  residual_l2 = 6.1947877e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  15  max_update/tol = 123653.65  residual_l2 = 6.1947801e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  16  max_update/tol = 109973.93  residual_l2 = 6.194773e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  17  max_update/tol = 99012.045  residual_l2 = 6.1947663e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  18  max_update/tol = 90031.212  residual_l2 = 6.1947601e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  19  max_update/tol = 82538.881  residual_l2 = 6.1947543e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  20  max_update/tol = 76193.293  residual_l2 = 6.1947489e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  21  max_update/tol = 70749.873  residual_l2 = 6.194744e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  22  max_update/tol = 66028.979  residual_l2 = 6.1947395e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  23  max_update/tol = 64502.02  residual_l2 = 6.1947354e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  24  max_update/tol = 68840.61  residual_l2 = 6.1947318e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  25  max_update/tol = 73812.598  residual_l2 = 6.1947287e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  26  max_update/tol = 79567.725  residual_l2 = 6.194726e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  27  max_update/tol = 86306.993  residual_l2 = 6.1947237e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  28  max_update/tol = 94306.548  residual_l2 = 6.1947219e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  29  max_update/tol = 103956.61  residual_l2 = 6.1947205e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  30  max_update/tol = 115827.02  residual_l2 = 6.1947195e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  31  max_update/tol = 130784.02  residual_l2 = 6.1947191e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  32  max_update/tol = 150211.84  residual_l2 = 6.194719e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=1.000000] iter  33  max_update/tol = 88233.972  residual_l2 = 6.1947157e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  34  max_update/tol = 96691.117  residual_l2 = 6.1947125e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  35  max_update/tol = 106950.6  residual_l2 = 6.1947094e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  36  max_update/tol = 119657.35  residual_l2 = 6.1947064e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  37  max_update/tol = 135805.71  residual_l2 = 6.1947035e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  38  max_update/tol = 157013.06  residual_l2 = 6.1947007e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  39  max_update/tol = 186098.46  residual_l2 = 6.194698e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  40  max_update/tol = 228453.32  residual_l2 = 6.1946955e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  41  max_update/tol = 295842.49  residual_l2 = 6.194693e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  42  max_update/tol = 419773.21  residual_l2 = 6.1946906e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  43  max_update/tol = 430485.19  residual_l2 = 6.1946882e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  44  max_update/tol = 300753.11  residual_l2 = 6.1946859e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  45  max_update/tol = 231059.12  residual_l2 = 6.1946836e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  46  max_update/tol = 187557.51  residual_l2 = 6.1946813e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  47  max_update/tol = 157818.38  residual_l2 = 6.194679e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  48  max_update/tol = 136202.63  residual_l2 = 6.1946768e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  49  max_update/tol = 119781.72  residual_l2 = 6.1946745e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  50  max_update/tol = 106883.79  residual_l2 = 6.1946723e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  51  max_update/tol = 96484.867  residual_l2 = 6.19467e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  52  max_update/tol = 87922.772  residual_l2 = 6.1946678e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  53  max_update/tol = 80750.283  residual_l2 = 6.1946656e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  54  max_update/tol = 74654.461  residual_l2 = 6.1946634e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  55  max_update/tol = 69409.773  residual_l2 = 6.1946612e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  56  max_update/tol = 64849.564  residual_l2 = 6.194659e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  57  max_update/tol = 60848.023  residual_l2 = 6.1946569e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  58  max_update/tol = 57308.391  residual_l2 = 6.1946547e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  59  max_update/tol = 54155.034  residual_l2 = 6.1946526e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  60  max_update/tol = 51327.976  residual_l2 = 6.1946505e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  61  max_update/tol = 48779.046  residual_l2 = 6.1946484e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  62  max_update/tol = 46469.11  residual_l2 = 6.1946462e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  63  max_update/tol = 44366.047  residual_l2 = 6.1946442e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  64  max_update/tol = 42443.245  residual_l2 = 6.1946421e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  65  max_update/tol = 40678.469  residual_l2 = 6.19464e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  66  max_update/tol = 39052.996  residual_l2 = 6.194638e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  67  max_update/tol = 37550.949  residual_l2 = 6.1946359e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  68  max_update/tol = 36158.774  residual_l2 = 6.1946339e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  69  max_update/tol = 34864.833  residual_l2 = 6.1946319e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  70  max_update/tol = 33659.074  residual_l2 = 6.1946299e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  71  max_update/tol = 32532.773  residual_l2 = 6.1946279e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  72  max_update/tol = 31478.318  residual_l2 = 6.1946259e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  73  max_update/tol = 30489.04  residual_l2 = 6.194624e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  74  max_update/tol = 29559.072  residual_l2 = 6.194622e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  75  max_update/tol = 28683.227  residual_l2 = 6.1946201e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  76  max_update/tol = 27856.91  residual_l2 = 6.1946182e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  77  max_update/tol = 27076.042  residual_l2 = 6.1946163e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  78  max_update/tol = 26336.943  residual_l2 = 6.1946144e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  79  max_update/tol = 25636.356  residual_l2 = 6.1946125e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  80  max_update/tol = 24971.342  residual_l2 = 6.1946106e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  81  max_update/tol = 24339.254  residual_l2 = 6.1946088e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  82  max_update/tol = 23737.702  residual_l2 = 6.1946069e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  83  max_update/tol = 23164.521  residual_l2 = 6.1946051e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  84  max_update/tol = 22617.745  residual_l2 = 6.1946033e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  85  max_update/tol = 22095.587  residual_l2 = 6.1946015e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  86  max_update/tol = 21596.416  residual_l2 = 6.1945997e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  87  max_update/tol = 21118.745  residual_l2 = 6.1945979e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  88  max_update/tol = 20661.209  residual_l2 = 6.1945961e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  89  max_update/tol = 20222.559  residual_l2 = 6.1945944e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  90  max_update/tol = 19801.644  residual_l2 = 6.1945927e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  91  max_update/tol = 19397.408  residual_l2 = 6.1945909e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  92  max_update/tol = 19008.875  residual_l2 = 6.1945892e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  93  max_update/tol = 18635.144  residual_l2 = 6.1945875e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  94  max_update/tol = 18275.383  residual_l2 = 6.1945858e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  95  max_update/tol = 17928.819  residual_l2 = 6.1945842e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  96  max_update/tol = 17594.737  residual_l2 = 6.1945825e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  97  max_update/tol = 17272.472  residual_l2 = 6.1945809e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  98  max_update/tol = 16961.404  residual_l2 = 6.1945793e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter  99  max_update/tol = 16660.957  residual_l2 = 6.1945777e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=1.000000] iter 100  max_update/tol = 16370.595  residual_l2 = 6.1945761e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.800000] iter   1  max_update/tol = 249875.06  residual_l2 = 6.6644711e-05
+[source stepping lambda=0.800000] iter   2  max_update/tol = 236662.33  residual_l2 = 6.065783e-05
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.800000] iter   3  max_update/tol = 976285.95  residual_l2 = 1.0848248e-05
+[source stepping lambda=0.800000] iter   4  max_update/tol = 36815.032  residual_l2 = 2.5484841e-06
+[source stepping lambda=0.800000] iter   5  max_update/tol = 18962.769  residual_l2 = 4.1164594e-07
+[source stepping lambda=0.800000] iter   6  max_update/tol = 4156.2387  residual_l2 = 1.7603815e-08
+[source stepping lambda=0.800000] iter   7  max_update/tol = 160.94846  residual_l2 = 2.2043814e-10
+[source stepping lambda=0.800000] iter   8  max_update/tol = 0.27996637  residual_l2 = 3.8639084e-13
+[source stepping lambda=1.000000] iter   1  max_update/tol = 662728.68  residual_l2 = 8.3260109e-05
+[source stepping lambda=1.000000] iter   2  max_update/tol = 62209.375  residual_l2 = 8.325867e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   3  max_update/tol = 70700.939  residual_l2 = 8.3257439e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   4  max_update/tol = 79467.098  residual_l2 = 8.3256425e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   5  max_update/tol = 88724.023  residual_l2 = 8.3255624e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   6  max_update/tol = 98913.861  residual_l2 = 8.3255029e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   7  max_update/tol = 110672.89  residual_l2 = 8.3254631e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   8  max_update/tol = 124870.33  residual_l2 = 8.3254427e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter   9  max_update/tol = 142763.22  residual_l2 = 8.3254414e-05
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=1.000000] iter  10  max_update/tol = 83171.822  residual_l2 = 8.3253929e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  11  max_update/tol = 90627.171  residual_l2 = 8.3253484e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  12  max_update/tol = 99542.027  residual_l2 = 8.3253078e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  13  max_update/tol = 110400.83  residual_l2 = 8.3252711e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  14  max_update/tol = 123925.7  residual_l2 = 8.3252383e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  15  max_update/tol = 141243.8  residual_l2 = 8.3252093e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  16  max_update/tol = 164218.69  residual_l2 = 8.3251843e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  17  max_update/tol = 196170.55  residual_l2 = 8.3251632e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  18  max_update/tol = 243646.19  residual_l2 = 8.325146e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  19  max_update/tol = 321598.55  residual_l2 = 8.3251327e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  20  max_update/tol = 473259.62  residual_l2 = 8.3251233e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  21  max_update/tol = 896953.49  residual_l2 = 8.325118e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  22  max_update/tol = 859777.73  residual_l2 = 8.3251166e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  23  max_update/tol = 300287.65  residual_l2 = 8.3251026e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  24  max_update/tol = 230788.36  residual_l2 = 8.3250896e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  25  max_update/tol = 187383.02  residual_l2 = 8.3250774e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  26  max_update/tol = 160567.22  residual_l2 = 8.3250663e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  27  max_update/tol = 191030.02  residual_l2 = 8.325056e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  28  max_update/tol = 235829.1  residual_l2 = 8.3250467e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  29  max_update/tol = 308200  residual_l2 = 8.3250383e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  30  max_update/tol = 444913.31  residual_l2 = 8.3250309e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  31  max_update/tol = 800452.31  residual_l2 = 8.3250244e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  32  max_update/tol = 744747.43  residual_l2 = 8.325018e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  33  max_update/tol = 426522.2  residual_l2 = 8.3250108e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  34  max_update/tol = 298711.49  residual_l2 = 8.3250031e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  35  max_update/tol = 229765.98  residual_l2 = 8.3249946e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  36  max_update/tol = 186630.35  residual_l2 = 8.3249855e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  37  max_update/tol = 157096.41  residual_l2 = 8.3249757e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  38  max_update/tol = 135606.71  residual_l2 = 8.3249653e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  39  max_update/tol = 119268.47  residual_l2 = 8.3249542e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  40  max_update/tol = 126808.76  residual_l2 = 8.3249424e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  41  max_update/tol = 144772.45  residual_l2 = 8.32493e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  42  max_update/tol = 168745.58  residual_l2 = 8.3249169e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  43  max_update/tol = 202352.43  residual_l2 = 8.3249032e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  44  max_update/tol = 252864.88  residual_l2 = 8.3248888e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  45  max_update/tol = 337334.91  residual_l2 = 8.3248737e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  46  max_update/tol = 1014727.6  residual_l2 = 8.3248726e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  47  max_update/tol = 735320.16  residual_l2 = 8.3248714e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  48  max_update/tol = 422031.76  residual_l2 = 8.3248709e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=1.000000] iter  49  max_update/tol = 173214.53  residual_l2 = 8.3248551e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  50  max_update/tol = 147178.15  residual_l2 = 8.3248393e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  51  max_update/tol = 127878.4  residual_l2 = 8.3248235e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  52  max_update/tol = 112998.77  residual_l2 = 8.3248078e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  53  max_update/tol = 101175.63  residual_l2 = 8.3247922e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  54  max_update/tol = 91553.826  residual_l2 = 8.3247766e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  55  max_update/tol = 83570.057  residual_l2 = 8.324761e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  56  max_update/tol = 76838.06  residual_l2 = 8.3247455e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  57  max_update/tol = 71084.144  residual_l2 = 8.3247301e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  58  max_update/tol = 66108.965  residual_l2 = 8.3247147e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  59  max_update/tol = 61763.886  residual_l2 = 8.3246994e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  60  max_update/tol = 57935.817  residual_l2 = 8.3246842e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  61  max_update/tol = 54537.189  residual_l2 = 8.324669e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  62  max_update/tol = 51499.137  residual_l2 = 8.3246539e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  63  max_update/tol = 48766.761  residual_l2 = 8.3246389e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  64  max_update/tol = 46295.755  residual_l2 = 8.324624e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  65  max_update/tol = 44049.969  residual_l2 = 8.3246091e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  66  max_update/tol = 41999.616  residual_l2 = 8.3245943e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  67  max_update/tol = 40119.929  residual_l2 = 8.3245796e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  68  max_update/tol = 38390.147  residual_l2 = 8.324565e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  69  max_update/tol = 36792.736  residual_l2 = 8.3245505e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  70  max_update/tol = 35312.784  residual_l2 = 8.3245361e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  71  max_update/tol = 33937.532  residual_l2 = 8.3245218e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  72  max_update/tol = 32655.994  residual_l2 = 8.3245076e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  73  max_update/tol = 31458.668  residual_l2 = 8.3244935e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  74  max_update/tol = 30337.271  residual_l2 = 8.3244795e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  75  max_update/tol = 29284.58  residual_l2 = 8.3244657e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  76  max_update/tol = 28294.249  residual_l2 = 8.324452e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  77  max_update/tol = 27360.683  residual_l2 = 8.3244384e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  78  max_update/tol = 26478.931  residual_l2 = 8.3244249e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  79  max_update/tol = 25644.595  residual_l2 = 8.3244116e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  80  max_update/tol = 24853.754  residual_l2 = 8.3243985e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  81  max_update/tol = 24102.905  residual_l2 = 8.3243855e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  82  max_update/tol = 23388.903  residual_l2 = 8.3243727e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  83  max_update/tol = 22708.92  residual_l2 = 8.32436e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  84  max_update/tol = 22060.405  residual_l2 = 8.3243476e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  85  max_update/tol = 21441.051  residual_l2 = 8.3243353e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  86  max_update/tol = 20848.765  residual_l2 = 8.3243233e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  87  max_update/tol = 20281.646  residual_l2 = 8.3243114e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  88  max_update/tol = 19737.963  residual_l2 = 8.3242998e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  89  max_update/tol = 19216.132  residual_l2 = 8.3242884e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  90  max_update/tol = 18714.71  residual_l2 = 8.3242773e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  91  max_update/tol = 18232.368  residual_l2 = 8.3242664e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  92  max_update/tol = 17767.891  residual_l2 = 8.3242558e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  93  max_update/tol = 17320.157  residual_l2 = 8.3242454e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  94  max_update/tol = 16888.134  residual_l2 = 8.3242354e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  95  max_update/tol = 16470.87  residual_l2 = 8.3242256e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  96  max_update/tol = 16067.483  residual_l2 = 8.3242162e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  97  max_update/tol = 15677.158  residual_l2 = 8.3242071e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  98  max_update/tol = 15299.138  residual_l2 = 8.3241984e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter  99  max_update/tol = 14932.72  residual_l2 = 8.3241901e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=1.000000] iter 100  max_update/tol = 14577.252  residual_l2 = 8.3241821e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.900000] iter   1  max_update/tol = 495582.81  residual_l2 = 2.6518361e-05
+[source stepping lambda=0.900000] iter   2  max_update/tol = 362054.46  residual_l2 = 2.6255003e-05
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.900000] iter   3  max_update/tol = 326619.97  residual_l2 = 2.6237534e-05
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.900000] iter   4  max_update/tol = 57902.005  residual_l2 = 2.6237435e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.900000] iter   5  max_update/tol = 65462.308  residual_l2 = 2.6237352e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.900000] iter   6  max_update/tol = 73784.243  residual_l2 = 2.6237288e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.900000] iter   7  max_update/tol = 83006.822  residual_l2 = 2.623725e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.900000] iter   8  max_update/tol = 93407.261  residual_l2 = 2.6237245e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.900000] iter   9  max_update/tol = 52726.484  residual_l2 = 2.6237207e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  10  max_update/tol = 56171.881  residual_l2 = 2.6237174e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  11  max_update/tol = 59975.49  residual_l2 = 2.6237146e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  12  max_update/tol = 64216.967  residual_l2 = 2.6237123e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  13  max_update/tol = 68997.652  residual_l2 = 2.6237105e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  14  max_update/tol = 74448.57  residual_l2 = 2.6237093e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  15  max_update/tol = 80742.45  residual_l2 = 2.6237086e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  16  max_update/tol = 88112.249  residual_l2 = 2.6237085e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.900000] iter  17  max_update/tol = 48440.286  residual_l2 = 2.6237072e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  18  max_update/tol = 50964.491  residual_l2 = 2.6237059e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  19  max_update/tol = 53757.443  residual_l2 = 2.6237048e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  20  max_update/tol = 56865.612  residual_l2 = 2.6237038e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  21  max_update/tol = 60346.693  residual_l2 = 2.623703e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  22  max_update/tol = 64273.239  residual_l2 = 2.6237022e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  23  max_update/tol = 68737.775  residual_l2 = 2.6237016e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  24  max_update/tol = 73860.208  residual_l2 = 2.6237011e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  25  max_update/tol = 79798.774  residual_l2 = 2.6237008e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  26  max_update/tol = 86766.705  residual_l2 = 2.6237005e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  27  max_update/tol = 95058.422  residual_l2 = 2.6237004e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.900000] iter  28  max_update/tol = 52546.128  residual_l2 = 2.6237e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  29  max_update/tol = 55472.348  residual_l2 = 2.6236997e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  30  max_update/tol = 58742.412  residual_l2 = 2.6236993e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  31  max_update/tol = 62420.805  residual_l2 = 2.623699e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  32  max_update/tol = 66589.208  residual_l2 = 2.6236988e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  33  max_update/tol = 71352.635  residual_l2 = 2.6236985e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  34  max_update/tol = 76848.408  residual_l2 = 2.6236983e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  35  max_update/tol = 83259.616  residual_l2 = 2.6236982e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  36  max_update/tol = 90835.918  residual_l2 = 2.623698e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  37  max_update/tol = 99926.82  residual_l2 = 2.6236979e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  38  max_update/tol = 111037.14  residual_l2 = 2.6236978e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  39  max_update/tol = 124924.07  residual_l2 = 2.6236978e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  40  max_update/tol = 142777.37  residual_l2 = 2.6236978e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.900000] iter  41  max_update/tol = 83289.921  residual_l2 = 2.6236977e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  42  max_update/tol = 90863.184  residual_l2 = 2.6236976e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  43  max_update/tol = 99950.663  residual_l2 = 2.6236976e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  44  max_update/tol = 111056.97  residual_l2 = 2.6236975e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  45  max_update/tol = 124938.94  residual_l2 = 2.6236974e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  46  max_update/tol = 142785.75  residual_l2 = 2.6236974e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  47  max_update/tol = 166579.08  residual_l2 = 2.6236974e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  48  max_update/tol = 199885.14  residual_l2 = 2.6236973e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  49  max_update/tol = 249834.38  residual_l2 = 2.6236973e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  50  max_update/tol = 333057.02  residual_l2 = 2.6236973e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  51  max_update/tol = 499405.14  residual_l2 = 2.6236973e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.900000] iter  52  max_update/tol = 203982.11  residual_l2 = 2.6236973e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  53  max_update/tol = 169426.5  residual_l2 = 2.6236973e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  54  max_update/tol = 144883.15  residual_l2 = 2.6236973e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  55  max_update/tol = 126551.21  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  56  max_update/tol = 112337.57  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  57  max_update/tol = 100994.59  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  58  max_update/tol = 91732.375  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  59  max_update/tol = 84026.476  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  60  max_update/tol = 77515.034  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  61  max_update/tol = 71940.301  residual_l2 = 2.6236972e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.900000] iter  62  max_update/tol = 34722.018  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  63  max_update/tol = 33557.239  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  64  max_update/tol = 32468.081  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  65  max_update/tol = 31447.411  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  66  max_update/tol = 30488.967  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  67  max_update/tol = 29587.225  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  68  max_update/tol = 28737.3  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  69  max_update/tol = 27934.848  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  70  max_update/tol = 27176.001  residual_l2 = 2.6236972e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.900000] iter  71  max_update/tol = 13405.992  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  72  max_update/tol = 13228.723  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  73  max_update/tol = 13056.082  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  74  max_update/tol = 12887.889  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  75  max_update/tol = 12723.976  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  76  max_update/tol = 12564.18  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  77  max_update/tol = 12408.349  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  78  max_update/tol = 12256.337  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  79  max_update/tol = 12108.004  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.900000] iter  80  max_update/tol = 11963.22  residual_l2 = 2.6236972e-05
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.850000] iter   1  max_update/tol = 329418.47  residual_l2 = 8.8422303e-06
+[source stepping lambda=0.850000] iter   2  max_update/tol = 321149.52  residual_l2 = 7.9643873e-06
+         Armijo alpha = 0.25
+[source stepping lambda=0.850000] iter   3  max_update/tol = 109014.64  residual_l2 = 7.9604477e-06
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.850000] iter   4  max_update/tol = 88254.036  residual_l2 = 7.9598802e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.850000] iter   5  max_update/tol = 24711.007  residual_l2 = 7.9598731e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter   1  max_update/tol = 197187.91  residual_l2 = 2.7847086e-06
+[source stepping lambda=0.825000] iter   2  max_update/tol = 115858.95  residual_l2 = 1.5595807e-06
+[source stepping lambda=0.825000] iter   3  max_update/tol = 240367.29  residual_l2 = 1.3667429e-06
+         Armijo alpha = 0.5
+[source stepping lambda=0.825000] iter   4  max_update/tol = 34328.026  residual_l2 = 1.3648865e-06
+         Armijo alpha = 0.001953125
+[source stepping lambda=0.825000] iter   5  max_update/tol = 25702.072  residual_l2 = 1.3627538e-06
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.825000] iter   6  max_update/tol = 34396.185  residual_l2 = 1.3622686e-06
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.825000] iter   7  max_update/tol = 25112.623  residual_l2 = 1.3608796e-06
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.825000] iter   8  max_update/tol = 32745.107  residual_l2 = 1.3607618e-06
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.825000] iter   9  max_update/tol = 22882.749  residual_l2 = 1.3596194e-06
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.825000] iter  10  max_update/tol = 28629.21  residual_l2 = 1.3592033e-06
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.825000] iter  11  max_update/tol = 18765.218  residual_l2 = 1.3580819e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.825000] iter  12  max_update/tol = 22244.793  residual_l2 = 1.3572149e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.825000] iter  13  max_update/tol = 27040.288  residual_l2 = 1.3568653e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.825000] iter  14  max_update/tol = 16976.634  residual_l2 = 1.3559112e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.825000] iter  15  max_update/tol = 19456.21  residual_l2 = 1.3550838e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.825000] iter  16  max_update/tol = 22622.475  residual_l2 = 1.3544858e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.825000] iter  17  max_update/tol = 26756.901  residual_l2 = 1.3542963e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.825000] iter  18  max_update/tol = 16145.452  residual_l2 = 1.3535149e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.825000] iter  19  max_update/tol = 17969.908  residual_l2 = 1.3528078e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.825000] iter  20  max_update/tol = 20143.535  residual_l2 = 1.3522176e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.825000] iter  21  max_update/tol = 22752.395  residual_l2 = 1.3518061e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.825000] iter  22  max_update/tol = 25904.37  residual_l2 = 1.3516633e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.825000] iter  23  max_update/tol = 14865.939  residual_l2 = 1.3510242e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  24  max_update/tol = 16006.447  residual_l2 = 1.3504192e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  25  max_update/tol = 17269.037  residual_l2 = 1.3498603e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  26  max_update/tol = 18665.804  residual_l2 = 1.3493619e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  27  max_update/tol = 20208.772  residual_l2 = 1.348941e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  28  max_update/tol = 21909.358  residual_l2 = 1.3486176e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  29  max_update/tol = 23777.743  residual_l2 = 1.3484147e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  30  max_update/tol = 25822.22  residual_l2 = 1.3483577e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.825000] iter  31  max_update/tol = 14024.34  residual_l2 = 1.3478777e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  32  max_update/tol = 14623.92  residual_l2 = 1.3474132e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  33  max_update/tol = 15247.201  residual_l2 = 1.3469663e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  34  max_update/tol = 15894.168  residual_l2 = 1.346539e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  35  max_update/tol = 16564.763  residual_l2 = 1.3461335e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  36  max_update/tol = 17258.914  residual_l2 = 1.3457519e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  37  max_update/tol = 17976.578  residual_l2 = 1.3453962e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  38  max_update/tol = 18717.774  residual_l2 = 1.3450685e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  39  max_update/tol = 19482.64  residual_l2 = 1.3447707e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  40  max_update/tol = 20271.482  residual_l2 = 1.3445046e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  41  max_update/tol = 21084.822  residual_l2 = 1.344272e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  42  max_update/tol = 21923.461  residual_l2 = 1.3440743e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  43  max_update/tol = 22788.526  residual_l2 = 1.3439131e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  44  max_update/tol = 23681.525  residual_l2 = 1.3437897e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  45  max_update/tol = 24604.397  residual_l2 = 1.3437053e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  46  max_update/tol = 25559.559  residual_l2 = 1.3436609e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  47  max_update/tol = 26549.959  residual_l2 = 1.3436576e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.825000] iter  48  max_update/tol = 13789.564  residual_l2 = 1.3433692e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  49  max_update/tol = 14055.463  residual_l2 = 1.3430868e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  50  max_update/tol = 14327.014  residual_l2 = 1.3428104e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  51  max_update/tol = 14604.536  residual_l2 = 1.3425401e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  52  max_update/tol = 14888.368  residual_l2 = 1.342276e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  53  max_update/tol = 15178.878  residual_l2 = 1.3420183e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  54  max_update/tol = 15476.46  residual_l2 = 1.3417669e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  55  max_update/tol = 15781.537  residual_l2 = 1.341522e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  56  max_update/tol = 16094.563  residual_l2 = 1.3412836e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  57  max_update/tol = 16416.025  residual_l2 = 1.3410519e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  58  max_update/tol = 16746.445  residual_l2 = 1.3408268e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  59  max_update/tol = 17086.382  residual_l2 = 1.3406085e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  60  max_update/tol = 17436.438  residual_l2 = 1.340397e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  61  max_update/tol = 17797.258  residual_l2 = 1.3401924e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  62  max_update/tol = 18169.534  residual_l2 = 1.3399946e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  63  max_update/tol = 18554.013  residual_l2 = 1.3398039e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  64  max_update/tol = 18951.496  residual_l2 = 1.3396201e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  65  max_update/tol = 19362.848  residual_l2 = 1.3394435e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  66  max_update/tol = 19789.001  residual_l2 = 1.3392739e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  67  max_update/tol = 20230.966  residual_l2 = 1.3391115e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  68  max_update/tol = 20689.832  residual_l2 = 1.3389564e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  69  max_update/tol = 21166.784  residual_l2 = 1.3388084e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  70  max_update/tol = 21663.106  residual_l2 = 1.3386678e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  71  max_update/tol = 22180.198  residual_l2 = 1.3385345e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  72  max_update/tol = 22719.584  residual_l2 = 1.3384086e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  73  max_update/tol = 23282.931  residual_l2 = 1.33829e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  74  max_update/tol = 23872.064  residual_l2 = 1.338179e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  75  max_update/tol = 24488.985  residual_l2 = 1.3380754e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  76  max_update/tol = 25135.897  residual_l2 = 1.3379794e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  77  max_update/tol = 25815.23  residual_l2 = 1.3378909e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  78  max_update/tol = 26529.673  residual_l2 = 1.3378101e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  79  max_update/tol = 27282.205  residual_l2 = 1.337737e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  80  max_update/tol = 28076.142  residual_l2 = 1.3376715e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  81  max_update/tol = 28915.182  residual_l2 = 1.3376138e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  82  max_update/tol = 29803.465  residual_l2 = 1.3375639e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  83  max_update/tol = 30745.64  residual_l2 = 1.3375219e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  84  max_update/tol = 31746.948  residual_l2 = 1.3374877e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  85  max_update/tol = 32813.318  residual_l2 = 1.3374615e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  86  max_update/tol = 33951.487  residual_l2 = 1.3374433e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  87  max_update/tol = 35169.142  residual_l2 = 1.3374331e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  88  max_update/tol = 36475.093  residual_l2 = 1.337431e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.825000] iter  89  max_update/tol = 18939.744  residual_l2 = 1.3373139e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  90  max_update/tol = 19311.159  residual_l2 = 1.3371984e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  91  max_update/tol = 19697.158  residual_l2 = 1.3370844e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  92  max_update/tol = 20098.626  residual_l2 = 1.336972e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  93  max_update/tol = 20516.526  residual_l2 = 1.3368612e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  94  max_update/tol = 20951.896  residual_l2 = 1.336752e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  95  max_update/tol = 21405.869  residual_l2 = 1.3366443e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  96  max_update/tol = 21879.673  residual_l2 = 1.3365382e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  97  max_update/tol = 22374.647  residual_l2 = 1.3364337e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  98  max_update/tol = 22892.256  residual_l2 = 1.3363308e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter  99  max_update/tol = 23434.098  residual_l2 = 1.3362295e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.825000] iter 100  max_update/tol = 24001.929  residual_l2 = 1.3361298e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.812500] iter   1  max_update/tol = 109377.96  residual_l2 = 8.0833541e-07
+[source stepping lambda=0.812500] iter   2  max_update/tol = 17864.284  residual_l2 = 1.2498811e-07
+[source stepping lambda=0.812500] iter   3  max_update/tol = 3366.5303  residual_l2 = 6.162201e-09
+[source stepping lambda=0.812500] iter   4  max_update/tol = 97.673255  residual_l2 = 1.223568e-10
+[source stepping lambda=0.812500] iter   5  max_update/tol = 0.11368693  residual_l2 = 1.5053582e-13
+[source stepping lambda=0.937500] iter   1  max_update/tol = 1017241.8  residual_l2 = 4.8004537e-05
+[source stepping lambda=0.937500] iter   2  max_update/tol = 83125.603  residual_l2 = 4.8004532e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.937500] iter   3  max_update/tol = 76748.08  residual_l2 = 4.800453e-05
+         Armijo alpha = 1.1920929e-07
+[source stepping lambda=0.937500] iter   4  max_update/tol = 36956.889  residual_l2 = 4.8004496e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter   5  max_update/tol = 35640.226  residual_l2 = 4.8004462e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter   6  max_update/tol = 34414.164  residual_l2 = 4.8004428e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter   7  max_update/tol = 33269.661  residual_l2 = 4.8004396e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter   8  max_update/tol = 32198.841  residual_l2 = 4.8004364e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter   9  max_update/tol = 31194.81  residual_l2 = 4.8004333e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  10  max_update/tol = 30251.509  residual_l2 = 4.8004302e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  11  max_update/tol = 29363.589  residual_l2 = 4.8004272e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  12  max_update/tol = 28526.311  residual_l2 = 4.8004243e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  13  max_update/tol = 27735.463  residual_l2 = 4.8004215e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  14  max_update/tol = 27123.107  residual_l2 = 4.8004187e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  15  max_update/tol = 27878.148  residual_l2 = 4.800416e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  16  max_update/tol = 28676.456  residual_l2 = 4.8004134e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  17  max_update/tol = 29521.86  residual_l2 = 4.8004108e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  18  max_update/tol = 30418.655  residual_l2 = 4.8004083e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  19  max_update/tol = 31371.674  residual_l2 = 4.8004059e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  20  max_update/tol = 32386.377  residual_l2 = 4.8004035e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  21  max_update/tol = 33468.954  residual_l2 = 4.8004012e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  22  max_update/tol = 34626.449  residual_l2 = 4.800399e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  23  max_update/tol = 35866.921  residual_l2 = 4.8003969e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  24  max_update/tol = 37199.624  residual_l2 = 4.8003948e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  25  max_update/tol = 38635.242  residual_l2 = 4.8003928e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  26  max_update/tol = 40186.175  residual_l2 = 4.8003908e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  27  max_update/tol = 41866.9  residual_l2 = 4.800389e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  28  max_update/tol = 43694.423  residual_l2 = 4.8003872e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  29  max_update/tol = 45688.854  residual_l2 = 4.8003854e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  30  max_update/tol = 47874.154  residual_l2 = 4.8003838e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  31  max_update/tol = 50279.103  residual_l2 = 4.8003822e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  32  max_update/tol = 52938.568  residual_l2 = 4.8003807e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  33  max_update/tol = 55895.212  residual_l2 = 4.8003792e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  34  max_update/tol = 59201.797  residual_l2 = 4.8003779e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  35  max_update/tol = 62924.358  residual_l2 = 4.8003765e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  36  max_update/tol = 67146.665  residual_l2 = 4.8003753e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  37  max_update/tol = 71976.593  residual_l2 = 4.8003741e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  38  max_update/tol = 77555.477  residual_l2 = 4.800373e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  39  max_update/tol = 84072.168  residual_l2 = 4.800372e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  40  max_update/tol = 91784.836  residual_l2 = 4.8003711e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  41  max_update/tol = 101055.99  residual_l2 = 4.8003702e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  42  max_update/tol = 112411.09  residual_l2 = 4.8003694e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  43  max_update/tol = 126641.78  residual_l2 = 4.8003686e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  44  max_update/tol = 144998.72  residual_l2 = 4.800368e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  45  max_update/tol = 169580.9  residual_l2 = 4.8003674e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  46  max_update/tol = 204201.55  residual_l2 = 4.8003668e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  47  max_update/tol = 256587.39  residual_l2 = 4.8003664e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  48  max_update/tol = 345131.55  residual_l2 = 4.800366e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  49  max_update/tol = 256685.9  residual_l2 = 4.8003656e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  50  max_update/tol = 204248.39  residual_l2 = 4.8003653e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  51  max_update/tol = 169599.73  residual_l2 = 4.8003651e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  52  max_update/tol = 145000.63  residual_l2 = 4.8003649e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  53  max_update/tol = 126632.66  residual_l2 = 4.8003647e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  54  max_update/tol = 112394.37  residual_l2 = 4.8003646e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  55  max_update/tol = 101033.79  residual_l2 = 4.8003645e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  56  max_update/tol = 91758.559  residual_l2 = 4.8003645e-05
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.937500] iter  57  max_update/tol = 43864.636  residual_l2 = 4.8003635e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  58  max_update/tol = 42020.386  residual_l2 = 4.8003626e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  59  max_update/tol = 40324.918  residual_l2 = 4.8003617e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  60  max_update/tol = 38760.924  residual_l2 = 4.8003608e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  61  max_update/tol = 37313.682  residual_l2 = 4.8003599e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  62  max_update/tol = 35970.59  residual_l2 = 4.800359e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  63  max_update/tol = 34720.795  residual_l2 = 4.8003581e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  64  max_update/tol = 33554.903  residual_l2 = 4.8003572e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  65  max_update/tol = 32464.738  residual_l2 = 4.8003563e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  66  max_update/tol = 31443.155  residual_l2 = 4.8003555e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  67  max_update/tol = 30483.879  residual_l2 = 4.8003547e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  68  max_update/tol = 29581.379  residual_l2 = 4.8003538e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  69  max_update/tol = 28730.758  residual_l2 = 4.800353e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  70  max_update/tol = 27927.669  residual_l2 = 4.8003522e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  71  max_update/tol = 27168.236  residual_l2 = 4.8003514e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  72  max_update/tol = 26448.993  residual_l2 = 4.8003506e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  73  max_update/tol = 25766.832  residual_l2 = 4.8003498e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  74  max_update/tol = 25118.957  residual_l2 = 4.8003491e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  75  max_update/tol = 24502.846  residual_l2 = 4.8003483e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  76  max_update/tol = 23916.22  residual_l2 = 4.8003476e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  77  max_update/tol = 23357.011  residual_l2 = 4.8003468e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  78  max_update/tol = 22823.342  residual_l2 = 4.8003461e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  79  max_update/tol = 22313.501  residual_l2 = 4.8003454e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  80  max_update/tol = 21825.927  residual_l2 = 4.8003447e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  81  max_update/tol = 21359.193  residual_l2 = 4.800344e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  82  max_update/tol = 20911.991  residual_l2 = 4.8003433e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  83  max_update/tol = 20483.119  residual_l2 = 4.8003426e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  84  max_update/tol = 20071.474  residual_l2 = 4.800342e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  85  max_update/tol = 19676.037  residual_l2 = 4.8003413e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  86  max_update/tol = 19295.871  residual_l2 = 4.8003407e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  87  max_update/tol = 18930.106  residual_l2 = 4.80034e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  88  max_update/tol = 18577.94  residual_l2 = 4.8003394e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  89  max_update/tol = 18238.629  residual_l2 = 4.8003388e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  90  max_update/tol = 17911.481  residual_l2 = 4.8003382e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  91  max_update/tol = 17595.853  residual_l2 = 4.8003376e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  92  max_update/tol = 17291.148  residual_l2 = 4.8003371e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  93  max_update/tol = 16996.808  residual_l2 = 4.8003365e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  94  max_update/tol = 16712.313  residual_l2 = 4.8003359e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  95  max_update/tol = 16437.177  residual_l2 = 4.8003354e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  96  max_update/tol = 16170.947  residual_l2 = 4.8003349e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  97  max_update/tol = 15913.196  residual_l2 = 4.8003343e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  98  max_update/tol = 15663.525  residual_l2 = 4.8003338e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter  99  max_update/tol = 15421.561  residual_l2 = 4.8003333e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.937500] iter 100  max_update/tol = 15186.952  residual_l2 = 4.8003328e-05
+         Armijo alpha = 2.9802322e-08
+[source stepping lambda=0.875000] iter   1  max_update/tol = 508620.9  residual_l2 = 1.5667645e-05
+[source stepping lambda=0.875000] iter   2  max_update/tol = 26098.488  residual_l2 = 1.566711e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.875000] iter   3  max_update/tol = 31759.884  residual_l2 = 1.5666773e-05
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.875000] iter   4  max_update/tol = 19866.594  residual_l2 = 1.5666268e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.875000] iter   5  max_update/tol = 22635.916  residual_l2 = 1.5665805e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.875000] iter   6  max_update/tol = 26056.424  residual_l2 = 1.5665416e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.875000] iter   7  max_update/tol = 30320.876  residual_l2 = 1.5665155e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.875000] iter   8  max_update/tol = 35675.15  residual_l2 = 1.5665103e-05
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.875000] iter   9  max_update/tol = 21208.681  residual_l2 = 1.5664741e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  10  max_update/tol = 23278.622  residual_l2 = 1.5664414e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  11  max_update/tol = 25601.093  residual_l2 = 1.5664135e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  12  max_update/tol = 28195.608  residual_l2 = 1.5663917e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  13  max_update/tol = 31077.286  residual_l2 = 1.5663779e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  14  max_update/tol = 34255.479  residual_l2 = 1.5663739e-05
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.875000] iter  15  max_update/tol = 18866.774  residual_l2 = 1.566347e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  16  max_update/tol = 19806.344  residual_l2 = 1.5663213e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  17  max_update/tol = 20783.628  residual_l2 = 1.5662969e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  18  max_update/tol = 21798.466  residual_l2 = 1.5662741e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  19  max_update/tol = 22850.918  residual_l2 = 1.5662528e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  20  max_update/tol = 23941.398  residual_l2 = 1.5662333e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  21  max_update/tol = 25070.822  residual_l2 = 1.5662158e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  22  max_update/tol = 26240.753  residual_l2 = 1.5662003e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  23  max_update/tol = 27453.539  residual_l2 = 1.5661869e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  24  max_update/tol = 28712.45  residual_l2 = 1.5661757e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  25  max_update/tol = 30021.806  residual_l2 = 1.5661669e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  26  max_update/tol = 31387.1  residual_l2 = 1.5661604e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  27  max_update/tol = 32815.129  residual_l2 = 1.5661564e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  28  max_update/tol = 34314.136  residual_l2 = 1.5661549e-05
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.875000] iter  29  max_update/tol = 17946.991  residual_l2 = 1.56614e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  30  max_update/tol = 18359.875  residual_l2 = 1.5661256e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  31  max_update/tol = 18785.136  residual_l2 = 1.5661116e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  32  max_update/tol = 19223.672  residual_l2 = 1.566098e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  33  max_update/tol = 19676.458  residual_l2 = 1.5660848e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  34  max_update/tol = 20144.552  residual_l2 = 1.5660721e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  35  max_update/tol = 20629.101  residual_l2 = 1.5660598e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  36  max_update/tol = 21131.353  residual_l2 = 1.5660479e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  37  max_update/tol = 21652.664  residual_l2 = 1.5660365e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  38  max_update/tol = 22194.513  residual_l2 = 1.5660256e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  39  max_update/tol = 22758.51  residual_l2 = 1.5660151e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  40  max_update/tol = 23346.417  residual_l2 = 1.5660051e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  41  max_update/tol = 23960.163  residual_l2 = 1.5659956e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  42  max_update/tol = 24601.864  residual_l2 = 1.5659865e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  43  max_update/tol = 25273.848  residual_l2 = 1.565978e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  44  max_update/tol = 25978.684  residual_l2 = 1.5659699e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  45  max_update/tol = 26719.211  residual_l2 = 1.5659622e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  46  max_update/tol = 27498.577  residual_l2 = 1.5659551e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  47  max_update/tol = 28320.286  residual_l2 = 1.5659485e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  48  max_update/tol = 29188.247  residual_l2 = 1.5659423e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  49  max_update/tol = 30106.838  residual_l2 = 1.5659367e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  50  max_update/tol = 31080.979  residual_l2 = 1.5659315e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  51  max_update/tol = 32116.217  residual_l2 = 1.5659269e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  52  max_update/tol = 33218.84  residual_l2 = 1.5659227e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  53  max_update/tol = 34395.995  residual_l2 = 1.5659191e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  54  max_update/tol = 35655.85  residual_l2 = 1.565916e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  55  max_update/tol = 37007.781  residual_l2 = 1.5659134e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  56  max_update/tol = 38462.611  residual_l2 = 1.5659113e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  57  max_update/tol = 40032.892  residual_l2 = 1.5659097e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  58  max_update/tol = 41733.278  residual_l2 = 1.5659087e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  59  max_update/tol = 43580.982  residual_l2 = 1.5659081e-05
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.875000] iter  60  max_update/tol = 22798.18  residual_l2 = 1.5659028e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  61  max_update/tol = 23337.251  residual_l2 = 1.5658976e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  62  max_update/tol = 23902.012  residual_l2 = 1.5658924e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  63  max_update/tol = 24494.365  residual_l2 = 1.5658874e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  64  max_update/tol = 25116.403  residual_l2 = 1.5658825e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  65  max_update/tol = 25770.436  residual_l2 = 1.5658778e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  66  max_update/tol = 26459.019  residual_l2 = 1.5658731e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  67  max_update/tol = 27184.985  residual_l2 = 1.5658685e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  68  max_update/tol = 27951.485  residual_l2 = 1.5658641e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  69  max_update/tol = 28762.032  residual_l2 = 1.5658598e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  70  max_update/tol = 29620.557  residual_l2 = 1.5658555e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  71  max_update/tol = 30531.473  residual_l2 = 1.5658514e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  72  max_update/tol = 31499.749  residual_l2 = 1.5658474e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  73  max_update/tol = 32531.002  residual_l2 = 1.5658435e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  74  max_update/tol = 33631.606  residual_l2 = 1.5658398e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  75  max_update/tol = 34808.825  residual_l2 = 1.5658361e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  76  max_update/tol = 36070.97  residual_l2 = 1.5658326e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  77  max_update/tol = 37427.602  residual_l2 = 1.5658292e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  78  max_update/tol = 38889.769  residual_l2 = 1.5658259e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  79  max_update/tol = 40470.311  residual_l2 = 1.5658227e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  80  max_update/tol = 42184.238  residual_l2 = 1.5658196e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  81  max_update/tol = 44049.208  residual_l2 = 1.5658166e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  82  max_update/tol = 46086.136  residual_l2 = 1.5658138e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  83  max_update/tol = 48319.987  residual_l2 = 1.5658111e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  84  max_update/tol = 50780.801  residual_l2 = 1.5658085e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  85  max_update/tol = 53505.054  residual_l2 = 1.565806e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  86  max_update/tol = 56537.479  residual_l2 = 1.5658036e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  87  max_update/tol = 59933.542  residual_l2 = 1.5658013e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  88  max_update/tol = 63762.866  residual_l2 = 1.5657992e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  89  max_update/tol = 68114.06  residual_l2 = 1.5657972e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  90  max_update/tol = 73101.656  residual_l2 = 1.5657952e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  91  max_update/tol = 78876.348  residual_l2 = 1.5657935e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  92  max_update/tol = 85640.475  residual_l2 = 1.5657918e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  93  max_update/tol = 93672.23  residual_l2 = 1.5657902e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  94  max_update/tol = 103364.88  residual_l2 = 1.5657888e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  95  max_update/tol = 115293.11  residual_l2 = 1.5657875e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  96  max_update/tol = 130331.32  residual_l2 = 1.5657863e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  97  max_update/tol = 149878.24  residual_l2 = 1.5657852e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  98  max_update/tol = 176319.32  residual_l2 = 1.5657843e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter  99  max_update/tol = 214083.08  residual_l2 = 1.5657835e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.875000] iter 100  max_update/tol = 272424.35  residual_l2 = 1.5657827e-05
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.843750] iter   1  max_update/tol = 254310.45  residual_l2 = 6.1046652e-06
+[source stepping lambda=0.843750] iter   2  max_update/tol = 275674.28  residual_l2 = 6.0329748e-06
+         Armijo alpha = 0.015625
+[source stepping lambda=0.843750] iter   3  max_update/tol = 20625.533  residual_l2 = 6.0326596e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.843750] iter   4  max_update/tol = 24889.015  residual_l2 = 6.0324189e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.843750] iter   5  max_update/tol = 30974.483  residual_l2 = 6.0323302e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.843750] iter   6  max_update/tol = 20078.225  residual_l2 = 6.0321207e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.843750] iter   7  max_update/tol = 23542.773  residual_l2 = 6.0319618e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.843750] iter   8  max_update/tol = 28147.378  residual_l2 = 6.0318935e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.843750] iter   9  max_update/tol = 17224.058  residual_l2 = 6.0317259e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.843750] iter  10  max_update/tol = 19350.104  residual_l2 = 6.0315777e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.843750] iter  11  max_update/tol = 21926.378  residual_l2 = 6.0314597e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.843750] iter  12  max_update/tol = 25077.316  residual_l2 = 6.0313882e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.843750] iter  13  max_update/tol = 28963.361  residual_l2 = 6.0313875e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.843750] iter  14  max_update/tol = 16893.253  residual_l2 = 6.0312657e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  15  max_update/tol = 18359.492  residual_l2 = 6.0311552e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  16  max_update/tol = 20001.758  residual_l2 = 6.0310594e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  17  max_update/tol = 21838.926  residual_l2 = 6.0309826e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  18  max_update/tol = 23889.35  residual_l2 = 6.0309299e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  19  max_update/tol = 26169.715  residual_l2 = 6.0309074e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.843750] iter  20  max_update/tol = 14346.888  residual_l2 = 6.030811e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  21  max_update/tol = 15036.328  residual_l2 = 6.030718e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  22  max_update/tol = 15758.688  residual_l2 = 6.0306288e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  23  max_update/tol = 16514.155  residual_l2 = 6.030544e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  24  max_update/tol = 17302.78  residual_l2 = 6.030464e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  25  max_update/tol = 18124.503  residual_l2 = 6.0303894e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  26  max_update/tol = 18979.208  residual_l2 = 6.0303207e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  27  max_update/tol = 19866.785  residual_l2 = 6.0302583e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  28  max_update/tol = 20787.206  residual_l2 = 6.0302029e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  29  max_update/tol = 21740.622  residual_l2 = 6.0301547e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  30  max_update/tol = 22727.458  residual_l2 = 6.0301143e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  31  max_update/tol = 23748.519  residual_l2 = 6.0300821e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  32  max_update/tol = 24805.1  residual_l2 = 6.0300583e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  33  max_update/tol = 25899.083  residual_l2 = 6.0300434e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  34  max_update/tol = 27033.047  residual_l2 = 6.0300375e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.843750] iter  35  max_update/tol = 14105.18  residual_l2 = 6.0299776e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  36  max_update/tol = 14409.378  residual_l2 = 6.0299189e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  37  max_update/tol = 14719.826  residual_l2 = 6.0298615e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  38  max_update/tol = 15036.867  residual_l2 = 6.0298053e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  39  max_update/tol = 15360.883  residual_l2 = 6.0297505e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  40  max_update/tol = 15692.289  residual_l2 = 6.029697e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  41  max_update/tol = 16031.538  residual_l2 = 6.0296448e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  42  max_update/tol = 16379.126  residual_l2 = 6.029594e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  43  max_update/tol = 16735.588  residual_l2 = 6.0295446e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  44  max_update/tol = 17101.508  residual_l2 = 6.0294966e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  45  max_update/tol = 17477.515  residual_l2 = 6.02945e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  46  max_update/tol = 17864.293  residual_l2 = 6.0294048e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  47  max_update/tol = 18262.579  residual_l2 = 6.029361e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  48  max_update/tol = 18673.171  residual_l2 = 6.0293187e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  49  max_update/tol = 19096.932  residual_l2 = 6.0292778e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  50  max_update/tol = 19534.795  residual_l2 = 6.0292384e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  51  max_update/tol = 19987.771  residual_l2 = 6.0292004e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  52  max_update/tol = 20456.955  residual_l2 = 6.029164e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  53  max_update/tol = 20943.535  residual_l2 = 6.029129e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  54  max_update/tol = 21448.8  residual_l2 = 6.0290955e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  55  max_update/tol = 21974.155  residual_l2 = 6.0290635e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  56  max_update/tol = 22521.129  residual_l2 = 6.029033e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  57  max_update/tol = 23091.393  residual_l2 = 6.029004e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  58  max_update/tol = 23686.774  residual_l2 = 6.0289765e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  59  max_update/tol = 24309.276  residual_l2 = 6.0289506e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  60  max_update/tol = 24961.102  residual_l2 = 6.0289262e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  61  max_update/tol = 25644.678  residual_l2 = 6.0289033e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  62  max_update/tol = 26362.686  residual_l2 = 6.028882e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  63  max_update/tol = 27118.096  residual_l2 = 6.0288622e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  64  max_update/tol = 27914.21  residual_l2 = 6.028844e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  65  max_update/tol = 28754.706  residual_l2 = 6.0288274e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  66  max_update/tol = 29643.698  residual_l2 = 6.0288123e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  67  max_update/tol = 30585.802  residual_l2 = 6.0287988e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  68  max_update/tol = 31586.217  residual_l2 = 6.0287869e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  69  max_update/tol = 32650.821  residual_l2 = 6.0287767e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  70  max_update/tol = 33786.287  residual_l2 = 6.028768e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  71  max_update/tol = 35000.22  residual_l2 = 6.028761e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  72  max_update/tol = 36301.334  residual_l2 = 6.0287556e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  73  max_update/tol = 37699.657  residual_l2 = 6.0287519e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  74  max_update/tol = 39206.795  residual_l2 = 6.0287498e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  75  max_update/tol = 40836.252  residual_l2 = 6.0287495e-06
+         Armijo alpha = 9.5367432e-07
+[source stepping lambda=0.843750] iter  76  max_update/tol = 21301.919  residual_l2 = 6.0287243e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  77  max_update/tol = 21772.641  residual_l2 = 6.0286995e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  78  max_update/tol = 22264.255  residual_l2 = 6.0286751e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  79  max_update/tol = 22778.201  residual_l2 = 6.0286509e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  80  max_update/tol = 23316.052  residual_l2 = 6.028627e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  81  max_update/tol = 23879.534  residual_l2 = 6.0286035e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  82  max_update/tol = 24470.541  residual_l2 = 6.0285803e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  83  max_update/tol = 25091.16  residual_l2 = 6.0285574e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  84  max_update/tol = 25743.689  residual_l2 = 6.0285348e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  85  max_update/tol = 26430.674  residual_l2 = 6.0285125e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  86  max_update/tol = 27154.935  residual_l2 = 6.0284905e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  87  max_update/tol = 27919.61  residual_l2 = 6.0284689e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  88  max_update/tol = 28728.199  residual_l2 = 6.0284476e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  89  max_update/tol = 29584.613  residual_l2 = 6.0284266e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  90  max_update/tol = 30493.245  residual_l2 = 6.0284059e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  91  max_update/tol = 31459.041  residual_l2 = 6.0283855e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  92  max_update/tol = 32487.591  residual_l2 = 6.0283654e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  93  max_update/tol = 33585.237  residual_l2 = 6.0283457e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  94  max_update/tol = 34759.205  residual_l2 = 6.0283263e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  95  max_update/tol = 36017.763  residual_l2 = 6.0283072e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  96  max_update/tol = 37370.418  residual_l2 = 6.0282884e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  97  max_update/tol = 38828.157  residual_l2 = 6.0282699e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  98  max_update/tol = 40403.742  residual_l2 = 6.0282518e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter  99  max_update/tol = 42112.092  residual_l2 = 6.028234e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.843750] iter 100  max_update/tol = 43970.75  residual_l2 = 6.0282165e-06
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.828125] iter   1  max_update/tol = 127155.22  residual_l2 = 2.2947146e-06
+[source stepping lambda=0.828125] iter   2  max_update/tol = 174622.39  residual_l2 = 2.0138805e-06
+         Armijo alpha = 0.25
+[source stepping lambda=0.828125] iter   3  max_update/tol = 151708.52  residual_l2 = 2.0045821e-06
+         Armijo alpha = 0.015625
+[source stepping lambda=0.828125] iter   4  max_update/tol = 33284.079  residual_l2 = 2.0041404e-06
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.828125] iter   5  max_update/tol = 23835.181  residual_l2 = 2.0036914e-06
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.828125] iter   6  max_update/tol = 30513.618  residual_l2 = 2.0035216e-06
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.828125] iter   7  max_update/tol = 20720.023  residual_l2 = 2.0032298e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.828125] iter   8  max_update/tol = 25292.759  residual_l2 = 2.0030733e-06
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.828125] iter   9  max_update/tol = 16007.625  residual_l2 = 2.0028379e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.828125] iter  10  max_update/tol = 18480.167  residual_l2 = 2.0026442e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.828125] iter  11  max_update/tol = 21714.422  residual_l2 = 2.0025196e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.828125] iter  12  max_update/tol = 26078.819  residual_l2 = 2.0025138e-06
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.828125] iter  13  max_update/tol = 16096.811  residual_l2 = 2.0023688e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.828125] iter  14  max_update/tol = 18220.318  residual_l2 = 2.0022553e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.828125] iter  15  max_update/tol = 20860.979  residual_l2 = 2.002189e-06
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.828125] iter  16  max_update/tol = 12099.849  residual_l2 = 2.0020659e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  17  max_update/tol = 13139.506  residual_l2 = 2.001951e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  18  max_update/tol = 14331.304  residual_l2 = 2.001847e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  19  max_update/tol = 15704.507  residual_l2 = 2.0017574e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  20  max_update/tol = 17294.605  residual_l2 = 2.0016868e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  21  max_update/tol = 19144.39  residual_l2 = 2.0016413e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  22  max_update/tol = 21304.894  residual_l2 = 2.0016288e-06
+         Armijo alpha = 1.5258789e-05
+[source stepping lambda=0.828125] iter  23  max_update/tol = 11917.941  residual_l2 = 2.0015481e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  24  max_update/tol = 12647.639  residual_l2 = 2.0014724e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  25  max_update/tol = 13439.78  residual_l2 = 2.0014026e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  26  max_update/tol = 14299.426  residual_l2 = 2.0013396e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  27  max_update/tol = 15231.671  residual_l2 = 2.0012846e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  28  max_update/tol = 16241.509  residual_l2 = 2.0012387e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  29  max_update/tol = 17333.676  residual_l2 = 2.0012034e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  30  max_update/tol = 18512.467  residual_l2 = 2.0011799e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  31  max_update/tol = 19781.559  residual_l2 = 2.00117e-06
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.828125] iter  32  max_update/tol = 10571.922  residual_l2 = 2.0011156e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  33  max_update/tol = 10934.456  residual_l2 = 2.0010632e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  34  max_update/tol = 11309.187  residual_l2 = 2.0010127e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  35  max_update/tol = 11696.158  residual_l2 = 2.0009644e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  36  max_update/tol = 12095.385  residual_l2 = 2.0009183e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  37  max_update/tol = 12506.861  residual_l2 = 2.0008745e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  38  max_update/tol = 12930.562  residual_l2 = 2.0008332e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  39  max_update/tol = 13366.456  residual_l2 = 2.0007943e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  40  max_update/tol = 13814.509  residual_l2 = 2.0007581e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  41  max_update/tol = 14274.7  residual_l2 = 2.0007244e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  42  max_update/tol = 14747.028  residual_l2 = 2.0006935e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  43  max_update/tol = 15231.526  residual_l2 = 2.0006653e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  44  max_update/tol = 15728.279  residual_l2 = 2.0006399e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  45  max_update/tol = 16237.429  residual_l2 = 2.0006173e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  46  max_update/tol = 16759.199  residual_l2 = 2.0005975e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  47  max_update/tol = 17293.902  residual_l2 = 2.0005806e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  48  max_update/tol = 17841.957  residual_l2 = 2.0005665e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  49  max_update/tol = 18403.901  residual_l2 = 2.0005552e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  50  max_update/tol = 18980.406  residual_l2 = 2.0005467e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  51  max_update/tol = 19572.291  residual_l2 = 2.000541e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  52  max_update/tol = 20180.532  residual_l2 = 2.0005381e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  53  max_update/tol = 20806.281  residual_l2 = 2.0005378e-06
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.828125] iter  54  max_update/tol = 10725.437  residual_l2 = 2.000509e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  55  max_update/tol = 10890.728  residual_l2 = 2.0004806e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  56  max_update/tol = 11058.671  residual_l2 = 2.0004528e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  57  max_update/tol = 11229.377  residual_l2 = 2.0004255e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  58  max_update/tol = 11402.969  residual_l2 = 2.0003987e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  59  max_update/tol = 11579.574  residual_l2 = 2.0003724e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  60  max_update/tol = 11759.328  residual_l2 = 2.0003466e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  61  max_update/tol = 11942.376  residual_l2 = 2.0003212e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  62  max_update/tol = 12128.871  residual_l2 = 2.0002964e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  63  max_update/tol = 12318.975  residual_l2 = 2.000272e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  64  max_update/tol = 12512.86  residual_l2 = 2.0002481e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  65  max_update/tol = 12710.706  residual_l2 = 2.0002246e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  66  max_update/tol = 12912.707  residual_l2 = 2.0002015e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  67  max_update/tol = 13119.065  residual_l2 = 2.0001789e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  68  max_update/tol = 13329.996  residual_l2 = 2.0001567e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  69  max_update/tol = 13545.725  residual_l2 = 2.0001349e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  70  max_update/tol = 13766.495  residual_l2 = 2.0001135e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  71  max_update/tol = 13992.559  residual_l2 = 2.0000925e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  72  max_update/tol = 14224.186  residual_l2 = 2.0000718e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  73  max_update/tol = 14461.662  residual_l2 = 2.0000515e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  74  max_update/tol = 14705.289  residual_l2 = 2.0000316e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  75  max_update/tol = 14955.389  residual_l2 = 2.000012e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  76  max_update/tol = 15212.301  residual_l2 = 1.9999928e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  77  max_update/tol = 15476.386  residual_l2 = 1.9999739e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  78  max_update/tol = 15748.03  residual_l2 = 1.9999553e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  79  max_update/tol = 16027.641  residual_l2 = 1.999937e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  80  max_update/tol = 16315.655  residual_l2 = 1.999919e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  81  max_update/tol = 16612.535  residual_l2 = 1.9999013e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  82  max_update/tol = 16918.778  residual_l2 = 1.9998838e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  83  max_update/tol = 17234.913  residual_l2 = 1.9998667e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  84  max_update/tol = 17561.507  residual_l2 = 1.9998497e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  85  max_update/tol = 17899.166  residual_l2 = 1.9998331e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  86  max_update/tol = 18248.542  residual_l2 = 1.9998167e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  87  max_update/tol = 18610.334  residual_l2 = 1.9998005e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  88  max_update/tol = 18985.294  residual_l2 = 1.9997845e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  89  max_update/tol = 19374.232  residual_l2 = 1.9997688e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  90  max_update/tol = 19778.023  residual_l2 = 1.9997533e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  91  max_update/tol = 20197.61  residual_l2 = 1.9997379e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  92  max_update/tol = 20634.017  residual_l2 = 1.9997228e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  93  max_update/tol = 21088.351  residual_l2 = 1.9997078e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  94  max_update/tol = 21561.817  residual_l2 = 1.9996931e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  95  max_update/tol = 22055.725  residual_l2 = 1.9996785e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  96  max_update/tol = 22571.503  residual_l2 = 1.9996641e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  97  max_update/tol = 23110.711  residual_l2 = 1.9996498e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  98  max_update/tol = 23675.06  residual_l2 = 1.9996357e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter  99  max_update/tol = 24266.422  residual_l2 = 1.9996218e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.828125] iter 100  max_update/tol = 24886.86  residual_l2 = 1.999608e-06
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.820312] iter   1  max_update/tol = 67506.5  residual_l2 = 7.6027478e-07
+[source stepping lambda=0.820312] iter   2  max_update/tol = 74236.562  residual_l2 = 3.1598793e-07
+[source stepping lambda=0.820312] iter   3  max_update/tol = 104272.69  residual_l2 = 1.6261226e-07
+[source stepping lambda=0.820312] iter   4  max_update/tol = 63405.223  residual_l2 = 1.4672842e-07
+         Armijo alpha = 0.25
+[source stepping lambda=0.820312] iter   5  max_update/tol = 31753.069  residual_l2 = 1.3769643e-07
+         Armijo alpha = 0.0625
+[source stepping lambda=0.820312] iter   6  max_update/tol = 45540.138  residual_l2 = 1.3546502e-07
+         Armijo alpha = 0.0625
+[source stepping lambda=0.820312] iter   7  max_update/tol = 38493.28  residual_l2 = 1.3389417e-07
+         Armijo alpha = 0.03125
+[source stepping lambda=0.820312] iter   8  max_update/tol = 29800.167  residual_l2 = 1.3157864e-07
+         Armijo alpha = 0.015625
+[source stepping lambda=0.820312] iter   9  max_update/tol = 20729.092  residual_l2 = 1.2897433e-07
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.820312] iter  10  max_update/tol = 25937.207  residual_l2 = 1.2727868e-07
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.820312] iter  11  max_update/tol = 17079.052  residual_l2 = 1.2538387e-07
+         Armijo alpha = 0.00390625
+[source stepping lambda=0.820312] iter  12  max_update/tol = 20377.556  residual_l2 = 1.2386838e-07
+         Armijo alpha = 0.00390625
+[source stepping lambda=0.820312] iter  13  max_update/tol = 25057.467  residual_l2 = 1.2300995e-07
+         Armijo alpha = 0.00390625
+[source stepping lambda=0.820312] iter  14  max_update/tol = 16055.226  residual_l2 = 1.2182439e-07
+         Armijo alpha = 0.001953125
+[source stepping lambda=0.820312] iter  15  max_update/tol = 18728.849  residual_l2 = 1.2088838e-07
+         Armijo alpha = 0.001953125
+[source stepping lambda=0.820312] iter  16  max_update/tol = 22325.747  residual_l2 = 1.2032768e-07
+         Armijo alpha = 0.001953125
+[source stepping lambda=0.820312] iter  17  max_update/tol = 13683.142  residual_l2 = 1.1958781e-07
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.820312] iter  18  max_update/tol = 15439.42  residual_l2 = 1.1898072e-07
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.820312] iter  19  max_update/tol = 17638.316  residual_l2 = 1.1854373e-07
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.820312] iter  20  max_update/tol = 20451.396  residual_l2 = 1.1832696e-07
+         Armijo alpha = 0.0009765625
+[source stepping lambda=0.820312] iter  21  max_update/tol = 12071.106  residual_l2 = 1.1798341e-07
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.820312] iter  22  max_update/tol = 13267.056  residual_l2 = 1.1772302e-07
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.820312] iter  23  max_update/tol = 14680.806  residual_l2 = 1.1755765e-07
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.820312] iter  24  max_update/tol = 16369.273  residual_l2 = 1.1749946e-07
+         Armijo alpha = 0.00048828125
+[source stepping lambda=0.820312] iter  25  max_update/tol = 9204.138  residual_l2 = 1.1740102e-07
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.820312] iter  26  max_update/tol = 9811.0828  residual_l2 = 1.1734856e-07
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.820312] iter  27  max_update/tol = 10486.509  residual_l2 = 1.1734582e-07
+         Armijo alpha = 0.00024414062
+[source stepping lambda=0.820312] iter  28  max_update/tol = 5620.3458  residual_l2 = 1.1733908e-07
+         Armijo alpha = 0.00012207031
+[source stepping lambda=0.820312] iter  29  max_update/tol = 2914.3283  residual_l2 = 1.1733693e-07
+         Armijo alpha = 6.1035156e-05
+[source stepping lambda=0.820312] iter  30  max_update/tol = 1484.5853  residual_l2 = 1.1733663e-07
+         Armijo alpha = 3.0517578e-05
+[source stepping lambda=0.820312] iter  31  max_update/tol = 374.66551  residual_l2 = 1.1733653e-07
+         Armijo alpha = 7.6293945e-06
+[source stepping lambda=0.820312] iter  32  max_update/tol = 187.77814  residual_l2 = 1.1733651e-07
+         Armijo alpha = 3.8146973e-06
+[source stepping lambda=0.820312] iter  33  max_update/tol = 94.000791  residual_l2 = 1.173365e-07
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.820312] iter  34  max_update/tol = 94.056745  residual_l2 = 1.173365e-07
+         Armijo alpha = 1.9073486e-06
+[source stepping lambda=0.820312] iter  35  max_update/tol = 23.528188  residual_l2 = 1.173365e-07
+         Armijo alpha = 4.7683716e-07
+[source stepping lambda=0.820312] iter  36  max_update/tol = 11.765846  residual_l2 = 1.173365e-07
+         Armijo alpha = 2.3841858e-07
+[source stepping lambda=0.820312] iter  37  max_update/tol = 2.9416804  residual_l2 = 1.173365e-07
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.820312] iter  38  max_update/tol = 2.9417351  residual_l2 = 1.173365e-07
+         Armijo alpha = 5.9604645e-08
+[source stepping lambda=0.820312] iter  39  max_update/tol = 0.73544747  residual_l2 = 1.173365e-07
+         Armijo alpha = 1.4901161e-08
+[source stepping lambda=0.828125] iter   1  max_update/tol = 1200867.2  residual_l2 = 0.02961588
+         Armijo alpha = 0.0078125
+[source stepping lambda=0.824219] iter   1  max_update/tol = 1189580.6  residual_l2 = 0.014691509
+         Armijo alpha = 0.015625
+[source stepping lambda=0.822266] iter   1  max_update/tol = 1170428.1  residual_l2 = 0.0072294952
+         Armijo alpha = 0.03125
+[junction gmin=1.000e-03] iter   1  max_update/tol = 999600.16  residual_l2 = 0.0013184015
+[junction gmin=1.000e-03] iter   2  max_update/tol = 1605559.1  residual_l2 = 0.00011376065
+[junction gmin=1.000e-03] iter   3  max_update/tol = 100468.55  residual_l2 = 6.7142856e-07
+[junction gmin=1.000e-03] iter   4  max_update/tol = 691.33501  residual_l2 = 2.3848085e-11
+[junction gmin=1.000e-03] iter   5  max_update/tol = 0.024194789  residual_l2 = 1.2299269e-16
+[junction gmin=5.000e-06] iter   1  max_update/tol = 427874.31  residual_l2 = 0.0027690113
+         Armijo alpha = 0.125
+[junction gmin=5.000e-06] iter   2  max_update/tol = 957944.37  residual_l2 = 0.0012087331
+[junction gmin=5.000e-06] iter   3  max_update/tol = 180693.8  residual_l2 = 0.00022022819
+[junction gmin=5.000e-06] iter   4  max_update/tol = 37359.497  residual_l2 = 1.6756198e-05
+[junction gmin=5.000e-06] iter   5  max_update/tol = 3019.8996  residual_l2 = 1.2207488e-07
+[junction gmin=5.000e-06] iter   6  max_update/tol = 22.855815  residual_l2 = 6.8469561e-12
+[junction gmin=5.000e-06] iter   7  max_update/tol = 0.001299065  residual_l2 = 1.7570787e-18
+[junction gmin=2.500e-08] iter   1  max_update/tol = 315331.61  residual_l2 = 4.7744037e-06
+[junction gmin=2.500e-08] iter   2  max_update/tol = 1854.497  residual_l2 = 3.2609693e-08
+[junction gmin=2.500e-08] iter   3  max_update/tol = 11.452228  residual_l2 = 1.3889953e-12
+[junction gmin=2.500e-08] iter   4  max_update/tol = 0.00039676565  residual_l2 = 1.6455023e-18
+[junction gmin=1.250e-10] iter   1  max_update/tol = 2353.3876  residual_l2 = 9.7267782e-11
+[junction gmin=1.250e-10] iter   2  max_update/tol = 0.038023175  residual_l2 = 1.4475298e-17
+[junction gmin=1.000e-12] iter   1  max_update/tol = 11.760404  residual_l2 = 2.4151236e-15
+[junction gmin=1.000e-12] iter   2  max_update/tol = 9.4426624e-07  residual_l2 = 1.4841719e-18
+
+--- Nonlinear DC solution ---
+converged: yes
+strategy: junction gmin stepping
+iterations: 20
+max_update/tol: 9.4426624e-07
+residual_l2: 1.4841719e-18
+      V(VDD) = 2.5
+      V(INP) = 0.9
+      V(INN) = 0.9
+      V(VBN) = 1.25
+     V(VBP1) = 1.45
+     V(VBP2) = 1.75
+     V(TAIL) = 0.2540290093
+     V(OUTP) = 2.405999709
+     V(OUTN) = 2.405999709
+     V(MIDP) = 0.5907078221
+     V(MIDN) = 0.5907078221
+    V(PCASP) = 2.438128885
+    V(PCASN) = 2.438128885
+      I(VDD) = -8.000600118e-05
+     I(VINP) = 0
+     I(VINN) = 0
+      I(VBN) = 0
+     I(VBP1) = 0
+     I(VBP2) = 0

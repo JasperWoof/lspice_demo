@@ -58,7 +58,7 @@ lspice_nonlinear_dc --multi homotopy
 网表：
 
 ```text
-component/dc/netlists/stress_01_forward_diode_hard.sp
+component/dc/test/netlists/stress_01_forward_diode_hard.sp
 ```
 
 这个电路是一个大电压源、小串联电阻、正向二极管。当前版本把电压源加到 30V：
@@ -126,7 +126,7 @@ V(OUT)=0.8789218634
 网表：
 
 ```text
-component/dc/netlists/stress_02_zener_breakdown_knee.sp
+component/dc/test/netlists/stress_02_zener_breakdown_knee.sp
 ```
 
 这个电路把工作点放在反向击穿 knee 附近：
@@ -229,7 +229,7 @@ Armijo 控制的是 residual merit 的下降，
 网表：
 
 ```text
-component/dc/netlists/stress_03_mos_cascode_no_mid_leak.sp
+component/dc/test/netlists/stress_03_mos_cascode_no_mid_leak.sp
 ```
 
 这是第一个真正把电路语义和 MNA 矩阵连起来的例子。一个 NMOS cascode 结构，中间节点 `MID` 没有显式泄放电阻。
@@ -372,7 +372,7 @@ homotopy:
 网表：
 
 ```text
-component/dc/netlists/stress_03b_mos_cascode_with_mid_leak.sp
+component/dc/test/netlists/stress_03b_mos_cascode_with_mid_leak.sp
 ```
 
 这是 stress03 的对照组：给 `MID` 加一个很弱的显式泄放电阻。
@@ -421,7 +421,7 @@ iter 3: V(MID)=0.2597483977, V(OUT)=0.9692799896
 网表：
 
 ```text
-component/dc/netlists/stress_04_cmos_inverter_trip.sp
+component/dc/test/netlists/stress_04_cmos_inverter_trip.sp
 ```
 
 这是 CMOS inverter 输入放在翻转点附近。它不像 cascode 那样有明显 floating internal node，但有高增益、强非线性。
@@ -481,7 +481,7 @@ Newton 就是在拿错误的小信号电路解大信号问题。
 网表：
 
 ```text
-component/dc/netlists/stress_05_cascoded_diff_pair.sp
+component/dc/test/netlists/stress_05_cascoded_diff_pair.sp
 ```
 
 这是一个我觉得很有意思也很有代表性的例子：双端 NMOS differential pair，输入支路和 PMOS load 都用了二级 cascode，底部是理想尾电流源。结合了模拟电路最常用的三个unit：电流镜、差分对、cascode。
@@ -561,7 +561,7 @@ PCASP 是 PMOS load 的中间节点。
 网表：
 
 ```text
-component/dc/netlists/stress_05b_cascoded_diff_pair_mos_tail.sp
+component/dc/test/netlists/stress_05b_cascoded_diff_pair_mos_tail.sp
 ```
 
 我们把理想尾电流源换成 NMOS tail current source：
@@ -671,7 +671,7 @@ I(VDD) = -80.41173659uA
 网表：
 
 ```text
-component/dc/netlists/stress_05c_cascoded_diff_pair_mos_tail_semantic_leaks.sp
+component/dc/test/netlists/stress_05c_cascoded_diff_pair_mos_tail_semantic_leaks.sp
 ```
 
 这是整个dc收敛里最有趣的实验之一。
@@ -755,7 +755,7 @@ weak ties: 按 mirror/cascode 结构，把应该相近的节点弱连接。
 网表：
 
 ```text
-component/dc/netlists/stress_05d_cascoded_diff_pair_mos_tail_semantic_leaks_out_tie.sp
+component/dc/test/netlists/stress_05d_cascoded_diff_pair_mos_tail_semantic_leaks_out_tie.sp
 ```
 
 这个版本是在 05c 的基础上，再加一根 1G 的输出差模弱连接：
@@ -796,7 +796,7 @@ I(VDD) = -80.41134202uA
 网表：
 
 ```text
-component/dc/netlists/stress_06_feedback_common_source.sp
+component/dc/test/netlists/stress_06_feedback_common_source.sp
 ```
 
 这个电路是单端 common-source 放大器，带简单反馈网络。它不是多级复杂反馈，只是用来观察 gate/output 偏置互相耦合时 Newton 的表现。
@@ -957,9 +957,9 @@ lspice_nonlinear_dc <netlist> --multi homotopy
 网表：
 
 ```text
-component/dc/netlists/stress_07_cmos_latch_symmetric.sp
-component/dc/netlists/stress_07b_cmos_latch_asymmetric_leak.sp
-component/dc/netlists/stress_07c_cmos_latch_asymmetric_leak_mirror.sp
+component/dc/test/netlists/stress_07_cmos_latch_symmetric.sp
+component/dc/test/netlists/stress_07b_cmos_latch_asymmetric_leak.sp
+component/dc/test/netlists/stress_07c_cmos_latch_asymmetric_leak_mirror.sp
 ```
 
 这是最经典的双稳态电路的例子。两个 CMOS inverter 交叉耦合：
@@ -989,7 +989,7 @@ RQB qb 0 1gig
 用 homotopy multi 跑：
 
 ```text
-component/dc/output/stress_07_cmos_latch_symmetric_homotopy_multi_output.txt
+component/dc/test/output/stress_07_cmos_latch_symmetric_homotopy_multi_output.txt
 ```
 
 结果只记录到中间对称点：
@@ -1024,7 +1024,7 @@ RQB qb 0 1tera
 小步长 homotopy multi 记录到稳定分支：
 
 ```text
-component/dc/output/stress_07b_cmos_latch_asymmetric_leak_homotopy_multi_output.txt
+component/dc/test/output/stress_07b_cmos_latch_asymmetric_leak_homotopy_multi_output.txt
 
 V(Q)  ≈ 0
 V(QB) ≈ 1.8
@@ -1042,7 +1042,7 @@ RQB qb 0 1gig
 对应输出：
 
 ```text
-component/dc/output/stress_07c_cmos_latch_asymmetric_leak_mirror_homotopy_multi_output.txt
+component/dc/test/output/stress_07c_cmos_latch_asymmetric_leak_mirror_homotopy_multi_output.txt
 
 V(Q)  ≈ 1.8
 V(QB) ≈ 0
@@ -1085,7 +1085,7 @@ iter3  Q=0.8999888   QB=0.8999256
 网表：
 
 ```text
-component/dc/netlists/sfu_schmitt1_bjt.sp
+component/dc/test/netlists/sfu_schmitt1_bjt.sp
 ```
 
 SFU 原网页的电路图如下，原图来自 [SFU Homotopy Algorithms for Solving Equations Emanating from Electronic Circuits](https://www.sfu.ca/~ljilja/cnl/projects/Homotopy/)。
@@ -1132,7 +1132,7 @@ VCC VCC 0 10
 多解 homotopy 输出：
 
 ```text
-component/dc/output/sfu_schmitt1_bjt_multi_output.txt
+component/dc/test/output/sfu_schmitt1_bjt_multi_output.txt
 ```
 
 结果是：
@@ -1177,7 +1177,7 @@ C2 较低，B2 较高
 输出文件：
 
 ```text
-component/dc/output/sfu_schmitt1_bjt_vin_multisolution_sweep_output.txt
+component/dc/test/output/sfu_schmitt1_bjt_vin_multisolution_sweep_output.txt
 ```
 
 这次是这样：1-2.5V扫描，1.2-1.3step0.02；1.9-2.1step0.02,别的地方step0.1（预先做了次粗扫描，大概知道了区间）
@@ -1210,7 +1210,7 @@ V_T+ 落在 2.00V 和 2.02V 之间
 网表：
 
 ```text
-component/dc/netlists/sfu_schmitt2_bjt.sp
+component/dc/test/netlists/sfu_schmitt2_bjt.sp
 ```
 
 这个电路同样来自 SFU 参考，但它和 Schmitt1 有一个很有意思的区别：这里没有外部 `VIN` 电压源。`B1` 看起来像输入节点，但它其实是一个分压节点：
@@ -1230,7 +1230,7 @@ B1 = 10V * 1.25k / (5k + 1.25k) = 2V
 但 BJT 的 base 不是 MOS gate。（这也是我讨厌三极管，但又觉得他很好玩的地方）base 本身有电流，所以 `B1` 不会被理想地钉死在 2V，而是会被 Q1 的导通状态反过来加载。这个现象从多解 homotopy 的输出里直接能看出来：
 
 ```text
-component/dc/output/sfu_schmitt2_bjt_multi_output.txt
+component/dc/test/output/sfu_schmitt2_bjt_multi_output.txt
 ```
 
 结果是 3 个 DC 解，完整输出如下：
@@ -1342,7 +1342,7 @@ BJT 不一样。base 是控制端，但也是电流通道的一部分。于是�
 网表：
 
 ```text
-component/dc/netlists/cmos_schmitt_mos_feedback.sp
+component/dc/test/netlists/cmos_schmitt_mos_feedback.sp
 ```
 
 这个 CMOS Schmitt 的工作图像很简单：第一级 inverter 产生内部节点 `X`，第二级 inverter 产生 `OUT`，然后 `OUT` 反过来控制一组 MOS feedback 管去拉 `X`。
@@ -1363,7 +1363,7 @@ OUT low  -> PMOS feedback 拉高 X -> 继续让 OUT low
 多解 homotopy 输出：
 
 ```text
-component/dc/output/cmos_schmitt_mos_feedback_homotopy_multi_output.txt
+component/dc/test/output/cmos_schmitt_mos_feedback_homotopy_multi_output.txt
 ```
 
 结果是 3 个 DC 解：
@@ -1401,7 +1401,7 @@ solution #3: X low, OUT high
 网表：
 
 ```text
-component/dc/netlists/cmos_schmitt_cascode_feedback.sp
+component/dc/test/netlists/cmos_schmitt_cascode_feedback.sp
 ```
 
 这个版本也是 CMOS Schmitt，只是 feedback 位置不同。它不是两个 inverter 串起来再反馈，而是把 MOS feedback 放到 stacked/cascode inverter 的内部节点上。
@@ -1415,7 +1415,7 @@ VDD -> PMID -> OUT -> NMID -> GND
 多解 homotopy 输出：
 
 ```text
-component/dc/output/cmos_schmitt_cascode_feedback_homotopy_multi_output.txt
+component/dc/test/output/cmos_schmitt_cascode_feedback_homotopy_multi_output.txt
 ```
 
 结果：
@@ -1454,7 +1454,7 @@ solution #3: OUT high
 网表：
 
 ```text
-component/dc/netlists/sfu_chua_bjt.sp
+component/dc/test/netlists/sfu_chua_bjt.sp
 ```
 我没看懂这个电路的工作原理，就只是一个测试例子来说明。虽然这个测试失败了。
 
@@ -1463,7 +1463,7 @@ Chua 电路也是 SFU homotopy 参考里的例子，但它和 Schmitt/latch 不�
 当前多解 homotopy 输出：
 
 ```text
-component/dc/output/sfu_chua_bjt_multi_output.txt
+component/dc/test/output/sfu_chua_bjt_multi_output.txt
 ```
 
 结果是：

@@ -41,17 +41,17 @@ $$
 
 $$
 \begin{cases}
-f_1(x_1,x_2,\ldots,x_n,p)=0,\\
-f_2(x_1,x_2,\ldots,x_n,p)=0,\\
+G_1(x_1,x_2,\ldots,x_n,p)=0,\\
+G_2(x_1,x_2,\ldots,x_n,p)=0,\\
 \qquad\vdots\\
-f_n(x_1,x_2,\ldots,x_n,p)=0.
+G_n(x_1,x_2,\ldots,x_n,p)=0.
 \end{cases}
 $$
 
 简单写成：
 
 $$
-f(x,p)=0.
+G(x,p)=0.
 $$
 
 这里有 \(n\) 个方程，但未知量有 \(n+1\) 个：
@@ -78,8 +78,13 @@ $$
 于是方程写成：
 
 $$
-f(z)=0,\qquad f:\mathbb R^{n+1}\to\mathbb R^n.
+G(z)=0,\qquad G:\mathbb R^{n+1}\to\mathbb R^n.
 $$
+
+为免与电路原问题混淆，本文统一约定：原始 DC 残差记为
+\(F(x)\)；一般的延拓方程记为 \(G(x,p)=0\)；用于本项目的
+homotopy 方程则专门记为 \(H(x,t)=0\)。令 \(z=(x,t)\) 时，后者是
+\(G(z)=H(x,t)\)。因此下文的 \(G\) 都不是原始电路残差 \(F\)。
 
 这句话很关键：
 
@@ -100,7 +105,7 @@ arclength 要解决的不是“求某一个点”，而是：
 也就是固定 \(p\)，然后求：
 
 $$
-f(x,p)=0.
+G(x,p)=0.
 $$
 
 例如：
@@ -121,7 +126,7 @@ p 是 homotopy 参数 lambda：
 但非线性电路里经常出现折返曲线。这里我们关心的是：
 
 ```text
-固定某个 p=p0 时，可能有多个 x 满足 f(x,p0)=0。
+固定某个 p=p0 时，可能有多个 x 满足 G(x,p0)=0。
 ```
 
 
@@ -144,10 +149,10 @@ $$
 如果还强行固定 \(p\) 来求 \(x\)，就会遇到麻烦。因为固定 \(p\) 的 Newton 要用：
 
 $$
-\frac{\partial f}{\partial x}.
+\frac{\partial G}{\partial x}.
 $$
 
-在折返点，\(\partial f/\partial x\) 往往会奇异，于是普通参数扫描卡住。
+在折返点，\(\partial G/\partial x\) 往往会奇异，于是普通参数扫描卡住。
 
 注意这里不是曲线坏了，而是参数选坏了：
 
@@ -227,14 +232,14 @@ $$
 
 在进入切向量方程之前，先把背后的数学定理说清楚。
 
-把 \(f(z)=0\) 的解集看成一条曲线，并不是凭感觉来的，而是隐函数存在定理，也就是通常说的隐函数定理，在这里的直接结果。
+把 \(G(z)=0\) 的解集看成一条曲线，并不是凭感觉来的，而是隐函数存在定理，也就是通常说的隐函数定理，在这里的直接结果。
 
 如果在某个解点 \(z_0\) 有：
 
 $$
-f(z_0)=0,
+G(z_0)=0,
 \qquad
-\operatorname{rank} f'(z_0)=n,
+\operatorname{rank} G'(z_0)=n,
 $$
 
 那么 \(n\) 个方程在 \(z_0\) 附近提供了 \(n\) 个独立约束。因为变量 \(z\in\mathbb R^{n+1}\)，所以解集局部维数是：
@@ -246,7 +251,7 @@ $$
 也就是说，隐函数定理保证：
 
 ```text
-在正则解点附近，f(z)=0 的解集局部确实是一条光滑曲线。
+在正则解点附近，G(z)=0 的解集局部确实是一条光滑曲线。
 ```
 
 从隐函数的角度看，这等价于说：在 \(z_0\) 附近，可以选一个局部参数 \(s\)，把所有解写成：
@@ -258,61 +263,61 @@ $$
 因为这些点都是解，所以：
 
 $$
-f(\Phi(s))=0.
+G(\Phi(s))=0.
 $$
 
 对 \(s\) 求导，就得到：
 
 $$
-f'(\Phi(s))\Phi'(s)=0.
+G'(\Phi(s))\Phi'(s)=0.
 $$
 
-这里的 \(\Phi'(s)\) 就是解曲线的切向量。因此，切向量必然落在 \(f'(z)\) 的零空间里。
+这里的 \(\Phi'(s)\) 就是解曲线的切向量。因此，切向量必然落在 \(G'(z)\) 的零空间里。
 
 换句话说，下一节要推的
 
 $$
-f'(z)v=0
+G'(z)v=0
 $$
 
-就是隐函数定理给出的这条光滑解曲线的切线方程。它不是在说整个函数 \(f\) 的切线，而是在说方程 \(f(z)=0\) 的解曲线在当前解点处的切线。
+就是隐函数定理给出的这条光滑解曲线的切线方程。它不是在说整个映射 \(G\) 的图像切线，而是在说方程 \(G(z)=0\) 的解曲线在当前解点处的切线。
 
 ## 5. 作者的第二步：沿着曲线求导，得到切向量方程
 
 因为 \(z(l)\) 一直在解曲线上，所以对任意 \(l\)，都有：
 
 $$
-f(z(l))=0.
+G(z(l))=0.
 $$
 
 这里的“曲线切向量”要先说清楚。
 
-它不是说 \(f\) 这个函数图像本身的切线。这里讨论的是方程
+它不是说 \(G\) 这个映射图像本身的切线。这里讨论的是方程
 
 $$
-f(z)=0
+G(z)=0
 $$
 
-的解集。也就是说，所有满足 \(f(z)=0\) 的点在 \(z\)-空间里组成一条解曲线，\(v\) 是这条解曲线在当前解点 \(z\) 处的切线方向。
+的解集。也就是说，所有满足 \(G(z)=0\) 的点在 \(z\)-空间里组成一条解曲线，\(v\) 是这条解曲线在当前解点 \(z\) 处的切线方向。
 
 因此前提是当前点必须已经在解集上：
 
 $$
-f(z)=0.
+G(z)=0.
 $$
 
-如果某个点不满足 \(f(z)=0\)，那么在那个点解 \(f'(z)v=0\)，得到的方向最多只能解释成过该点的等值集 \(f(z)=f(z_0)\) 的一阶不变方向，不是原方程 \(f(z)=0\) 的解曲线切线。
+如果某个点不满足 \(G(z)=0\)，那么在那个点解 \(G'(z)v=0\)，得到的方向最多只能解释成过该点的等值集 \(G(z)=G(z_0)\) 的一阶不变方向，不是方程 \(G(z)=0\) 的解曲线切线。
 
 现在对 \(l\) 求导。
 
 先写展开形式：
 
 $$
-\frac{\partial f_i}{\partial x_1}\frac{dx_1}{dl}
-+\frac{\partial f_i}{\partial x_2}\frac{dx_2}{dl}
+\frac{\partial G_i}{\partial x_1}\frac{dx_1}{dl}
++\frac{\partial G_i}{\partial x_2}\frac{dx_2}{dl}
 +\cdots
-+\frac{\partial f_i}{\partial x_n}\frac{dx_n}{dl}
-+\frac{\partial f_i}{\partial p}\frac{dp}{dl}
++\frac{\partial G_i}{\partial x_n}\frac{dx_n}{dl}
++\frac{\partial G_i}{\partial p}\frac{dp}{dl}
 =0,
 $$
 
@@ -327,7 +332,7 @@ $$
 把它写成矩阵形式：
 
 $$
-f'(z)\frac{dz}{dl}=0.
+G'(z)\frac{dz}{dl}=0.
 $$
 
 令：
@@ -339,22 +344,22 @@ $$
 那么：
 
 $$
-f'(z)v=0.
+G'(z)v=0.
 $$
 
 这里要注意矩阵大小：
 
 $$
-f'(z)\in\mathbb R^{n\times(n+1)},\qquad
+G'(z)\in\mathbb R^{n\times(n+1)},\qquad
 v\in\mathbb R^{n+1}.
 $$
 
-所以 \(f'(z)v=0\) 是 \(n\) 个方程，但 \(v\) 有 \(n+1\) 个分量。正则情况下，它的零空间是一维的。
+所以 \(G'(z)v=0\) 是 \(n\) 个方程，但 \(v\) 有 \(n+1\) 个分量。正则情况下，它的零空间是一维的。
 
 因此切向量由两件事决定：
 
 $$
-f'(z)v=0,
+G'(z)v=0,
 \qquad
 \|v\|=1.
 $$
@@ -362,7 +367,7 @@ $$
 第一条说：
 
 ```text
-v 必须沿着解曲线走，不能离开 f(z)=0。
+v 必须沿着解曲线走，不能离开 G(z)=0。
 ```
 
 第二条说：
@@ -375,7 +380,7 @@ v 的长度规定为 1，因为 l 是弧长。
 
 $$
 \boxed{
-\text{在每个点求 } f'(z)\text{ 的单位零空间向量，这就是曲线切向量。}
+\text{在每个点求 } G'(z)\text{ 的单位零空间向量，这就是曲线切向量。}
 }
 $$
 
@@ -388,18 +393,18 @@ $$
 设：
 
 $$
-J(z)=f'(z)
+J(z)=G'(z)
 =
 \begin{bmatrix}
-\frac{\partial f_1}{\partial z_1}
-&\frac{\partial f_1}{\partial z_2}
+\frac{\partial G_1}{\partial z_1}
+&\frac{\partial G_1}{\partial z_2}
 &\cdots
-&\frac{\partial f_1}{\partial z_{n+1}}\\
+&\frac{\partial G_1}{\partial z_{n+1}}\\
 \vdots&\vdots&&\vdots\\
-\frac{\partial f_n}{\partial z_1}
-&\frac{\partial f_n}{\partial z_2}
+\frac{\partial G_n}{\partial z_1}
+&\frac{\partial G_n}{\partial z_2}
 &\cdots
-&\frac{\partial f_n}{\partial z_{n+1}}
+&\frac{\partial G_n}{\partial z_{n+1}}
 \end{bmatrix}.
 $$
 
@@ -557,10 +562,10 @@ n 个方程的梯度张成一个 n 维约束方向；
 论文假设：
 
 $$
-\operatorname{rank} f'(z)=n.
+\operatorname{rank} G'(z)=n.
 $$
 
-这表示 \(f'(z)\) 这个 \(n\times(n+1)\) Jacobian 是满行秩。
+这表示 \(G'(z)\) 这个 \(n\times(n+1)\) Jacobian 是满行秩。
 
 这个条件的作用是：
 
@@ -585,11 +590,11 @@ $$
 
 ```text
 折返点：
-    固定 p 的 Jacobian 可能奇异，但完整 f'(z) 仍然满行秩。
+    固定 p 的 Jacobian 可能奇异，但完整 G'(z) 仍然满行秩。
     arclength 通常能通过。
 
 真正奇异点：
-    完整 f'(z) 本身也降秩。
+    完整 G'(z) 本身也降秩。
     普通 arclength 可能失败。
 ```
 
@@ -622,7 +627,7 @@ $$
 而 \(D_{n+1}\) 是删掉最后一列后的行列式。删掉最后一列，也就是留下：
 
 $$
-\frac{\partial f}{\partial x}.
+\frac{\partial G}{\partial x}.
 $$
 
 因此：
@@ -631,7 +636,7 @@ $$
 D_{n+1}
 =
 \pm
-\det\frac{\partial f}{\partial x}.
+\det\frac{\partial G}{\partial x}.
 $$
 
 所以如果在某个点：
@@ -649,7 +654,7 @@ $$
 也就是：
 
 $$
-\det\frac{\partial f}{\partial x}=0.
+\det\frac{\partial G}{\partial x}=0.
 $$
 
 这说明固定 \(p\) 的 Newton Jacobian 奇异。
@@ -657,25 +662,25 @@ $$
 但 arclength 用的是完整 Jacobian：
 
 $$
-f'(z)
+G'(z)
 =
 \begin{bmatrix}
-\frac{\partial f}{\partial x}
+\frac{\partial G}{\partial x}
 &
-\frac{\partial f}{\partial p}
+\frac{\partial G}{\partial p}
 \end{bmatrix}.
 $$
 
-只要完整的 \(f'(z)\) 仍然满行秩，就还有某个 \(D_i\neq0\)，切向量仍然存在。
+只要完整的 \(G'(z)\) 仍然满行秩，就还有某个 \(D_i\neq0\)，切向量仍然存在。
 
 这就是关键逻辑：
 
 ```text
 固定 p 方法失败：
-    因为 ∂f/∂x 奇异。
+    因为 ∂G/∂x 奇异。
 
 arclength 还能继续：
-    因为它不只看 ∂f/∂x，而是看完整的 [∂f/∂x, ∂f/∂p]。
+    因为它不只看 ∂G/∂x，而是看完整的 [∂G/∂x, ∂G/∂p]。
 ```
 
 所以折返点并不是 arclength 的敌人。它的真正敌人是完整 Jacobian 降秩。
@@ -687,7 +692,7 @@ arclength 还能继续：
 ```text
 已知曲线上的初始点 z0
     ↓
-计算 f'(z0)
+计算 G'(z0)
     ↓
 用余子式 D_i 构造单位切向量 dz/dl
     ↓
@@ -704,12 +709,12 @@ $$
 \frac{dz}{dl}=v(z).
 $$
 
-其中 \(v(z)\) 是由 \(f'(z)\) 的零空间决定的单位切向量。
+其中 \(v(z)\) 是由 \(G'(z)\) 的零空间决定的单位切向量。
 
 这种思路很干净，但工程上有两个问题：
 
 ```text
-1. 数值积分得到的新点可能不严格满足 f(z)=0。
+1. 数值积分得到的新点可能不严格满足 G(z)=0。
 2. 曲线弯曲、靠近其他分支、形成回环时，单靠切线前进可能不够稳。
 ```
 
@@ -720,7 +725,7 @@ $$
 2016 年 predictor-corrector 论文考虑同样形式的问题：
 
 $$
-f(x)=0,\qquad f:\mathbb R^{n+1}\to\mathbb R^n.
+G(z)=0,\qquad G:\mathbb R^{n+1}\to\mathbb R^n.
 $$
 
 注意它把变量整体叫 \(x\)。为了和前文一致，本笔记仍用 \(z\) 表示曲线变量。
@@ -763,7 +768,7 @@ y_k：预测点。
 如果只解：
 
 $$
-f(z)=0,
+G(z)=0,
 $$
 
 未知量有 \(n+1\) 个，方程只有 \(n\) 个，还是一条曲线，不能确定唯一的新点。
@@ -794,7 +799,7 @@ z-y_k 必须垂直于 v_k。
 
 $$
 \begin{cases}
-f(z)=0,\\
+G(z)=0,\\
 v_k^T(z-y_k)=0.
 \end{cases}
 $$
@@ -808,9 +813,9 @@ $$
 定义增广方程：
 
 $$
-F_k(z)=
+\mathcal C_k(z)=
 \begin{bmatrix}
-f(z)\\
+G(z)\\
 v_k^T(z-y_k)
 \end{bmatrix}
 =0.
@@ -819,9 +824,9 @@ $$
 它的 Jacobian 是：
 
 $$
-F_k'(z)=
+\mathcal C_k'(z)=
 \begin{bmatrix}
-f'(z)\\
+G'(z)\\
 v_k^T
 \end{bmatrix}.
 $$
@@ -834,11 +839,11 @@ z^{(m+1)}
 z^{(m)}
 -
 \begin{bmatrix}
-f'(z^{(m)})\\
+G'(z^{(m)})\\
 v_k^T
 \end{bmatrix}^{-1}
 \begin{bmatrix}
-f(z^{(m)})\\
+G(z^{(m)})\\
 v_k^T(z^{(m)}-y_k)
 \end{bmatrix}.
 $$
@@ -853,14 +858,14 @@ $$
 
 $$
 \begin{bmatrix}
-f'(z^{(m)})\\
+G'(z^{(m)})\\
 v_k^T
 \end{bmatrix}
 \Delta z^{(m)}
 =
 -
 \begin{bmatrix}
-f(z^{(m)})\\
+G(z^{(m)})\\
 v_k^T(z^{(m)}-y_k)
 \end{bmatrix}.
 $$
@@ -868,15 +873,15 @@ $$
 也就是代码里的形式：
 
 ```text
-rhs[0:n] = -f(z)
+rhs[0:n] = -G(z)
 rhs[n]   = -v_k^T * (z - y_k)
 
-solve [f'(z); v_k^T] * update = rhs
+solve [G'(z); v_k^T] * update = rhs
 
 z = z + update
 ```
 
-这里最后一行的负号只是普通 Newton 公式 \(F'(z)\Delta z=-F(z)\) 的负残差。超平面方程本身是：
+这里最后一行的负号只是增广 Newton 公式 \(\mathcal C_k'(z)\Delta z=-\mathcal C_k(z)\) 的负残差。超平面方程本身是：
 
 $$
 g(z)=v_k^T(z-y_k)=0,
@@ -976,7 +981,7 @@ $$
 如果直接写：
 
 $$
-f'(z_k)v=0,\qquad \|v\|=1,
+G'(z_k)v=0,\qquad \|v\|=1,
 $$
 
 它不是一个普通线性方程，因为归一化条件是非线性的。
@@ -985,7 +990,7 @@ $$
 
 $$
 \begin{cases}
-f'(z_k)v=0,\\
+G'(z_k)v=0,\\
 v_{k-1}^Tv=1.
 \end{cases}
 $$
@@ -994,7 +999,7 @@ $$
 
 $$
 \begin{bmatrix}
-f'(z_k)\\
+G'(z_k)\\
 v_{k-1}^T
 \end{bmatrix}
 v
@@ -1022,7 +1027,7 @@ $$
 所以 1976 论文的余子式公式和 2016 论文的增广线性方程，本质上都在做同一件事：
 
 ```text
-求 f'(z_k) 的一维零空间方向。
+求 G'(z_k) 的一维零空间方向。
 ```
 
 ## 15. 2016 论文为什么还要做方向检查
@@ -1055,7 +1060,7 @@ corrector 可能没有回到“下一点”，而是跳到了别的地方。
 $$
 D(z,u)=
 \begin{bmatrix}
-f'(z)\\
+G'(z)\\
 u^T
 \end{bmatrix}.
 $$
@@ -1079,7 +1084,7 @@ $$
 为了简化记号，令：
 
 $$
-A=f'(z)\in\mathbb R^{n\times(n+1)}.
+A=G'(z)\in\mathbb R^{n\times(n+1)}.
 $$
 
 正则条件下：
@@ -1155,7 +1160,7 @@ u^Tv=
 {\det D(z,v)}.
 $$
 
-直观地说，前 \(n\) 行 \(f'(z)\) 已经张成了所有垂直于切向量 \(v\) 的方向。最后一行 \(u^T\) 真正能让行列式产生非零体积的，只有 \(u\) 沿 \(v\) 的分量。因此这个行列式的符号可以反映 \(u\) 和真实切向量 \(v\) 的相对方向。
+直观地说，前 \(n\) 行 \(G'(z)\) 已经张成了所有垂直于切向量 \(v\) 的方向。最后一行 \(u^T\) 真正能让行列式产生非零体积的，只有 \(u\) 沿 \(v\) 的分量。因此这个行列式的符号可以反映 \(u\) 和真实切向量 \(v\) 的相对方向。
 
 这个式子的作用可以简单理解成：
 
@@ -1179,7 +1184,7 @@ $$
 D(z_{k+1},v_k)
 =
 \begin{bmatrix}
-f'(z_{k+1})\\
+G'(z_{k+1})\\
 v_k^T
 \end{bmatrix}.
 $$
@@ -1235,9 +1240,9 @@ $$
 sign det D(z, v(z)) 不会改变。
 ```
 
-原因是 \(D(z,v(z))=[f'(z);v(z)^T]\) 在正则点非奇异，所以 determinant 不会经过 0；连续函数不经过 0，就不会变号。
+原因是 \(D(z,v(z))=[G'(z);v(z)^T]\) 在正则点非奇异，所以 determinant 不会经过 0；连续函数不经过 0，就不会变号。
 
-这个非奇异性也可以直接看出来。令 \(A=f'(z)\)。正则点有 \(\operatorname{rank}A=n\)，而 \(A\in\mathbb R^{n\times(n+1)}\)，所以 \(\ker A\) 是一维的，并由单位切向量 \(v\) 张成。若：
+这个非奇异性也可以直接看出来。令 \(A=G'(z)\)。正则点有 \(\operatorname{rank}A=n\)，而 \(A\in\mathbb R^{n\times(n+1)}\)，所以 \(\ker A\) 是一维的，并由单位切向量 \(v\) 张成。若：
 
 $$
 \begin{bmatrix}
@@ -1305,10 +1310,142 @@ $$
 这个检查便宜的原因是：
 
 ```text
-Newton corrector 本来就要分解矩阵 [f'(z); v_k^T]。
+Newton corrector 本来就要分解矩阵 [G'(z); v_k^T]。
 这个矩阵正是 D(z,v_k)。
 所以可以顺手从 LU 分解的对角元符号估计 determinant 符号。
 ```
+
+### 15.1 当前实现：用 KLU 的分解结果取得 determinant 符号
+
+令 corrector 当前 Newton 步实际分解的增广矩阵为 \(A_{\mathrm{aug}}\)。
+本项目用的是 KLU；它并不是每一轮重新做完整的行、列 pivot。它的实际流程是：
+
+```text
+symbolic 阶段（只看 CSC pattern，拓扑不变时复用）：
+    BTF 分块 + AMD/COLAMD fill-reducing ordering
+    得到预先确定的列置换 Q。
+
+numeric 阶段（每次 A_aug 的数值变化时重新做）：
+    对每个对角块做 Gilbert-Peierls left-looking sparse LU；
+    每处理一列，只在该列候选元素中做 threshold partial pivoting；
+    因而只产生数值相关的行 pivot，记录为 Pnum。
+```
+
+也就是说，KLU 没有 numeric \(Q_{\mathrm{pivot}}\)。列顺序已经由 symbolic 阶段的 \(Q\) 固定；numeric 阶段只为了找到数值上合适的主元而换行。
+
+#### 15.1.1 determinant 与置换的符号
+
+后面只用到一个 determinant 性质：
+
+$$
+\det(BA)=\det(B)\det(A).
+$$
+
+因此左乘行置换矩阵 \(P\) 时：
+
+$$
+\det(PA)=\det(P)\det(A).
+$$
+
+左乘会重排 \(A\) 的行；右乘列置换矩阵 \(Q\) 会重排 \(A\) 的列。交换任意两行或两列都会让 determinant 翻号，所以一个置换若等价于奇数次交换，其 determinant 为 \(-1\)；若等价于偶数次交换，则为 \(+1\)。
+
+也就是说：
+
+$$
+\det(P),\det(Q)\in\{+1,-1\},
+\qquad
+\det(P)=(-1)^{\text{置换所需交换次数}}.
+$$
+
+程序不需要真的构造置换矩阵。置换向量可以分解为 cycle；长度为 \(m\) 的 cycle 等价于 \(m-1\) 次交换，因此从所有 cycle 的长度奇偶性就能直接得到 `Pnum` 或 `Q` 的 determinant 符号。
+
+先暂时不管 KLU 的 BTF 和缩放。若把“symbolic 的行预排序”和“numeric 阶段的行 pivot”分开记，普通 LU 的关系就是：
+
+$$
+P_{\mathrm{pivot}}P_{\mathrm{sym}}A_{\mathrm{aug}}Q=LU.
+$$
+
+两边取 determinant：
+
+$$
+\det(P_{\mathrm{pivot}})
+\det(P_{\mathrm{sym}})
+\det(A_{\mathrm{aug}})
+\det(Q)
+=
+\det(L)\det(U).
+$$
+
+移项后正是：
+
+$$
+\det(A_{\mathrm{aug}})
+=
+\frac{\det(L)\det(U)}
+{\det(P_{\mathrm{pivot}})
+ \det(P_{\mathrm{sym}})
+ \det(Q)}.
+$$
+
+标准 LU 的 \(L\) 是单位下三角，故 \(\det(L)=1\)；\(U\) 是上三角，故 \(\det(U)=\prod_iU_{ii}\)。于是：
+
+$$
+\boxed{
+\det(A_{\mathrm{aug}})
+=
+\frac{\prod_iU_{ii}}
+{\det(P_{\mathrm{pivot}})
+ \det(P_{\mathrm{sym}})
+ \det(Q)}}.
+$$
+
+这才是“从 LU 结果怎样得到原矩阵 determinant”的完整来源。
+
+### 15.2 KLU 接口中实际要取什么
+
+上面的 \(P_{\mathrm{pivot}}\)、\(P_{\mathrm{sym}}\) 是为了说明 determinant 来源而拆开的数学记号；KLU 的接口并不分别给它们。对当前一次 `klu_factor`，实际要取的是：
+
+- `numeric->Pnum`：最终行置换 \(P_{\mathrm{num}}=P_{\mathrm{pivot}}P_{\mathrm{sym}}\)；因此**不要**再取 `symbolic->P`。
+- `symbolic->Q`：symbolic 阶段得到的列置换 \(Q\)。
+- `numeric->Udiag`：所有对角块的 \(U_{ii}\)。
+- `numeric->Rs`：行缩放矩阵 \(D_R\) 的对角元。
+
+KLU 的 API 把 BTF 与各对角块的分解压缩写为：
+
+$$
+L_{\mathrm{blk}}U_{\mathrm{blk}}+B_{\mathrm{off}}
+=
+D_R^{-1}A_{\mathrm{aug}}(P_{\mathrm{num}},Q).
+$$
+
+这里 \(B_{\mathrm{off}}\) 是 BTF 的严格上块三角耦合项；它不参与各对角块的 LU 分解，也不影响 determinant。左下角零块来自 BTF 重排，不是 \(D_R^{-1}\) 缩放产生的。
+
+现在只对这条 **KLU 接口关系**取 determinant：
+
+$$
+\det(L_{\mathrm{blk}}U_{\mathrm{blk}}+B_{\mathrm{off}})
+=
+\det(D_R^{-1})
+\det(P_{\mathrm{num}})
+\det(A_{\mathrm{aug}})
+\det(Q).
+$$
+
+左边等于 \(\prod_iU_{ii}\)，所以实际用 KLU 结果还原原矩阵 determinant 的式子是：
+
+$$
+\boxed{
+\det(A_{\mathrm{aug}})
+=
+\frac{\det(D_R)\prod_iU_{ii}}
+{\det(P_{\mathrm{num}})\det(Q)}}.
+$$
+
+这正是前面理论式的 KLU 版本：`Pnum` 已经合并了 \(P_{\mathrm{pivot}}\) 与 \(P_{\mathrm{sym}}\)，所以分母不再单独出现那两个量。
+
+本项目 `Rs` 的缩放因子为正，\(\det(D_R)>0\)，只判断符号时可忽略。实际代码只需：先取 `Pnum` 的置换符号，再乘 `Q` 的置换符号，再逐个乘 `Udiag` 的符号；任一 `Udiag[i] == 0` 就返回 0。严格移项时置换项在分母，但置换 determinant 只能是 \(\pm1\)，其倒数等于自身，所以最终的**符号**实现可以写成乘法。
+
+程序里 `permutationSign` 用 cycle 分解计算置换奇偶性：长度为 \(m\) 的一个 cycle 等价于 \(m-1\) 次交换；总交换次数为偶数时符号为 \(+1\)，奇数时为 \(-1\)。若某个 \(U_{ii}=0\)，矩阵奇异，determinant 符号就是 \(0\)。
 
 这部分不是 arclength 的基本理论，但它是工程上让算法更稳的技巧。
 
@@ -1326,7 +1463,7 @@ $$
 
 $$
 \begin{cases}
-f'(z_{k+1})v=0,\\
+G'(z_{k+1})v=0,\\
 v_k^Tv=1?
 \end{cases}
 $$
@@ -1359,10 +1496,10 @@ $$
 
 那么下一轮 section 14.1 的第二个条件不会和真实方向冲突。
 
-因为 \(f'(z_{k+1})\) 的零空间是一维的，所以满足
+因为 \(G'(z_{k+1})\) 的零空间是一维的，所以满足
 
 $$
-f'(z_{k+1})v=0
+G'(z_{k+1})v=0
 $$
 
 的向量都可以写成：
@@ -1407,7 +1544,7 @@ section 14.1 仍然负责把这个切向量实际求出来。
 
 循环：
     1. 在当前点 zk 计算切向量 vk
-       解 f'(zk)v=0，并归一化。
+       解 G'(zk)v=0，并归一化。
 
     2. 选择方向
        若 vk 和上一方向相反，就令 vk = -vk。
@@ -1417,7 +1554,7 @@ section 14.1 仍然负责把这个切向量实际求出来。
 
     4. Corrector
        解增广系统：
-           f(z)=0
+           G(z)=0
            vk^T(z-yk)=0
 
     5. 方向检查
@@ -1459,7 +1596,7 @@ x\\
 t
 \end{bmatrix},
 \qquad
-f(z)=H(x,t).
+G(z)=H(x,t).
 $$
 
 于是：
@@ -1509,7 +1646,7 @@ $$
 第一，切向量方程：
 
 $$
-f'(z_k)v_k=0,
+G'(z_k)v_k=0,
 \qquad
 \|v_k\|=1.
 $$
@@ -1524,7 +1661,7 @@ $$
 
 $$
 \begin{cases}
-f(z)=0,\\
+G(z)=0,\\
 v_k^T(z-y_k)=0.
 \end{cases}
 $$
@@ -1532,7 +1669,7 @@ $$
 如果用于 homotopy，只要替换：
 
 $$
-f(z)=H(x,t),
+G(z)=H(x,t),
 \qquad
 z=(x,t).
 $$
@@ -1553,7 +1690,7 @@ $$
 
 $$
 \begin{cases}
-f(z)=0,\\
+G(z)=0,\\
 v_k^T(z-y_k)=0
 \end{cases}
 $$

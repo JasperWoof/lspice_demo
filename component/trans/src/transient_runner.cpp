@@ -8,8 +8,7 @@
 #include <string>
 #include <vector>
 
-#include "parse.h"
-#include "transient_parse.h"
+#include "../../parse/inc/parse.h"
 #include "transient_solver.h"
 
 using namespace std;
@@ -48,24 +47,39 @@ double parsePositiveOption(const string& optionName,
     return value;
 }
 
-vector<int> probeColumnIndices(const TransientAnalysisResult& result,
-                               const vector<string>& probes) {
-    vector<int> indices;
+struct ProbeColumn {
+    int solutionIndex = -1;
+    string inductorName;
+    string variableName;
+};
+
+vector<ProbeColumn> probeColumns(const TransientAnalysisResult& result,
+                                 const vector<string>& probes) {
+    vector<ProbeColumn> columns;
     for (const string& probe : probes) {
-        bool found = false;
+        ProbeColumn column;
+        column.variableName = probe;
         for (size_t i = 0; i < result.index.variableNames.size(); i++) {
             if (result.index.variableNames[i] == probe) {
-                //找到要probe的变量
-                indices.push_back(static_cast<int>(i));
-                found = true;
+                column.solutionIndex = static_cast<int>(i);
                 break;
             }
         }
-        if (!found) {
+        if (column.solutionIndex < 0 && probe.size() > 3 &&
+            probe[0] == 'I' && probe[1] == '(' && probe.back() == ')') {
+            column.inductorName = probe.substr(2, probe.size() - 3);
+            if (result.points.empty() ||
+                result.points.front().inductorCurrents.count(
+                    column.inductorName) == 0) {
+                column.inductorName.clear();
+            }
+        }
+        if (column.solutionIndex < 0 && column.inductorName.empty()) {
             throw runtime_error(".PROBE 变量不存在: " + probe);
         }
+        columns.push_back(column);
     }
-    return indices;
+    return columns;
 }
 
 // 将字符串安全地转义，使其可以直接拼接到 shell 命令中
@@ -85,13 +99,13 @@ string shellQuote(const string& text) {
 fs::path probeOutputBase(const string& netlistPath) {
     // Keep each netlist's table and plot together under output/<netlist-name>/.
     fs::path netlist(netlistPath);
-    return fs::path("component/trans/output") / netlist.stem() / "probe";
+    return fs::path("component/trans/test/output") / netlist.stem() / "probe";
 }
 
 void writeTransientResult(ostream& out,
                           const TransientAnalysisResult& result,
                           const vector<string>& probes) {
-    vector<int> columns = probeColumnIndices(result, probes);
+    vector<ProbeColumn> columns = probeColumns(result, probes);
 
     out << "# time";
     if (columns.empty()) {
@@ -101,8 +115,8 @@ void writeTransientResult(ostream& out,
         }
     } else {
         // 如果用户指定了 probe → 只输出被 probe 的变量名列名
-        for (int column : columns) {
-            out << " " << result.index.variableNames[static_cast<size_t>(column)];
+        for (const ProbeColumn& column : columns) {
+            out << " " << column.variableName;
         }
     }
     out << endl;
@@ -114,9 +128,13 @@ void writeTransientResult(ostream& out,
                 out << " " << setprecision(12) << value;
             }
         } else {
-            for (int column : columns) {
-                out << " " << setprecision(12)
-                    << point.solution[static_cast<size_t>(column)];
+            for (const ProbeColumn& column : columns) {
+                double value = column.solutionIndex >= 0
+                                   ? point.solution[static_cast<size_t>(
+                                         column.solutionIndex)]
+                                   : point.inductorCurrents.at(
+                                         column.inductorName);
+                out << " " << setprecision(12) << value;
             }
         }
         out << endl;
@@ -145,7 +163,7 @@ void writeProbePlot(const string& netlistPath,
     writeTransientResult(table, result, probes);
     table.close();
 
-    fs::path script("component/trans/tools/plot_transient_probe.py");
+    fs::path script("component/trans/tool/plot_transient_probe.py");
     string command =
         "python3 " + shellQuote(script.string()) + " " +
         shellQuote(netlistPath) + " --table " +
@@ -178,11 +196,17 @@ int main(int argc, char* argv[]) {
 
         list<Element> circuit;
         parseNetlist(file, circuit);
-
-        TransientAnalysisOptions options;
-        if (!findTransientCommand(circuit, options)) {
+        ParsedArguments arguments = parseArguments(circuit);
+        if (!arguments.directives.transient.has_value()) {
             throw runtime_error("缺少 .TRAN 命令，例如: .TRAN 1n 100n");
         }
+        const TransientAnalysisArguments& command =
+            *arguments.directives.transient;
+        TransientAnalysisOptions options;
+        options.step = command.step;
+        options.stop = command.stop;
+        options.start = command.start;
+        options.useInitialConditions = command.useInitialConditions;
 
         for (int i = 2; i < argc; i++) {
             string arg = argv[i];
@@ -239,8 +263,8 @@ int main(int argc, char* argv[]) {
             }
         }
 
-        TransientAnalysisResult result = solveLinearTransient(circuit, options);
-        vector<string> probes = collectProbeVariables(circuit);
+        TransientAnalysisResult result = solveTransient(arguments, options);
+        vector<string> probes = arguments.directives.probes;
         writeTransientResult(cout, result, probes);
         writeProbePlot(argv[1], result, probes);
     } catch (const exception& ex) {

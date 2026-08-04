@@ -9,33 +9,15 @@
 #include <string>
 #include <vector>
 
-#include "lu.h"
-#include "nonlinear_mna.h"
-#include "nonlinear_parse.h"
-#include "nonlinear_solver.h"
-#include "transient_mna.h"
-#include "transient_parse.h"
-#include "transient_state.h"
+#include "../../NR/newton.h"
+#include "../../dc/inc/nonlinear_solver.h"
+#include "../../mna/inc/nonlinear_mna.h"
+#include "../../mna/inc/transient_mna.h"
+#include "../../mna/inc/transient_state.h"
 
 using namespace std;
 
 namespace {
-
-// 暂用统一的 residual L2 阈值，防止仅因阻尼后的更新量很小而误判收敛。
-// 更完整的版本应按 KCL（A）和 KVL（V）行分别归一化。
-constexpr double kTransientResidualTolerance = 1e-3;
-// Armijo 回溯不接受几乎等于零的更新。低于此值说明当前 Newton 方向并不能
-// 有效降低残差，应交给外层缩小 transient 步长后重试。
-constexpr double kTransientMinimumDamping = 1e-6;
-
-struct TransientStepSolveResult {
-    bool converged = false;
-    int iterations = 0;
-    double maxUpdate = 0.0;
-    double residualNorm = numeric_limits<double>::infinity();
-    vector<double> solution;
-    string errorMessage;
-};
 
 string preciseNumber(double value) {
     ostringstream out;
@@ -43,14 +25,10 @@ string preciseNumber(double value) {
     out << value;
     return out.str();
 }
+
 //默认是BE，识别为trepezoidal的时候则用梯形
 const char* integrationMethodName(TransientIntegrationMethod method) {
     return method == TransientIntegrationMethod::Trapezoidal ? "TR" : "BE";
-}
-
-vector<double> solveSystem(const MnaSystem& system) {
-    DenseMatrix denseA = sparseToDense(system.A);
-    return solveByGaussRowPivoting(denseA, system.b);
 }
 
 bool isVoltageVariableName(const string& variableName) {
@@ -59,208 +37,58 @@ bool isVoltageVariableName(const string& variableName) {
            variableName[1] == '(';
 }
 
-bool hasNonlinearDevice(const list<Element>& circuit) {
-    for (const Element& e : circuit) {
-        if (e.type == 'D' || e.type == 'Q' || e.type == 'M') {
-            return true;
-        }
-    }
-    return false;
+bool hasNonlinearDevice(const InstanceArguments& instances) {
+    return !instances.diodes.empty() || !instances.bjts.empty() ||
+           !instances.mos1.empty() || !instances.mos2.empty();
 }
 
-bool isFiniteVector(const vector<double>& values) {
-    for (double value : values) {
-        if (!isfinite(value)) {
-            return false;
-        }
-    }
-    return true;
-}
-// 从这里开始到meritFunctionForTransient全部是为了兼容dampedNR加上去，基本是复制过来的
-// 后续这种地方全部优化，现在MNA都是要一次生成一次，太浪费
-double toleranceForVariable(const string& variableName,
-                            double oldValue,
-                            double newValue) {
-// 节点电压变量:
-//   absTol = 1e-9
-// 支路电流变量:
-//   absTol = 1e-12
-    double absTol = isVoltageVariableName(variableName) ? 1e-9 : 1e-12;
-
-    double scale = max(fabs(oldValue), fabs(newValue));
-    return absTol + 1e-6 * scale;
-}
-
-double maxNormalizedUpdate(const CircuitIndex& index,
-                           const vector<double>& oldX,
-                           const vector<double>& newX) {
-    if (oldX.size() != newX.size() ||
-        oldX.size() != index.variableNames.size()) {
-        throw runtime_error("transient 收敛检查时解向量长度不一致");
-    }
-
-    double maxRatio = 0.0;
-    for (size_t i = 0; i < newX.size(); i++) {
-        double tol = toleranceForVariable(index.variableNames[i],
-                                          oldX[i], newX[i]);
-        maxRatio = max(maxRatio, fabs(newX[i] - oldX[i]) / tol);
-    }
-    return maxRatio;
-}
-
-double residualNormForTransient(const list<Element>& circuit,
-                                const CircuitIndex& index,
-                                const NonlinearModelLibrary& models,
-                                const TransientState& state,
-                                const vector<double>& x,
-                                double time,
-                                double timeStep,
-                                TransientIntegrationMethod method,
-                                const NonlinearMnaOptions& mnaOptions) {
-    MnaSystem system = generateNonlinearTransientMnaForIteration(
-        circuit, index, models, state, x, time, timeStep, method, mnaOptions);
-    vector<double> residual = computeMnaResidual(system, x);
-    double squaredNorm = 0.0;
-    for (double value : residual) {
-        squaredNorm += value * value;
-    }
-    return sqrt(squaredNorm);
-}
-
-double meritFunctionForTransient(const list<Element>& circuit,
-                                 const CircuitIndex& index,
-                                 const NonlinearModelLibrary& models,
-                                 const TransientState& state,
-                                 const vector<double>& x,
-                                 double time,
-                                 double timeStep,
-                                 TransientIntegrationMethod method,
-                                 const NonlinearMnaOptions& mnaOptions) {
-    double norm = residualNormForTransient(circuit, index, models, state, x,
-                                           time, timeStep, method, mnaOptions);
-    return 0.5 * norm * norm;
-}
-
-vector<double> solveInitialOperatingPoint(const list<Element>& circuit) {
+vector<double> solveInitialOperatingPoint(const ParsedArguments& arguments,
+                                          const CircuitIndex& transientIndex) {
     NonlinearSolverOptions dcOptions;
 
-    NonlinearSolveResult op = solveNonlinearDc(circuit, dcOptions);
+    NonlinearSolveResult op = solveNonlinearDc(arguments, dcOptions);
     if (!op.converged) {
         throw runtime_error("transient 初始 operating point 未收敛: " +
                             op.errorMessage);
     }
-    return op.solution;
-}
-
-TransientStepSolveResult solveNonlinearTransientAttempt(
-    const list<Element>& circuit,
-    const CircuitIndex& index,
-    const NonlinearModelLibrary& models,
-    const TransientState& state,
-    const vector<double>& initialX,
-    double time,
-    double timeStep,
-    TransientIntegrationMethod method,
-    const NonlinearMnaOptions& mnaOptions,
-    bool damped) {
-    TransientStepSolveResult result;
-    result.solution = initialX;
-    vector<double> x = initialX;
-
-    for (int iter = 1; iter <= 100; iter++) {
-        try {
-            MnaSystem system = generateNonlinearTransientMnaForIteration(
-                circuit, index, models, state, x, time, timeStep,
-                method, mnaOptions);
-            DenseMatrix denseA = sparseToDense(system.A);
-            vector<double> candidate =
-                solveByGaussRowPivoting(denseA, system.b);
-            if (!isFiniteVector(candidate)) {
-                result.errorMessage = "transient Newton 解向量出现非有限值";
-                return result;
+    vector<double> initial(transientIndex.variableNames.size(), 0.0);
+    for (size_t target = 0; target < initial.size(); ++target) {
+        const string& name = transientIndex.variableNames[target];
+        for (size_t source = 0; source < op.index.variableNames.size(); ++source) {
+            if (op.index.variableNames[source] == name) {
+                initial[target] = op.solution[source];
+                break;
             }
-
-            vector<double> next = candidate;
-            if (damped) {
-                double phiOld = meritFunctionForTransient(
-                    circuit, index, models, state, x, time, timeStep,
-                    method, mnaOptions);
-                double directionalDerivative = -2.0 * phiOld;
-                double alpha = 1.0;
-                bool accepted = false;
-                while (alpha >= kTransientMinimumDamping) {
-                    for (size_t i = 0; i < next.size(); i++) {
-                        next[i] = x[i] + alpha * (candidate[i] - x[i]);
-                    }
-                    if (!isFiniteVector(next)) {
-                        alpha *= 0.5;
-                        continue;
-                    }
-                    double phiTrial = meritFunctionForTransient(
-                        circuit, index, models, state, next, time, timeStep,
-                        method, mnaOptions);
-                    if (isfinite(phiTrial) &&
-                        phiTrial <= phiOld + 1e-4 * alpha *
-                                        directionalDerivative) {
-                        accepted = true;
-                        break;
-                    }
-                    alpha *= 0.5;
-                }
-                if (!accepted) {
-                    result.errorMessage =
-                        "transient Armijo line search 找不到可接受步长";
-                    return result;
-                }
-            }
-
-            double updateRatio = maxNormalizedUpdate(index, x, next);
-            double norm = residualNormForTransient(
-                circuit, index, models, state, next, time, timeStep,
-                method, mnaOptions);
-
-            result.iterations = iter;
-            result.maxUpdate = updateRatio;
-            result.residualNorm = norm;
-            result.solution = next;
-            if (updateRatio <= 1.0 && isfinite(norm) &&
-                norm <= kTransientResidualTolerance) {
-                result.converged = true;
-                return result;
-            }
-            x = next;
-        } catch (const exception& ex) {
-            result.solution = x;
-            result.errorMessage = ex.what();
-            return result;
         }
     }
-
-    result.errorMessage = "transient Newton 达到最大迭代次数";
-    return result;
+    return initial;
 }
 
-TransientStepSolveResult solveNonlinearTransientStep(
-    const list<Element>& circuit,
-    const CircuitIndex& index,
-    const NonlinearModelLibrary& models,
+NewtonResult solveNonlinearTransientStep(
+    const InstanceArguments& instances,
+    const MnaSystem& linearStepBase,
     const TransientState& state,
     const vector<double>& initialX,
-    double time,
     double timeStep,
     TransientIntegrationMethod method,
     const NonlinearMnaOptions& mnaOptions) {
-    TransientStepSolveResult attempt = solveNonlinearTransientAttempt(
-        circuit, index, models, state, initialX, time, timeStep, method,
-        mnaOptions, false);
+    NewtonProblem problem{
+        linearStepBase.index,
+        [&](const vector<double>& x) {
+            return generateNonlinearTransientMnaForIteration(
+                linearStepBase, instances, state, x, timeStep, method,
+                mnaOptions);
+        }};
+    NewtonOptions options;
+    options.minimumLineSearchScale = 1e-6;
+    options.residualTolerance = 1e-3;
+    // 先不用NR
+    NewtonResult attempt = solveNewton(problem, initialX, options, false);
     if (attempt.converged) {
         return attempt;
     }
-
-    attempt = solveNonlinearTransientAttempt(
-        circuit, index, models, state, initialX, time, timeStep, method,
-        mnaOptions, true);
-    return attempt;
+    // 不行的话再用damped NR
+    return solveNewton(problem, initialX, options, true);
 }
 
 struct LteEstimate {
@@ -268,6 +96,7 @@ struct LteEstimate {
     double normalizedError = 0.0;
 };
 
+// 不同的办法要算几个历史点才能估计LTE。BE需要2个，TR需要3个。
 size_t requiredAcceptedPointsForLte(TransientIntegrationMethod method) {
     return method == TransientIntegrationMethod::BackwardEuler ? 2 : 3;
 }
@@ -361,11 +190,14 @@ LteEstimate estimateLte(const CircuitIndex& index,
     // 取 derivativeOrder 个历史点，再加上候选点；总节点数正好足以
     // 通过 divided difference 得到 derivativeOrder 阶导数。
     vector<double> times;
+    //预留的时间点数是导数次数的+1,因为要算n次导数需要n+1个点
     times.reserve(derivativeOrder + 1);
+    //已接受的点的数目剪掉需要的点数，取最后几个点，也就是要拿来算导数的点
     size_t first = acceptedPoints.size() - requiredAccepted;
     for (size_t i = first; i < acceptedPoints.size(); i++) {
         times.push_back(acceptedPoints[i].time);
     }
+    //越新的点越靠后，最后一个点就是候选点
     times.push_back(candidateTime);
 
     double coefficient =
@@ -377,6 +209,8 @@ LteEstimate estimateLte(const CircuitIndex& index,
     //   LTE ≈ coefficient * h^derivativeOrder * |x^(derivativeOrder)|
     //
     // 这里的高阶导数由上面的非均匀历史时间节点插值得到。
+
+    //这里都是单步长
     double stepPower = pow(timeStep, derivativeOrder);
     double maxRatio = 0.0;
 
@@ -432,10 +266,10 @@ double proposedStep(double timeStep,
     }
 
     // rejected 表示候选解已求出，但 normalizedError = LTE / tolerance > 1，
-    // 即本步的局部截断误差超限，必须缩步后重试。限制在 [0.1, 0.5]
+    // 即本步的局部截断误差超限，必须缩步后重试。限制在 [0.1, 0.8]
     // 可保证缩步，同时避免单次缩得过小。
     if (rejected) {
-        factor = clamp(factor, 0.1, 0.5);
+        factor = clamp(factor, 0.1, 0.8);
     } else {
         // 已接受的步允许温和缩小或最多翻倍，避免步长突然剧烈变化。
         factor = clamp(factor, 0.2, 2.0);
@@ -445,8 +279,8 @@ double proposedStep(double timeStep,
 
 } // namespace
 
-TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
-                                             const TransientAnalysisOptions& options) {
+TransientAnalysisResult solveTransient(const ParsedArguments& arguments,
+                                       const TransientAnalysisOptions& options) {
     if (options.step <= 0.0) {
         throw runtime_error("transient step 必须为正");
     }
@@ -459,30 +293,21 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
         throw runtime_error("transient LTE 容差必须为正");
     }
 
-    bool nonlinear = hasNonlinearDevice(circuit);
+    const InstanceArguments& instances = arguments.instances;
+    bool nonlinear = hasNonlinearDevice(instances);
 
-    CircuitIndex index = buildCircuitIndex(circuit);
-    // LTE只对微分变量有意义
-    //下面就是找到所有的电压变量和电感支路电流变量，作为要求LTE的微分变量
+    MnaSystem staticBase = generateTransientStaticMna(instances);
+    CircuitIndex index = staticBase.index;
+    // LTE 目前以节点电压为控制量。新 transient MNA 中电感是 Norton
+    // companion，没有旧实现里的 I(L) 支路未知量可额外监控。
     vector<bool> lteControlledVariables(index.variableNames.size(), false);
     for (size_t i = 0; i < index.variableNames.size(); i++) {
         lteControlledVariables[i] =
             isVoltageVariableName(index.variableNames[i]);
     }
-    for (const Element& e : circuit) {
-        if (e.type == 'L') {
-            int branch = lookupBranchIndex(index, e.name);
-            if (branch >= 0) {
-                lteControlledVariables[static_cast<size_t>(branch)] = true;
-            }
-        }
-    }
-    NonlinearModelLibrary models;
     NonlinearMnaOptions mnaOptions;
-    if (nonlinear) {
-        models = buildNonlinearModelLibrary(circuit);
-    }
     TransientAnalysisResult result;
+    //result里放index是为了后续的probe使用，probe里需要知道index里每个量对应的名字
     result.index = index;
 
     // 当前第一版的初始条件规则：
@@ -497,22 +322,23 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
     //
     //   3. 如果没有 UIC：
     //      直接使用 OP 生成动态历史量，忽略 C/L 的 IC=。
-    vector<double> opSolution = solveInitialOperatingPoint(circuit);
-    vector<TransientInitialAssignment> assignments =
-        collectInitialAssignments(circuit);
+    vector<double> opSolution = solveInitialOperatingPoint(arguments, index);
     InitialTransientCondition initial =
-        initializeTransientCondition(circuit, index, opSolution,
+    //将LC这些器件都进行初值化，并将dc的解传过去作为瞬态初值
+        initializeTransientCondition(instances, index, opSolution,
                                      options.useInitialConditions,
-                                     assignments);
+                                     arguments.directives.initialAssignments);
     vector<double> x = initial.guess;
     TransientState state = initial.state;
     if (nonlinear) {
-        updateNonlinearTransientState(circuit, index, models, x, state,
+        updateNonlinearTransientState(instances, index, x, state,
                                       options.method, 0.0,
                                       mnaOptions.temperature);
+        // 将 nonlinear device 的状态更新到 state 中，方便后续的瞬态迭代使用
     }
 
-    result.points.push_back(TransientPoint{options.start, x});
+    result.points.push_back(TransientPoint{options.start, x,
+                                           state.inductorCurrent});
 
     double span = options.stop - options.start;
     if (span == 0.0) {
@@ -540,12 +366,18 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
     double nextStep = clamp(initialStep, minimumStep, maximumStep);
     nextStep = min(
         nextStep,
-        nextTransientSourceBreakpoint(circuit, options.start, options.stop) -
+        //防止不光滑点造成很大的影响
+        nextTransientSourceBreakpoint(instances.linear, options.start, options.stop) -
             options.start);
 
     double time = options.start;
+    // 避免浮点累加在 stop 前残留一个没有物理意义的极小尾步。
+    double stopTolerance =
+        64.0 * numeric_limits<double>::epsilon() *
+        max(fabs(options.start), fabs(options.stop));
 
     vector<TransientPoint> lteHistory = result.points;
+    //初始第一下只能用BE
     bool restartWithBackwardEuler = true;
     size_t acceptedSteps = 0;
     size_t rejectedSteps = 0;
@@ -555,10 +387,10 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
          << " stop=" << preciseNumber(options.stop)
          << " initial_h=" << preciseNumber(nextStep)
          << " max_h=" << preciseNumber(maximumStep) << endl;
-    while (time < options.stop) {
+    while (time + stopTolerance < options.stop) {
         // 算断点
         double sourceBreakpoint =
-            nextTransientSourceBreakpoint(circuit, time, options.stop);
+            nextTransientSourceBreakpoint(instances.linear, time, options.stop);
         // 计算候选步长，确保不会超过源断点或 stop，默认是+nextStep
         double candidateTime =
             min({time + nextStep, options.stop, sourceBreakpoint});
@@ -582,19 +414,19 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
                 ? TransientIntegrationMethod::BackwardEuler
                 : options.method;
         try {
+            MnaSystem linearStepBase = generateLinearTransientMnaForStep(
+                staticBase, instances, state, candidateTime, actualStep,
+                stepMethod);
             if (nonlinear) {
-                TransientStepSolveResult step = solveNonlinearTransientStep(
-                    circuit, index, models, state, x, candidateTime,
-                    actualStep, stepMethod, mnaOptions);
+                NewtonResult step = solveNonlinearTransientStep(
+                    instances, linearStepBase, state, x, actualStep,
+                    stepMethod, mnaOptions);
                 solveConverged = step.converged;
                 solveError = step.errorMessage;
                 candidate = step.solution;
             } else {
                 //默认converged = true， 所以直接在后面一起处理
-                MnaSystem system = generateLinearTransientMnaForStep(
-                    circuit, index, state, candidateTime, actualStep,
-                    stepMethod);
-                candidate = solveSystem(system);
+                candidate = solveLinearMna(linearStepBase);
             }
         } catch (const exception& ex) {
             solveConverged = false;
@@ -605,6 +437,7 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
             if (actualStep <= minimumStep * (1.0 + 1e-12)) {
                 throw runtime_error("transient step 在 t=" +
                                     preciseNumber(candidateTime) +
+                                    " (h=" + preciseNumber(actualStep) + ")" +
                                     " 达到最小步长仍未收敛: " + solveError);
             }
             rejectedSteps++;
@@ -613,6 +446,7 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
         }
 
         // 判断本步能不能用LTE估计，前提：非断点同时有足够的历史点
+        // 碰到断点前面的点就不能用于LTE估计了
         const bool lteAvailable =
             !hitsSourceBreakpoint &&
             lteHistory.size() >= requiredAcceptedPointsForLte(options.method);
@@ -637,21 +471,22 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
         }
 
         x = candidate;
-        updateTransientState(circuit, index, x, state, stepMethod,
+        updateTransientState(instances, index, x, state, stepMethod,
                              actualStep);
         if (nonlinear) {
-            updateNonlinearTransientState(circuit, index, models, x, state,
+            updateNonlinearTransientState(instances, index, x, state,
                                           stepMethod, actualStep,
                                           mnaOptions.temperature);
         }
         time = candidateTime;
         acceptedSteps++;
-        result.points.push_back(TransientPoint{time, x});
+        result.points.push_back(TransientPoint{time, x,
+                                               state.inductorCurrent});
         if (hitsSourceBreakpoint) {
             // 源在断点处不光滑，断点前的插值历史不能用于断点后的 LTE。
             lteHistory.clear();
         }
-        lteHistory.push_back(TransientPoint{time, x});
+        lteHistory.push_back(TransientPoint{time, x, {}});
         restartWithBackwardEuler = hitsSourceBreakpoint;
         nextStep = min(
             maximumStep,
@@ -669,6 +504,9 @@ TransientAnalysisResult solveLinearTransient(const list<Element>& circuit,
             nextProgress += 0.1;
         }
     }
+
+    // 最后状态已经在 stop 的浮点容差内，输出仍使用用户指定的终点时间。
+    result.points.back().time = options.stop;
 
     result.completed = true;
     return result;

@@ -100,7 +100,7 @@ s.substr(3, 2);  // "in"         — 从下标 3 开始取 2 个字符
 
 ```cpp
 string s = "R1 in out 1k";
-s.find("out");            // 4     — 子串首次出现位置，没找到返回 string::npos
+s.find("out");            // 6     — 子串首次出现位置，没找到返回 string::npos
 s.find('R');              // 0     — 也可以找单个字符
 s.find_first_of(";$%");   // 12    — 找 ";" "$" "%" 中任意一个首次出现的位置
 ```
@@ -134,6 +134,48 @@ string s = "10k";
 s.c_str();   // 返回 const char*，传给 C 函数（如 strtod）
 ```
 
+### 2.2 `strtod`：读出字符串开头的浮点数
+
+网表数值常带工程后缀，例如 `10k`、`12.5n`。`strtod` 定义在 `<cstdlib>` 中，可以先读出开头的数字，并通过第二个参数告诉我们“读到了哪里”：
+
+```cpp
+#include <cstdlib>
+
+string text = "12.5n";
+char* end = nullptr;
+double base = strtod(text.c_str(), &end);
+
+// base == 12.5
+// end 指向 text 中的 'n'
+string suffix(end);  // "n"
+```
+
+函数签名可以理解为：
+
+```cpp
+double strtod(const char* text, char** endptr);
+```
+
+`strtod` 在内部扫描 `text`；扫描结束后会把第一个未读取字符的地址写入 `*endptr`。因此调用方需要传入 `&end`：
+
+```cpp
+char* end = nullptr;     // 用来接收“停止位置”这个地址
+strtod(text.c_str(), &end);
+//                    ^^^^ 类型是 char**，让函数能修改 end
+```
+
+这不要求函数真的对调用方的 `end` 连续执行 `end++`；它可以使用内部扫描指针，最后一次性把停止位置赋给 `end`。传二级指针的原因是要将一个指针结果写回调用方。
+
+还应检查是否至少读到了一个数字：
+
+```cpp
+if (end == text.c_str()) {
+    // 没有读到数字，例如 text == "abc"
+}
+```
+
+在 parser 中，`base` 再乘以由 `suffix` 决定的比例，就能把 `12.5n` 转成对应的 SI 数值。
+
 **清空**
 
 ```cpp
@@ -150,7 +192,7 @@ s[1];        // '1'
 
 和 C 数组一样用 `[]`，但越界不会自动报错，要注意下标 < `size()`。
 
-### 2.2 速查表
+### 2.3 速查表
 
 ```text
 empty()     → 是否为空
@@ -212,6 +254,127 @@ M1 d g s b nmos W=10u L=1u
 ```
 
 节点可能是名字，也可能不同元件有不同节点数。
+
+### 3.1 `vector` 常用成员函数速查
+
+`vector` 的元素在一段连续内存中，因此既能像数组一样按下标访问，也能把底层地址
+交给需要 `T*` 的 C API。
+
+**创建：**
+
+```cpp
+vector<int> a;                 // 空 vector
+vector<int> b(3);              // 3 个 0：{0, 0, 0}
+vector<int> c(3, 7);           // 3 个 7：{7, 7, 7}
+vector<int> d{1, 2, 3};        // 用初值列表创建
+vector<int> e = d;             // 复制所有元素
+vector<int> f = std::move(d);  // 移动底层存储；d 仍合法但内容未指定
+```
+
+**查看大小与容量：**
+
+```cpp
+v.empty();      // 是否没有元素，返回 bool
+v.size();       // 当前元素数，类型是 size_t
+v.capacity();   // 当前已分配、无需再次申请内存即可容纳的元素数
+v.reserve(100); // 确保 capacity 至少为 100；不改变 size，不新增元素
+v.resize(10);   // 改变元素数：变长时补默认值，变短时删除末尾元素
+v.clear();      // 删除全部元素，size 变 0；capacity 通常仍保留
+v.shrink_to_fit(); // 请求释放多余 capacity；只是请求，不保证一定执行
+```
+
+`size` 是“现在有几个可访问元素”，`capacity` 是“目前预留了多大空间”。例如：
+
+```cpp
+vector<double> x;
+x.reserve(100); // size == 0, capacity >= 100；不能访问 x[0]
+x.resize(100);  // size == 100；现在可以访问 x[0] 到 x[99]
+```
+
+**访问元素：**
+
+```cpp
+v[i];          // 第 i 个元素；不检查越界
+v.at(i);       // 第 i 个元素；越界会抛 out_of_range
+v.front();     // 第一个元素；要求非空
+v.back();      // 最后一个元素；要求非空
+v.data();      // 指向连续底层数组首元素的 T*；要求非空后才能解引用
+```
+
+对非空 `v`，下面两者指向同一个首元素：
+
+```cpp
+v.data()
+&v[0]
+```
+
+`.data()` 的用途是对接 C 风格接口。例如 KLU 要求 `int32_t*` / `double*`：
+
+```cpp
+int32_t* colPtr = impl_->colPtr.data();
+double* numericValues = impl_->values.data();
+
+klu_factor(colPtr, rowIndex, numericValues, symbolic, &common);
+```
+
+这里没有复制数组；KLU 在这次调用期间直接读取 vector 的连续内存。
+
+注意 `.data()` 返回的指针不是永久有效。若 vector 发生重新分配，例如可能扩容的
+`push_back`、`insert`、`reserve`、`resize`、整体 `assign` 或赋值，旧指针和迭代器都
+可能失效。因此 SparseLU 先执行：
+
+```cpp
+impl_->values = values;
+double* numericValues = impl_->values.data();
+```
+
+而不是先取 `.data()` 再给 `impl_->values` 赋新内容。
+
+**末尾增删：**
+
+```cpp
+v.push_back(x);       // 在末尾复制一个 x
+v.push_back(T{...});  // 在末尾移动临时对象
+v.emplace_back(args); // 直接在末尾构造一个 T(args...)
+v.pop_back();         // 删除最后一个元素；要求非空
+```
+
+多数时候 `push_back` 已足够；当你本来就在构造元素、无需先得到一个独立临时对象时，
+再考虑 `emplace_back`。
+
+**中间插入、删除与整体替换：**
+
+```cpp
+auto it = v.begin() + 2;   // 指向下标 2 的迭代器
+v.insert(it, 99);          // 在该位置前插入 99
+v.emplace(it, args...);    // 在该位置直接构造一个元素
+v.erase(it);               // 删除该元素
+v.erase(first, last);      // 删除范围 [first, last)
+v.assign(first, last);     // 丢弃旧内容，复制范围 [first, last)
+v.assign(4, 1);            // 丢弃旧内容，变成 {1, 1, 1, 1}
+v.swap(other);             // 与另一个同类型 vector 交换底层内容
+```
+
+`vector` 适合末尾增删；在中间 `insert/erase` 往往要搬动后面的元素，代价通常是线性的。
+
+**遍历：**
+
+```cpp
+for (int& value : v) {          // 修改每个元素
+    value *= 2;
+}
+
+for (const int& value : v) {    // 只读，不复制
+    cout << value;
+}
+
+for (auto it = v.begin(); it != v.end(); ++it) {
+    // *it 是当前元素
+}
+```
+
+`begin()/end()` 定义半开区间 `[begin, end)`；`end()` 不指向最后一个元素，而是“最后
+一个元素之后”的位置。`cbegin()/cend()` 返回只读迭代器；`rbegin()/rend()` 用于反向遍历。
 
 ## 4. `list`：链表
 
@@ -954,7 +1117,34 @@ c.empty();      // 是否为空
 `vector` 额外常用：
 
 ```cpp
-v[i];           // 按下标访问
+v[i];                   // 按下标访问
+v.assign(first, last);  // 用迭代器范围 [first, last) 整体替换内容
+```
+
+`assign` 不是“在末尾追加”，而是先丢弃 `v` 原来的元素，再复制指定范围：
+
+```cpp
+vector<int> source{3, 5, 8};
+vector<int> target{1, 2};
+
+target.assign(source.begin(), source.end());
+// target 现在是 {3, 5, 8}；source 不变
+```
+
+它大致等价于：
+
+```cpp
+target.clear();
+for (int value : source) {
+    target.push_back(value);
+}
+```
+
+但 `assign` 直接表达“整体替换”。SparseLU 用它把 MNA 的 `colPtr/rowIndex` 复制成
+solver 自己持有的固定 CSC pattern：
+
+```cpp
+impl_->colPtr.assign(matrix.colPtr.begin(), matrix.colPtr.end());
 ```
 
 遍历容器：
@@ -1875,6 +2065,47 @@ a = makeT();
 
 例如离开作用域时自动调用，用来释放资源。
 
+### 21.1.1 `= default`：要求编译器生成默认实现
+
+如果某个特殊成员函数的默认行为正好符合需求，可以写：
+
+```cpp
+T(T&&) noexcept = default;
+T& operator=(T&&) noexcept = default;
+~T() = default;
+```
+
+这不是“函数什么也不做”。它的意思是：
+
+```text
+请编译器按照每个成员自己的规则，自动生成这个函数的实现。
+```
+
+例如：
+
+```cpp
+class Solver {
+    unique_ptr<Impl> impl_;
+public:
+    Solver(Solver&&) noexcept = default;
+    Solver& operator=(Solver&&) noexcept = default;
+};
+```
+
+因为 `unique_ptr` 自己“不可复制、可移动”，编译器生成的移动赋值大致相当于：
+
+```cpp
+Solver& operator=(Solver&& other) noexcept {
+    impl_ = std::move(other.impl_);
+    return *this;
+}
+```
+
+实际实现会处理自赋值等细节，但核心就是把 `impl_` 的唯一所有权交给目标对象。
+
+`SparseLuFactorization` 的析构、移动构造和移动赋值都使用 `= default`。它们写在
+`.cpp`，是因为那里已经看到了完整的 `Impl` 定义。
+
 ### 21.2 现在 `SparseMatrix` 写了哪些
 
 `SparseMatrix` 里有：
@@ -2490,6 +2721,47 @@ throw runtime_error(...) 表示报错并中断当前流程。
 try/catch 用来接住错误并打印。
 ```
 
+### 24.1 `assert`：开发时检查不变量
+
+`assert` 定义在 `<cassert>` 中：
+
+```cpp
+#include <cassert>
+
+assert(matrix.rows == matrix.cols);
+```
+
+它表达的不是“用户输入可能错”，而是：
+
+```text
+程序执行到这里时，这个条件必须为真；
+若为假，说明前面的内部逻辑已经违反了自己的约定。
+```
+
+条件为真时，`assert` 不做任何事；条件为假时，程序会立刻终止，并打印断言所在的
+文件、行号和条件。
+
+```cpp
+assert(impl_->symbolic != nullptr);
+```
+
+在 SparseLU 中，这表示调用 `factorize` 前必须已经完成 `analyze`。它用于让开发阶段的
+错误尽早暴露，而不是给正常运行路径提供可恢复的报错。
+
+如果编译时定义了 `NDEBUG`，标准库通常会完全移除 `assert`。因此不要把有副作用的代码
+写进断言：
+
+```cpp
+assert(i++ < n); // 不好：Release 下 i 根本不会递增
+```
+
+`assert` 和 `throw runtime_error` 的分工可以先这样记：
+
+```text
+assert               → 内部不变量被破坏，主要给开发者发现 bug
+throw runtime_error  → 正常运行中确实可能发生的失败，交给上层处理
+```
+
 ## 25. 输出格式：`setw` 和 `setprecision`
 
 `mna.cpp` 打印矩阵时用了：
@@ -2548,3 +2820,541 @@ C 风格也可以写：
 ```
 
 但 C++ 更推荐 `static_cast<int>`，因为它更明显、更可控。
+
+## 27. `class`：和 `struct` 的真正差别
+
+C++ 中 `class` 和 `struct` 都能有成员变量、成员函数、构造函数和析构函数。
+语法能力几乎完全相同：
+
+```cpp
+struct Point {
+    int x = 0;
+    void move(int dx) { x += dx; }
+};
+
+class Point2 {
+    int x = 0;
+    void move(int dx) { x += dx; }
+};
+```
+
+真正的默认差别只有一个：
+
+```text
+struct 的成员默认是 public
+class  的成员默认是 private
+```
+
+所以工程里通常约定：
+
+```text
+struct → 主要表示一组公开的数据，例如 CscMatrix、器件参数、选项
+class  → 主要表示一个有不变量、资源或操作流程的对象，例如 SparseLuFactorization
+```
+
+### 27.1 `public` / `private`：对象的接口与内部状态
+
+```cpp
+class Counter {
+public:
+    void add(int amount) {
+        value_ += amount;
+    }
+
+    int value() const {
+        return value_;
+    }
+
+private:
+    int value_ = 0;
+};
+```
+
+外部代码只能使用 `public` 的接口：
+
+```cpp
+Counter c;
+c.add(3);          // 可以
+int n = c.value(); // 可以
+
+// c.value_ = -1;  // 不可以：private 成员只能由 Counter 自己访问
+```
+
+这样做的目的不是“故意麻烦”，而是让类自己维护规则。例如计数不允许为负时，
+规则只写在 `add` 中；外部不能直接绕过它改成员。
+
+成员名末尾加 `_` 是常见命名约定，表示“这是对象内部成员”，不是 C++ 强制语法。
+
+### 27.2 `class` 对象的常见使用方式
+
+```cpp
+SparseLuFactorization lu;  // 创建对象
+lu.analyze(A);             // 调用公开成员函数
+lu.factorize(A);
+vector<double> x = lu.solve(b);
+```
+
+把它和 `struct` 的数据对象对比：
+
+```cpp
+CscMatrix A;
+A.rows = 10;              // 直接填写公开数据
+```
+
+前者强调“调用操作”；后者强调“保存数据”。这就是我们选择 `class` 或 `struct`
+时最实用的判断方式。
+
+## 28. `const` 成员函数：承诺不改对象
+
+你已经见过参数的 `const T&`，表示函数不修改传进来的对象。`const` 还能写在
+成员函数末尾：
+
+```cpp
+class Counter {
+public:
+    int value() const {
+        return value_;
+    }
+private:
+    int value_ = 0;
+};
+```
+
+末尾的 `const` 表示：这个函数不修改当前对象，也就是不能改 `value_`。
+
+```cpp
+int value() const;  // 查询：只读
+void add(int n);    // 操作：允许修改成员
+```
+
+这样可以让只读对象也安全地调用查询函数：
+
+```cpp
+const Counter c;
+c.value();   // 可以
+// c.add(1); // 不可以
+```
+
+常见命名规律：`size()`、`empty()`、`has_value()`、`dimension()` 这类查询一般
+应写成 `const`；`push_back()`、`clear()`、`factorize()` 这类改变状态的函数不能写。
+
+## 29. 枚举：`enum class`
+
+当一个值只能是几个固定选项之一，不要用神秘整数：
+
+```cpp
+enum class IntegrationMethod {
+    BackwardEuler,
+    Trapezoidal
+};
+
+IntegrationMethod method = IntegrationMethod::BackwardEuler;
+```
+
+`enum class` 是现代 C++ 推荐形式。它有自己的作用域，成员必须写全名：
+
+```cpp
+IntegrationMethod::Trapezoidal
+```
+
+这能避免不同枚举中的同名成员相互冲突，也避免不小心把整数当作方法传入。
+
+旧式写法：
+
+```cpp
+enum IntegrationMethod { BackwardEuler, Trapezoidal };
+```
+
+其中 `BackwardEuler` 会直接泄漏到外层作用域，类型检查也较弱；新代码优先用
+`enum class`。
+
+## 30. 初始化：成员默认值、花括号与 `explicit`
+
+### 30.1 成员默认值
+
+```cpp
+struct SolverOptions {
+    bool verbose = false;
+    double tolerance = 1e-9;
+};
+```
+
+创建时：
+
+```cpp
+SolverOptions options;
+```
+
+成员会得到上面的默认值。调用方只改自己关心的项目即可：
+
+```cpp
+options.verbose = true;
+```
+
+### 30.2 花括号初始化 `{}`
+
+```cpp
+SolverOptions a{};                    // 使用成员默认值
+SolverOptions b{true, 1e-6};          // 按成员顺序初始化
+vector<int> v{1, 2, 3};               // 三个元素
+```
+
+`{}` 常被称作统一初始化。对一个没有成员的对象，`T{}` 也常表示“构造一个默认
+的 `T`”。因此默认参数：
+
+```cpp
+void run(SolverOptions options = {});
+```
+
+可以理解为：调用者不传 `options` 时，使用 `SolverOptions{}`。
+
+注意花括号会阻止某些可能丢失精度的窄化转换：
+
+```cpp
+int a = 3.5;   // 能编译，但小数被丢掉
+// int b{3.5}; // 通常报错，更安全
+```
+
+### 30.3 `explicit`：阻止意外的单参数转换
+
+```cpp
+class Matrix {
+public:
+    explicit Matrix(int n);
+};
+```
+
+没有 `explicit` 时，C++ 可能把一个 `int` 悄悄变成 `Matrix`：
+
+```cpp
+void use(Matrix m);
+use(10);  // 可能隐式调用 Matrix(10)，通常并非我们想要的
+```
+
+加上 `explicit` 后，调用者必须明确写：
+
+```cpp
+use(Matrix(10));
+```
+
+只要单参数构造函数表示的不是“自然的类型转换”，就建议加 `explicit`。
+
+## 31. `std::optional<T>`：可能有值，也可能没有
+
+`optional<T>` 表示“一个 `T`，但它也允许不存在”。例如 `.TRAN` 指令可以没有，
+也可以只出现一次：
+
+```cpp
+optional<TransientAnalysisArguments> transient;
+```
+
+它比用魔法值（例如 `timeStep = -1`）表达“没有”更清楚。
+
+```cpp
+optional<int> result;
+
+result = 42;         // 现在有值
+result.reset();      // 现在没有值
+
+if (result.has_value()) {
+    int n = *result; // 取其中的值
+}
+```
+
+也可写得更短：
+
+```cpp
+if (result) {
+    cout << *result;
+}
+```
+
+取值前必须先确认有值；直接对空 `optional` 解引用是错误的。若想提供后备值：
+
+```cpp
+int n = result.value_or(0);
+```
+
+## 32. 智能指针与所有权
+
+裸指针 `T*` 只说明“这里有一个地址”，没有说明谁负责释放对象。现代 C++ 更希望
+用类型把所有权写清楚。
+
+### 32.1 `unique_ptr<T>`：唯一拥有
+
+```cpp
+unique_ptr<Matrix> p = make_unique<Matrix>(10);
+```
+
+`p` 独占这个 `Matrix`；`p` 离开作用域时对象自动销毁。
+
+`make_unique<Matrix>(10)` 的意思是“在堆上创建一个 `Matrix(10)`，并立刻把唯一
+所有权装进 `unique_ptr`”。它大致等价于：
+
+```cpp
+unique_ptr<Matrix> p(new Matrix(10));
+```
+
+但应优先写 `make_unique`：不需要手写 `new`，更短，也避免在复杂表达式里对象创建
+成功、`unique_ptr` 尚未来得及接管时发生异常导致泄漏的问题。
+
+```cpp
+p->factorize();  // 像普通指针一样用 ->
+```
+
+不能复制：
+
+```cpp
+// auto q = p; // 错误：不能有两个唯一拥有者
+```
+
+但可以移动所有权：
+
+```cpp
+auto q = std::move(p);
+// p 现在为空；q 成为唯一拥有者
+```
+
+### 32.2 从函数返回：所有权怎样转交
+
+`unique_ptr` 特别适合“函数创建对象，调用者接管对象”的场景：
+
+```cpp
+unique_ptr<Matrix> makeMatrix(int n) {
+    auto A = make_unique<Matrix>(n);
+    return A;
+}
+
+auto B = makeMatrix(10);
+```
+
+`A` 和 `B` 的类型都是 `unique_ptr<Matrix>`。`return A` 不会复制底层的
+`Matrix`，而是把唯一所有权从 `A` 移动给 `B`。整个生命周期是：
+
+```text
+A 创建并拥有那块 Matrix 内存
+↓
+return 时所有权转给 B
+↓
+A 销毁，但 A 已经为空
+↓
+那块 Matrix 内存仍在
+↓
+B 离开作用域 / 被销毁
+↓
+B 自动 delete 那块 Matrix 内存
+```
+
+因此函数结束时销毁的是“已经不再拥有对象的 `A`”，不是底层 `Matrix`。
+底层对象会一直存活到当前拥有者 `B` 销毁为止。
+
+### 32.3 `shared_ptr<T>`：共享拥有（谨慎使用）
+
+```cpp
+shared_ptr<Model> a = make_shared<Model>();
+shared_ptr<Model> b = a;
+```
+
+`a` 和 `b` 共同拥有同一个对象；最后一个 `shared_ptr` 销毁时对象才释放。
+它适合确实没有单一所有者的共享对象，但有引用计数开销，也可能形成循环引用。
+大多数“对象明确属于某个类/容器”的情况，优先 `unique_ptr`。
+
+### 32.4 三种指针先这样理解
+
+```text
+T*              → 只借用/观察地址；不表达所有权
+unique_ptr<T>   → 唯一负责释放
+shared_ptr<T>   → 多人共同负责释放
+```
+
+不要从同一个裸指针创建两个 `unique_ptr`，否则会 double free。
+
+## 33. 移动语义、`std::move` 与 Rule of Zero
+
+复制通常意味着“再做一份资源”：
+
+```cpp
+vector<double> b = a;  // 复制所有元素
+```
+
+移动意味着“把资源的控制权交出去”，避免复制大量数据：
+
+```cpp
+vector<double> b = std::move(a);
+```
+
+移动后 `b` 接管原来 `a` 的内存。`a` 仍是合法对象，但其内容是“有效但未指定”的，
+不要假设它仍保存原来的元素；若要继续使用，先重新赋值或 `clear()`。
+
+`std::move(a)` **本身不移动任何东西**；它只是把 `a` 标记成“可以移动”，实际是否
+移动取决于被调用的构造函数/赋值函数。
+
+### 33.1 `T&&`：右值引用到底表示什么
+
+```cpp
+T&        // 左值引用：引用一个仍由调用方正常使用的对象
+const T&  // 只读引用：借用对象，不复制
+T&&       // 右值引用：引用一个允许被转移资源的对象
+```
+
+`&&` 在这里是类型语法，不是逻辑与运算符。
+
+```cpp
+SparseLuFactorization a;
+SparseLuFactorization b(std::move(a));
+```
+
+`a` 本来是一个有名字的普通对象；`std::move(a)` 把它转换成可匹配 `T&&` 参数的
+右值。随后移动构造函数才有权把 `a.impl_` 的所有权转给 `b.impl_`：
+
+```text
+移动前：a.impl_ → Impl
+移动后：a.impl_ = nullptr，b.impl_ → 原来的 Impl
+```
+
+所以 `std::move` 只是一次类型转换/许可，不执行搬运；真正搬运的是被选中的移动构造
+或移动赋值函数。移动后的源对象仍合法，但不要继续假设它保存原来的资源。
+
+### 33.2 `noexcept`：承诺移动不会抛异常
+
+```cpp
+T(T&& other) noexcept = default;
+```
+
+`noexcept` 表示这个函数承诺不会有异常逃出。若异常真的逃出，程序会调用
+`std::terminate()`，而不是继续传播异常。
+
+`unique_ptr` 的移动只转交一个指针的所有权，本身不抛异常，因此
+`SparseLuFactorization` 的移动构造/移动赋值可以安全标为 `noexcept`。
+
+这也会影响容器：`vector<T>` 扩容搬迁元素时，需要考虑异常安全。若 `T` 的移动是
+`noexcept`，`vector` 通常可以直接移动元素；若移动可能抛异常且类型可复制，`vector`
+常会优先复制以保留更强的异常安全保证。对于不可复制的资源拥有者，`noexcept` 尤其自然。
+
+如果一个类拥有资源，通常有三条路线：
+
+```text
+只存 vector/string/unique_ptr 等 RAII 成员
+    → 尽量不自己写析构、复制、移动：Rule of Zero
+
+资源不能复制，但能转移
+    → delete 复制，default 移动
+
+直接管理裸资源（C 库句柄、new[] 等）
+    → 必须认真定义/删除析构、复制、移动：Rule of Five
+```
+
+`SparseLuFactorization` 是第二种：KLU 分解不能随便复制，所以它删除复制操作，
+保留移动操作。
+
+## 34. RAII：把资源生命周期绑到对象生命周期
+
+RAII 是 C++ 很核心的习惯：
+
+```text
+Resource Acquisition Is Initialization
+资源在对象构造时取得，在对象析构时释放
+```
+
+最简单例子：
+
+```cpp
+void f() {
+    vector<double> x(1000); // 进入作用域时申请内存
+    // 即使这里 throw，也会执行 x 的析构，自动释放内存
+}                             // 离开作用域时释放内存
+```
+
+它比 C 中“每个 return 路径都手写 free”更可靠。文件、锁、堆内存、KLU 的 symbolic/
+numeric 句柄都可以用这个思想管理。
+
+对于 C 库资源，常见做法是在 C++ 类的析构函数中调用该库的释放函数：
+
+```cpp
+~Impl() {
+    if (numeric != nullptr) {
+        klu_free_numeric(&numeric, &common);
+    }
+}
+```
+
+这样无论正常返回还是抛异常，`Impl` 被销毁时都会自动释放 KLU 资源。
+
+## 35. 前向声明、PImpl 与编译隔离
+
+有时一个类的头文件只想公开接口，不想公开它依赖的复杂库类型：
+
+```cpp
+class Solver {
+private:
+    struct Impl;              // 只声明类型存在
+    unique_ptr<Impl> impl_;   // 保存实现对象
+public:
+    Solver();
+    ~Solver();
+};
+```
+
+真正定义放进 `.cpp`：
+
+```cpp
+struct Solver::Impl {
+    // 大量私有数据、第三方库对象
+};
+```
+
+这叫 PImpl（pointer to implementation）。它的主要价值是：
+
+- 头文件只暴露稳定的公开接口；
+- 改私有实现时，依赖该头文件的代码受到的影响更小；
+- 调用方不需要看见第三方库类型。
+
+因为头文件里 `Impl` 还是不完整类型，析构函数通常要在 `.cpp` 中定义：
+
+```cpp
+Solver::~Solver() = default;
+```
+
+到 `.cpp` 时 `Impl` 已完整，`unique_ptr<Impl>` 才知道怎样销毁它。
+
+## 36. namespace：给名字分组
+
+不同库都可能有 `Matrix`、`solve` 这种常见名字。namespace 用来避免冲突：
+
+```cpp
+namespace device {
+    struct DiodeModelParams {};
+}
+
+device::DiodeModelParams params;
+```
+
+`::` 读作“属于”：`device::DiodeModelParams` 是 `device` 名字空间中的类型。
+
+只给当前 `.cpp` 使用、又不想公开的辅助函数可以放入匿名 namespace：
+
+```cpp
+namespace {
+    bool samePattern(...) { ... }
+}
+```
+
+它们只在本 `.cpp` 文件内可见。头文件里的公开函数不要放匿名 namespace。
+
+## 37. 固定宽度整数与类型上限
+
+`int` 的大小由平台决定；绝大多数电脑上是 32 位，但语言并不保证。需要和二进制
+文件、硬件或第三方 C API 精确对接时，用固定宽度类型：
+
+```cpp
+int32_t index;   // 恰好 32 位有符号整数
+uint64_t mask;   // 恰好 64 位无符号整数
+```
+
+类型范围可从 `numeric_limits` 取得：
+
+```cpp
+int32_t maximum = numeric_limits<int32_t>::max();
+```
+
+普通 MNA 下标仍可用 `int`；只有接口明确要求“必须 32 位”时，才需要 `int32_t`。

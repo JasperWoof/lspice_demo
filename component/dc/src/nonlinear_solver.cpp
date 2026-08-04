@@ -8,8 +8,8 @@
 #include <string>
 
 #include "homotopy.h"
-#include "lu.h"
-#include "nonlinear_parse.h"
+#include "../../SparseLU/sparse_lu.h"
+#include "../../parse/inc/argument_parse.h"
 
 using namespace std;
 
@@ -17,18 +17,8 @@ namespace {
 
 bool isSupportedNonlinearDcElement(const Element& e) {
     switch (e.type) {
-        case '.':
-        case 'R':
-        case 'C':
-        case 'L':
-        case 'V':
-        case 'I':
-        case 'G':
-        case 'E':
-        case 'F':
-        case 'H':
-        case 'D':
-        case 'Q':
+        case '.': case 'R': case 'C': case 'L': case 'V': case 'I':
+        case 'G': case 'E': case 'F': case 'H': case 'D': case 'Q':
         case 'M':
             return true;
         default:
@@ -44,16 +34,17 @@ void checkSupportedNonlinearDcCircuit(const list<Element>& circuit) {
     }
 }
 
-bool hasNonlinearDevice(const list<Element>& circuit) {
-    for (const Element& e : circuit) {
-        if (e.type == 'D' || e.type == 'M' || e.type == 'Q') {
-            return true;
-        }
-    }
-    return false;
+bool hasNonlinearDevice(const InstanceArguments& instances) {
+    return !instances.diodes.empty() || !instances.bjts.empty() ||
+           !instances.mos1.empty() || !instances.mos2.empty();
 }
 
-vector<double> initialXForIndex(const CircuitIndex& index) {
+// 默认初值全为 0；--initial 指定时直接使用调用方按 CircuitIndex 排好的向量。
+vector<double> initialXForIndex(const CircuitIndex& index,
+                                const vector<double>& initialGuess) {
+    if (!initialGuess.empty()) {
+        return initialGuess;
+    }
     return vector<double>(index.variableNames.size(), 0.0);
 }
 
@@ -77,13 +68,15 @@ DcConvergenceResult solveForcedStrategy(
     switch (options.strategyMode) {
         case StrategyMode::NewtonOnly:
             return solveNewtonAttempt(
-                problem, initialX, options, false, 1.0, -1.0, "NR");
+                problem, initialX, options, false, 1.0, -1.0, 0.0, "NR");
         case StrategyMode::DampedNewtonOnly:
             return solveDampedNewton(problem, initialX, options);
         case StrategyMode::SourceSteppingOnly:
             return solveSourceStepping(problem, initialX, options);
         case StrategyMode::JunctionGminSteppingOnly:
             return solveJunctionGminStepping(problem, initialX, options);
+        case StrategyMode::GroundGminSteppingOnly:
+            return solveGroundGminStepping(problem, initialX, options);
         case StrategyMode::HomotopyOnly:
             return solveHomotopyArclength(problem, initialX, options);
         case StrategyMode::Auto:
@@ -100,12 +93,13 @@ DcConvergenceResult solveForcedStrategy(
 #ifdef NONLINEAR_SOLVER_MAIN
 void printUsage(const char* programName) {
     cerr << "usage: " << programName << " [NETLIST]"
-         << " [--only nr|damped|source|gmin|homotopy|auto]"
-         << " [--multi homotopy]"
+         << " [--only nr|damped|source|gmin|ground-gmin|homotopy|auto]"
+         << " [--multi homotopy|--multi-homotopy]"
          << " [--only-nr] [--only-damped-nr] [--only-source]"
          << " [--only-gmin] [--only-homotopy] [--auto]"
          << " [--max-steps N] [--max-solutions N]"
          << " [--step-initial X] [--step-min X] [--step-max X]"
+         << " [--initial X1,X2,...]"
          << " [--verbose]"
          << " [TRACE_VAR ...]" << endl;
 }
@@ -136,6 +130,22 @@ double parseDoubleOption(const string& optionName, const char* valueText) {
     }
 }
 
+vector<double> parseInitialGuess(const char* valueText) {
+    vector<double> values;
+    string text = valueText;
+    size_t begin = 0;
+    while (begin < text.size()) {
+        size_t end = text.find(',', begin);
+        string token = text.substr(begin, end - begin);
+        values.push_back(parseDoubleOption("--initial", token.c_str()));
+        if (end == string::npos) {
+            break;
+        }
+        begin = end + 1;
+    }
+    return values;
+}
+
 void setStrategyMode(NonlinearSolverOptions& options,
                      const string& strategyName) {
     string normalizedName = strategyName;
@@ -159,6 +169,10 @@ void setStrategyMode(NonlinearSolverOptions& options,
                normalizedName == "gmin-stepping" ||
                normalizedName == "junction-gmin") {
         options.strategyMode = StrategyMode::JunctionGminSteppingOnly;
+    } else if (normalizedName == "ground-gmin" ||
+               normalizedName == "ground-gmin-stepping" ||
+               normalizedName == "gnd-gmin") {
+        options.strategyMode = StrategyMode::GroundGminSteppingOnly;
     } else if (normalizedName == "homotopy") {
         options.strategyMode = StrategyMode::HomotopyOnly;
     } else {
@@ -193,27 +207,29 @@ void setMultiMode(NonlinearSolverOptions& options,
 NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
                                       const NonlinearSolverOptions& options) {
     checkSupportedNonlinearDcCircuit(circuit);
+    return solveNonlinearDc(parseArguments(circuit), options);
+}
 
-    CircuitIndex index = buildCircuitIndex(circuit);
+NonlinearSolveResult solveNonlinearDc(const ParsedArguments& arguments,
+                                      const NonlinearSolverOptions& options) {
+    MnaSystem linearBase = generateMNA(arguments.instances);
+    CircuitIndex index = linearBase.index;
     NonlinearSolveResult result;
     result.index = index;
 
-    if (!hasNonlinearDevice(circuit)) {
-        MnaSystem system = generateMNA(circuit);
-        DenseMatrix denseA = sparseToDense(system.A);
-        result.solution = solveByGaussRowPivoting(denseA, system.b);
+    if (!hasNonlinearDevice(arguments.instances)) {
+        result.solution = solveLinearMna(linearBase, options.sparseLu);
         result.converged = true;
         result.strategy = "linear";
         result.residualNorm = 0.0;
         return result;
     }
 
-    NonlinearModelLibrary models = buildNonlinearModelLibrary(circuit);
     NonlinearMnaOptions mnaOptions;
     mnaOptions.temperature = options.temperature;
 
-    DcConvergenceProblem problem{circuit, index, models, mnaOptions};
-    vector<double> initialX = initialXForIndex(index);
+    DcConvergenceProblem problem{arguments.instances, linearBase, mnaOptions};
+    vector<double> initialX = initialXForIndex(index, options.initialGuess);
 
     using StrategyMode = NonlinearSolverOptions::StrategyMode;
     if (options.strategyMode != StrategyMode::Auto) {
@@ -227,7 +243,7 @@ NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
     // 每种 fallback 策略都从同一个冷启动初值开始，避免上一种
     // 失败策略留下的坏工作点污染后续策略。
     DcConvergenceResult attempt = solveNewtonAttempt(
-        problem, initialX, options, false, 1.0, -1.0, "NR");
+        problem, initialX, options, false, 1.0, -1.0, 0.0, "NR");
     if (attempt.converged) {
         copyConvergenceResult(result, attempt);
         return result;
@@ -255,6 +271,14 @@ NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
         }
     }
 
+    if (options.enableGroundGminStepping) {
+        attempt = solveGroundGminStepping(problem, initialX, options);
+        if (attempt.converged) {
+            copyConvergenceResult(result, attempt);
+            return result;
+        }
+    }
+
     if (options.homotopy.enable) {
         attempt = solveHomotopyArclength(problem, initialX, options);
     }
@@ -266,16 +290,14 @@ NonlinearSolveResult solveNonlinearDc(const list<Element>& circuit,
 NonlinearMultiSolveResult solveNonlinearDcMultiStable(
     const list<Element>& circuit,
     const NonlinearSolverOptions& options) {
-    checkSupportedNonlinearDcCircuit(circuit);
-
-    CircuitIndex index = buildCircuitIndex(circuit);
+    ParsedArguments parsed = parseArguments(circuit);
+    MnaSystem linearBase = generateMNA(parsed.instances);
+    CircuitIndex index = linearBase.index;
     NonlinearMultiSolveResult result;
     result.index = index;
 
-    if (!hasNonlinearDevice(circuit)) {
-        MnaSystem system = generateMNA(circuit);
-        DenseMatrix denseA = sparseToDense(system.A);
-        result.solutions.push_back(solveByGaussRowPivoting(denseA, system.b));
+    if (!hasNonlinearDevice(parsed.instances)) {
+        result.solutions.push_back(solveLinearMna(linearBase, options.sparseLu));
         result.residualNorms.push_back(0.0);
         result.arcLengths.push_back(0.0);
         result.stepIndices.push_back(0);
@@ -284,12 +306,11 @@ NonlinearMultiSolveResult solveNonlinearDcMultiStable(
         return result;
     }
 
-    NonlinearModelLibrary models = buildNonlinearModelLibrary(circuit);
     NonlinearMnaOptions mnaOptions;
     mnaOptions.temperature = options.temperature;
 
-    DcConvergenceProblem problem{circuit, index, models, mnaOptions};
-    vector<double> initialX = initialXForIndex(index);
+    DcConvergenceProblem problem{parsed.instances, linearBase, mnaOptions};
+    vector<double> initialX = initialXForIndex(index, options.initialGuess);
 
     HomotopyMultiSolutionResult homotopyResult =
         traceHomotopyArclengthSolutions(problem, initialX, options);
@@ -434,6 +455,11 @@ int main(int argc, char* argv[]) {
                 }
                 options.homotopy.maxSolutions =
                     parseIntOption(arg, argv[++i]);
+            } else if (arg == "--initial") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--initial 缺少初值向量");
+                }
+                options.initialGuess = parseInitialGuess(argv[++i]);
             } else if (arg == "--step-initial") {
                 if (i + 1 >= argc) {
                     throw runtime_error("--step-initial 缺少参数");

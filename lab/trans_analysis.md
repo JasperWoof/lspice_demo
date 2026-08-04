@@ -5,7 +5,7 @@
 使用下列环形振荡器网表进行瞬态仿真：
 
 ```bash
-./build/lspice_transient component/trans/netlists/ring_oscillator_3stage.sp --method tr
+./build/lspice_transient component/trans/test/netlists/ring_oscillator_3stage.sp --method tr
 ```
 
 旧的默认容差为：
@@ -95,10 +95,10 @@ x_{k+1}=x_k+\alpha\Delta x
 
 ## 6T SRAM 写入例：Newton 改动的完整复现
 
-对应网表为 `component/trans/netlists/sram_6t_write.sp`，运行命令为：
+对应网表为 `component/trans/test/netlists/sram_6t_write.sp`，运行命令为：
 
 ```bash
-./build/lspice_transient component/trans/netlists/sram_6t_write.sp --method tr
+./build/lspice_transient component/trans/test/netlists/sram_6t_write.sp --method tr
 ```
 
 电路是两个交叉耦合 CMOS 反相器加两个 NMOS access transistor 的 6T SRAM。初态由 `.IC` 设为 `Q=1.8 V`、`QB=0 V`；`BL=0 V`、`BLB=1.8 V`。`WL` 在 `50 ps` 开始由 `0 V` 上升至 `1.8 V`，上升时间为 `5 ps`。因此本次写入的预期终态是：
