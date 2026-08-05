@@ -96,6 +96,7 @@ target_link_libraries(lspice_nr PUBLIC lspice_sparse_lu)
 lspice_apply_warnings(lspice_nr)
 
 add_library(lspice_dc STATIC
+    component/dc/src/CEPTA.cpp
     component/dc/src/dc_convergence.cpp
     component/dc/src/homotopy.cpp
     component/dc/src/nonlinear_solver.cpp

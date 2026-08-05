@@ -32,6 +32,7 @@ struct DcConvergenceOptions {
         SourceSteppingOnly,
         JunctionGminSteppingOnly,
         GroundGminSteppingOnly,
+        CeptaOnly,
         HomotopyOnly
     };
     StrategyMode strategyMode = StrategyMode::Auto;
@@ -56,6 +57,25 @@ struct DcConvergenceOptions {
     double groundGminInitial = 1e-3;
     double groundGminTarget = 1e-12;
     double groundGminReduction = 0.005;
+
+    // CEPTA：每个非地节点接一条到地的 RVC pseudo-element。所有 RVC
+    // 共用固定 C0 和初始 Rv0；Rv 随 pseudo-time 指数增大，最后退出。
+    struct CeptaOptions {
+        int maxSteps = 100;
+        double stepInitial = 0.25;
+        double stepMin = 1e-8;
+        double stepMax = 1e6;
+        double stepGrowthFactor = 2.0;
+        double stepReductionFactor = 0.5;
+        // 单个 pseudo-step 的内层 NR 足够轻松时才放大 h；成功但更费力
+        // 的步骤保持 h，失败才缩小 h。
+        int stepGrowthIterationLimit = 7;
+        double pseudoCapacitance = 1e-6;
+        double initialSeriesResistance = 2.5e5;
+        double resistanceTimeConstant = 10.0;
+    };
+
+    CeptaOptions cepta;
 
     struct HomotopyOptions {
         bool enable = true;

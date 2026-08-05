@@ -104,6 +104,7 @@ NR
 | Source stepping | 独立源 continuation；每个源缩放子问题用 damped NR 作为 corrector。 |
 | Junction gmin stepping | 对 diode/MOS PN junction 的局部 `gmin` 做 continuation，不是全节点 global gmin stepping。 |
 | Ground gmin stepping | 对每个非地节点电压未知量到地加入 `gmin`，再逐步减小该辅助导纳。 |
+| PTA | 仅由 `--PTA-only` 显式启用，不加入默认 fallback。当前为 CEPTA 的 RVC-only 版本：每个非地节点到地接一条固定 `C0` 的 pseudo-RVC；`C0` 在全过程不变，串联 `Rv` 随 pseudo-time 指数增大，最终使辅助支路开路。每个 pseudo-step 由 damped NR corrector 求解，内层 NR 在 7 轮以内才放大步长。 |
 | Homotopy | modified fixed-point homotopy；tangent predictor + pseudo-arclength corrector + determinant-sign direction check。 |
 
 ### 多解 DC 求解
@@ -264,11 +265,9 @@ README 只保留入口和当前实现概览；具体测试电路、运行结果�
 
 ## 后续计划
 
-后续主要有三条主线。
+### 1. 基于内部测试集反复实验
 
-### 1. 在现有 DC/Transient 基础上学习 PTA
-
-已有 DC operating point 和单步 transient 求解器后，下一步学习并实现 pseudo-transient analysis（PTA），把 DC 收敛问题放到受控的动态演化框架中理解，并比较它和现有 continuation 策略的边界与作用。
+基于实验室内部测试集多做 DC 和 transient 实验，熟悉从网表、求解日志到波形/工作点检查的完整流程；通过失败 case 发现边界条件、积累直觉，并寻找后续实现的具体切入点。
 
 ### 2. Homotopy 的数学原理和电路语义
 
@@ -278,8 +277,3 @@ README 只保留入口和当前实现概览；具体测试电路、运行结果�
 - 电路上：辅助矩阵 `G_h` 到底对应什么图像，source/gmin/homotopy 各自改变了什么电路，哪些模拟单元可以提供更好的初值或辅助路径。
 
 还会继续核对 Homotopy 相关证明，并研究当前对方程行与辅助矩阵的重排，能否对应 Yamamura 论文中用于有界性论证的 `G` 构造，并在其前提下给出解曲线有界性的证明。这里是待验证的问题，不预设“重排一定保留或产生该有界性”。
-
-### 3. 基于内部测试集反复实验
-
-基于实验室内部测试集多做 DC 和 transient 实验，熟悉从网表、求解日志到波形/工作点检查的完整流程；通过失败 case 发现边界条件、积累直觉，并寻找后续实现的具体切入点。
-

@@ -7,6 +7,7 @@
 #include <stdexcept>
 #include <string>
 
+#include "CEPTA.h"
 #include "homotopy.h"
 #include "../../SparseLU/sparse_lu.h"
 #include "../../parse/inc/argument_parse.h"
@@ -77,6 +78,8 @@ DcConvergenceResult solveForcedStrategy(
             return solveJunctionGminStepping(problem, initialX, options);
         case StrategyMode::GroundGminSteppingOnly:
             return solveGroundGminStepping(problem, initialX, options);
+        case StrategyMode::CeptaOnly:
+            return solveCepta(problem, initialX, options);
         case StrategyMode::HomotopyOnly:
             return solveHomotopyArclength(problem, initialX, options);
         case StrategyMode::Auto:
@@ -96,7 +99,7 @@ void printUsage(const char* programName) {
          << " [--only nr|damped|source|gmin|ground-gmin|homotopy|auto]"
          << " [--multi homotopy|--multi-homotopy]"
          << " [--only-nr] [--only-damped-nr] [--only-source]"
-         << " [--only-gmin] [--only-homotopy] [--auto]"
+         << " [--only-gmin] [--PTA-only] [--only-homotopy] [--auto]"
          << " [--max-steps N] [--max-solutions N]"
          << " [--step-initial X] [--step-min X] [--step-max X]"
          << " [--initial X1,X2,...]"
@@ -435,6 +438,9 @@ int main(int argc, char* argv[]) {
                        arg == "--only-gmin-stepping") {
                 singleStrategyRequested = true;
                 setStrategyMode(options, "gmin");
+            } else if (arg == "--PTA-only") {
+                singleStrategyRequested = true;
+                options.strategyMode = NonlinearSolverOptions::StrategyMode::CeptaOnly;
             } else if (arg == "--only-homotopy") {
                 singleStrategyRequested = true;
                 setStrategyMode(options, "homotopy");
