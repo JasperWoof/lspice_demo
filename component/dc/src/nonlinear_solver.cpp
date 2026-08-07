@@ -96,12 +96,15 @@ DcConvergenceResult solveForcedStrategy(
 #ifdef NONLINEAR_SOLVER_MAIN
 void printUsage(const char* programName) {
     cerr << "usage: " << programName << " [NETLIST]"
-         << " [--only nr|damped|source|gmin|ground-gmin|homotopy|auto]"
+         << " [--only nr|damped|source|gmin|ground-gmin|cepta|homotopy|auto]"
          << " [--multi homotopy|--multi-homotopy]"
          << " [--only-nr] [--only-damped-nr] [--only-source]"
          << " [--only-gmin] [--PTA-only] [--only-homotopy] [--auto]"
          << " [--max-steps N] [--max-solutions N]"
          << " [--step-initial X] [--step-min X] [--step-max X]"
+         << " [--cepta-h0 X] [--cepta-c0 X] [--cepta-rv0 X]"
+         << " [--cepta-l0 X] [--cepta-gv0 X] [--cepta-tau X]"
+         << " [--cepta-grow X]"
          << " [--initial X1,X2,...]"
          << " [--verbose]"
          << " [TRACE_VAR ...]" << endl;
@@ -176,6 +179,8 @@ void setStrategyMode(NonlinearSolverOptions& options,
                normalizedName == "ground-gmin-stepping" ||
                normalizedName == "gnd-gmin") {
         options.strategyMode = StrategyMode::GroundGminSteppingOnly;
+    } else if (normalizedName == "cepta" || normalizedName == "pta") {
+        options.strategyMode = StrategyMode::CeptaOnly;
     } else if (normalizedName == "homotopy") {
         options.strategyMode = StrategyMode::HomotopyOnly;
     } else {
@@ -483,6 +488,48 @@ int main(int argc, char* argv[]) {
                     throw runtime_error("--step-max 缺少参数");
                 }
                 options.homotopy.stepMax =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-h0") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-h0 缺少参数");
+                }
+                options.cepta.stepInitial =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-c0") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-c0 缺少参数");
+                }
+                options.cepta.pseudoCapacitance =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-rv0") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-rv0 缺少参数");
+                }
+                options.cepta.initialSeriesResistance =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-l0") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-l0 缺少参数");
+                }
+                options.cepta.pseudoInductance =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-gv0") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-gv0 缺少参数");
+                }
+                options.cepta.initialParallelConductance =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-tau") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-tau 缺少参数");
+                }
+                options.cepta.timeConstant =
+                    parseDoubleOption(arg, argv[++i]);
+            } else if (arg == "--cepta-grow") {
+                if (i + 1 >= argc) {
+                    throw runtime_error("--cepta-grow 缺少参数");
+                }
+                options.cepta.stepGrowthFactor =
                     parseDoubleOption(arg, argv[++i]);
             } else if (arg.rfind("--", 0) == 0) {
                 throw runtime_error("未知参数: " + arg);

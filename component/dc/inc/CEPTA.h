@@ -3,8 +3,8 @@
 
 #include "dc_convergence.h"
 
-// Compound Element Pseudo-Transient Analysis。当前只使用 RVC：每个非地
-// 节点经一条串联的 pseudo-R / pseudo-C 支路接地；不为电压型支路添加 GVL。
+// Compound Element Pseudo-Transient Analysis。按 CEPTA 的复合元件规则：
+// 独立电压源串联 GVL；独立电流源以及 BJT/MOS 的指定非线性支路并联 RVC。
 DcConvergenceResult solveCepta(const DcConvergenceProblem& problem,
                                const std::vector<double>& initialX,
                                const DcConvergenceOptions& options);

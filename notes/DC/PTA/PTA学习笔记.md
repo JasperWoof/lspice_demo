@@ -359,126 +359,43 @@ F(x_{n+1})\ne0.
 
 实践中以原始 \(F\) 为主，更新量为辅。否则在 \(h\) 很小、人工动态很强时，\(x_{n+1}\) 变化很小也可能只是“被 pseudo C 暂时钉住”，而不是已经到达 DC 解。
 
-## 9. PTA 与现有 DC 策略的关系
+## 9. Honbun 2.3 中的两类传统 PTA
 
-| 策略 | 改动什么 | 路径的含义 | 终点保证 |
-| --- | --- | --- | --- |
-| Damped NR | 限制 Newton 更新长度 | 在原 \(F(x)=0\) 上更谨慎地走 | 成功即原 DC 解 |
-| Source stepping | 缩放独立源 | 从零源问题延拓到完整源问题 | \(\lambda=1\) 时是原 DC 解 |
-| Junction gmin | 给 PN 结加局部导纳 | 从较易收敛的器件特性延拓回来 | \(g_{\min}\to0\) 时是原 DC 解 |
-| Ground gmin | 所有节点对地加导纳 | 从更不易奇异的网络延拓回来 | \(g_{\min}\to0\) 时是原 DC 解 |
-| PTA | 加人工 \(D\dot x\) | 沿伪动态向平衡点松弛 | \(\dot x\to0\) 时是原 DC 解 |
-| Homotopy | 构造辅助方程并追踪解曲线 | 沿 \(t\) 或弧长追踪 | 到 \(t=1\) 时是原 DC 解 |
+传统 PTA 分成两类。共同流程是：把 pseudo-element 插入原 DC 电路，从人为指定的伪初态出发作 transient；当 pseudo-element 的电压/电流不再变化时，把该状态作为原电路 DC 解。这里不要求、也不能先求原电路的 DC initial operating point。
 
-从工程用途看，PTA 最像：
+### 9.1 常值 pseudo-C / pseudo-L PTA
 
-```text
-ground gmin stepping 的“逐渐移除辅助项”
-+ transient 的“每一步先隐式求解”
-+ damped NR 的“失败就缩步并重试”。
-```
+第一类的 pseudo-C/L 在整段伪瞬态中取常数，按**支路的电流/电压定义方式**插入，而不是把所有节点接地：
 
-但 PTA 没有 source stepping 那样明确的单参数电路族，也没有 homotopy 那样保证跨过折返的曲线追踪能力。它更像是一个强力的单解 fallback。
+| 原支路 | 插入元件 | 位置 |
+| --- | --- | --- |
+| 独立或非线性的电流定义支路 | pseudo-C | 并联在支路两端 |
+| 独立或非线性的电压定义支路 | pseudo-L | 串联在支路中 |
 
-## 10. 在 lspice 中实现基础 PTA 的最小方案
+描述的 SPICE 实现为：独立 I 源并 1 F pseudo-C，独立 V 源串 1 H pseudo-L，BJT 的非线性支路使用其结电容作为 pseudo-C；初始条件选为使伪瞬态初始解为零。每一伪步用 Backward Euler 形成非线性 MNA 子问题。一个具体的步长规则是：Newton 超过 10 次，步长除以 8；少于 5 次，步长加倍。停止条件是电压源/pseudo-L 电压小于 \(10^{-9}\)，且电流源/pseudo-C 电流小于 \(10^{-12}\)。这些是经验阈值；本项目仍应以无 pseudo stamp 的 \(\lVert F(x)\rVert\) 和状态更新量作最终判据。
 
-当前工程已经有足够的层次，不需要改 parser、device model、KLU 或真实 transient 主流程。基础 PTA 可以作为 `component/dc` 中独立的一种单工作点策略。
+常值元件并不需要参数趋零：伪稳态时 \(i_C=C\dot v=0\)、\(v_L=L\dot i=0\)，并联 pseudo-C 等价开路、串联 pseudo-L 等价短路，故原 DC 方程恢复。
 
-### 10.1 不应修改的部分
+### 9.2 时变对地 pseudo-C PTA
 
-```text
-parse：        PTA 不引入新的网表语法。
+第二类只使用随伪时间减小的 pseudo-C，插入规则是：
 
-device：       diode/BJT/MOS 仍只负责给当前 x 生成 DC companion。
+\[
+\boxed{\text{每一个非地节点与地之间各插一只 pseudo-C。}}
+\]
 
-MNA base：     DC 下真实 C 仍开路、真实 L 仍短路。
+这才是“每节点对地加电容”的传统 time-varying PTA。小电容提供节点对角线上的动态 companion 导纳，使矩阵更接近对角占优；电容随伪时间变小，辅助作用逐渐退出。它对强耦合电路或本身有大 C/L 的电路常有效，但可能需要很长伪时间。
 
-SparseLU/KLU： 仍接收本轮 CSC 的 A 和 b。
+Honbun 的设定是：独立 V/I 源从指定值开始，其余节点初值为零；原电路的电感、电容（含寄生）在 PTA 期间 operative。文中还提到 dynamic-ramping 变体：电源在 rise time 内升到标称值，再经历 settle time。
 
-真实 transient：不复用其物理电荷状态，也不改变其 LTE 逻辑。
+收敛的层次仍相同：内层 Newton 失败则回滚并缩小 \(h\)，成功则按 Newton 工作量或原 DC 残差调整 \(h\)，终止时必须检查原始 \(\lVert F(x)\rVert\) 和相邻伪时间状态。新增动态可能形成振荡环路；一旦伪电路不 settle，PTA 就失败。
 
-初始 operating point：PTA 不调用真实 transient 的 DC 初值求解流程；
-                     PTA 自己从指定的伪初态 x_0 开始。
-```
+### 9.3 不要混同这两类 \(D\)
 
-### 10.2 应新增的状态
+| | 常值 C/L PTA | 时变对地 C PTA |
+| --- | --- | --- |
+| 选择位置 | 电流/电压定义的支路 | 每个非地节点 |
+| 动态状态 | 支路电压与支路电流 | 节点电压 |
+| 辅助项的 DC 极限 | C 开路、L 短路 | C 变小且稳态电流为零 |
 
-PTA 外层只需要维护自己的状态：
-
-```cpp
-vector<double> acceptedX;       // 上一个已接受的伪时间点 x_n
-double pseudoStep;              // h_n
-vector<double> pseudoCap;       // 各节点的 C_p，可先统一取值
-int acceptedSteps;
-```
-
-若未来加入 pseudo inductor，再增加对应支路电流的 \(L_p\) 和历史电流状态；这些仍属于 PTA，不属于物理 transient 的 `TransientState`。
-
-### 10.3 每个伪步的 MNA 生成顺序
-
-对内层 Newton 的当前试探点 \(x^{(k)}\)：
-
-```text
-1. 从线性 DC base clone 出一份 MNA；
-2. 对 D/Q/M 在 x^(k) 生成普通 DC nonlinear companion；
-3. 对每个非地节点 i，补 PTA stamp：
-       g_i = C_p,i / pseudoStep
-       A(i,i) += g_i
-       b(i)   += g_i * acceptedX[i]
-4. 压缩为 CSC；
-5. 交给 KLU；
-6. 得到本轮 Newton 更新。
-```
-
-第 3 步的位置应在完整 DC MNA 组装完成后。它是收敛策略的辅助项，不应该伪装成线性电路元件，也不应该散落进每个 nonlinear device 的 stamp 函数。
-
-### 10.4 外层流程
-
-```text
-x = 初值
-h = h_initial
-
-while 未达到最大伪步数：
-    oldX = x
-
-    固定 oldX 和 h，建立 R(x)=F(x)+D(x-oldX)/h
-    用 Newton；失败后再用 damped Newton 解 R(x)=0
-
-    若本步失败：
-        x = oldX
-        h = h * shrink
-        若 h < h_min：PTA 失败
-        continue
-
-    接受 candidate 为新的 x
-    重新计算原始 DC residual ||F(x)||
-
-    若原始 residual 已足够小：PTA 成功
-
-    按本步 Newton 难度和 residual 变化更新 h
-```
-
-这里“重新计算原始 DC residual”必须用**没有 PTA stamp**的 `generateNonlinearMnaForIteration(...)`。否则检查到的是 \(R\)，不是 \(F\)。
-
-### 10.5 初始参数应保守
-
-第一版不追求自动选出最优 \(C_p\)。先使用统一、可配置的人工电容和简单步长规则：
-
-```text
-pseudoCapacitance = 常数 C_p
-h_initial         = 小正数
-h_min             = 防止无限缩步
-h_max             = 防止过早退化成裸 Newton
-grow              = 例如 2
-shrink            = 例如 0.5
-```
-
-先在二极管、CMOS inverter、ring、latch 等已有压力网表上观察：
-
-- 是否能解决某些 source/gmin 失败的 case；
-- 是否会进入伪振荡；
-- 是否在 \(h\) 增大后原始残差持续下降；
-- 最终是否返回正确的原 DC residual；
-- 与 source/gmin/homotopy 的总迭代次数和 KLU factor 次数相比如何。
-
-只有当基础版的行为可解释，才值得进入 CEPTA 的器件局部 embedding、DPTA 的多步强阻尼公式、或更复杂的自适应 pseudo-element。
+第一类是 CEPTA 的直接前身；第二类是全节点对地 RVC 思路。两者虽然都可概括为 \(D\dot x+F(x)=0\)，但 \(D\) 的结构、危险模态和适合的器件位置不同。

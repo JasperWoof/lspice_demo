@@ -2256,5 +2256,5 @@ row reorder，然后用 \(A_h=I\) 构造 homotopy。
 具体实现算法，包括切向量、predictor、corrector、超平面校正、方向检查、步长控制等，统一看：
 
 ```text
-notes/arclength学习笔记.md
+notes/DC/homotopy/arclength学习笔记.md
 ```

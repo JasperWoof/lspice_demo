@@ -104,8 +104,10 @@ NR
 | Source stepping | 独立源 continuation；每个源缩放子问题用 damped NR 作为 corrector。 |
 | Junction gmin stepping | 对 diode/MOS PN junction 的局部 `gmin` 做 continuation，不是全节点 global gmin stepping。 |
 | Ground gmin stepping | 对每个非地节点电压未知量到地加入 `gmin`，再逐步减小该辅助导纳。 |
-| PTA | 仅由 `--PTA-only` 显式启用，不加入默认 fallback。当前为 CEPTA 的 RVC-only 版本：每个非地节点到地接一条固定 `C0` 的 pseudo-RVC；`C0` 在全过程不变，串联 `Rv` 随 pseudo-time 指数增大，最终使辅助支路开路。每个 pseudo-step 由 damped NR corrector 求解，内层 NR 在 7 轮以内才放大步长。 |
+| PTA | 仅由 `--PTA-only` 显式启用，不加入默认 fallback。当前为 CEPTA：独立 V 源串入 `L0 || Gv`（GVL）；独立 I 源、BJT 的 B-C/B-E 支路及 MOS 的 G-D'/G-S' 支路并联 `Rv + C0`（RVC）。`Rv/Gv` 随 pseudo-time 指数增大，最终使 RVC 开路、GVL 短路。每个 pseudo-step 由 damped NR corrector 求解，内层 NR 在 7 轮以内才放大步长。 |
 | Homotopy | modified fixed-point homotopy；tangent predictor + pseudo-arclength corrector + determinant-sign direction check。 |
+
+CEPTA 可用 `--only cepta` 强制启用。为 benchmark 调参时，可覆写 `--cepta-h0`、`--cepta-c0`、`--cepta-rv0`、`--cepta-l0`、`--cepta-gv0`、`--cepta-tau` 和 `--cepta-grow`；其中 `--cepta-tau` 是 \(R_v/G_v\) 指数增长的实际伪时间常数 \(T\)，不随 \(h_0\) 改变。MOS 始终在 G-D' 与 G-S' 支路各插入一条 RVC，符合 Honbun 图 3-1 的标准 CEPTA 插入规则。
 
 ### 多解 DC 求解
 

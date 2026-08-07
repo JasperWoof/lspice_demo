@@ -58,11 +58,11 @@ struct DcConvergenceOptions {
     double groundGminTarget = 1e-12;
     double groundGminReduction = 0.005;
 
-    // CEPTA：每个非地节点接一条到地的 RVC pseudo-element。所有 RVC
-    // 共用固定 C0 和初始 Rv0；Rv 随 pseudo-time 指数增大，最后退出。
+    // CEPTA：RVC 并联于独立电流源、BJT 与 MOS 的指定电流型支路；GVL
+    // 串联于独立电压源。Rv/Gv 随 pseudo-time 指数增大，最终分别开路/短路。
     struct CeptaOptions {
         int maxSteps = 100;
-        double stepInitial = 0.25;
+        double stepInitial = 0.5;
         double stepMin = 1e-8;
         double stepMax = 1e6;
         double stepGrowthFactor = 2.0;
@@ -70,9 +70,12 @@ struct DcConvergenceOptions {
         // 单个 pseudo-step 的内层 NR 足够轻松时才放大 h；成功但更费力
         // 的步骤保持 h，失败才缩小 h。
         int stepGrowthIterationLimit = 7;
-        double pseudoCapacitance = 1e-6;
-        double initialSeriesResistance = 2.5e5;
-        double resistanceTimeConstant = 10.0;
+        double pseudoCapacitance = 3e-7;
+        double initialSeriesResistance = 2.5e4;
+        double pseudoInductance = 3e-5;
+        double initialParallelConductance = 4e-5;
+        // Rv/Gv 的指数时间常数 T；保持为独立的伪时间量，而不随 h0 改变。
+        double timeConstant = 10.0;
     };
 
     CeptaOptions cepta;

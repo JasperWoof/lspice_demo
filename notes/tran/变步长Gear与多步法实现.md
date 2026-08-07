@@ -3,7 +3,7 @@
 参考：
 
 - 《电子电路的计算机辅助分析与设计方法（第二版）》
-- [线性多步法.md](/home/jasper/Documents/lspice/notes/线性多步法.md)
+- [线性多步法.md](/home/jasper/Documents/lspice/notes/tran/线性多步法.md)
 - Richard L. Burden, *Numerical Analysis*
 - Farid N. Najm, *Circuit Simulation*
 

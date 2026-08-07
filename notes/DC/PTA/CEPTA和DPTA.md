@@ -60,14 +60,27 @@ CEPTA 的 compound 不是指增加很多伪元件，而是让每个伪元件带�
 
 两种复合支路是：
 
-| 名称 | 拓扑 | 插入位置 |
+| 名称 | 拓扑 | Honbun 3.2.2 的插入位置 |
 | --- | --- | --- |
-| RVC | \(R_v(\tau)\) 与固定 \(C_0\) 串联 | 并联在电流型支路上 |
-| GVL | \(G_v(\tau)\) 与固定 \(L_0\) 并联 | 串联在电压型支路中 |
+| RVC | \(R_v(\tau)\) 与固定 \(C_0\) 串联 | 并联在独立/非线性电流源两端 |
+| GVL | \(G_v(\tau)\) 与固定 \(L_0\) 并联 | 串联在独立/非线性电压源中 |
 
-其中 \(R_v\) 是时变电阻，\(G_v\) 是时变电导。
+其中 \(R_v\) 是时变电阻，\(G_v\) 是时变电导。二者在伪时间中都增大，而不是衰减：RVC 因 \(R_v\to\infty\) 退出，GVL 因 \(G_v\to\infty\) 退出。
 
-### 2.1 RVC 的连续方程
+### 2.1 本项目采用的精确插入位置
+
+图 3-1(d)--(g) 不能被理解成“对所有节点任意加电容”。图中的位置是：
+
+| 对象 | CEPTA branch | 本项目的端点/变量 |
+| --- | --- | --- |
+| 独立电压源 \(V\) | GVL 串联 | 使用原有 \(I(V)\) 支路电流未知量，修改该源的电压约束行 |
+| 独立电流源 \(I\) | RVC 并联 | I 源的正、负端节点 |
+| BJT | 两条 RVC 并联 | B--C 与 B--E 支路（图 3-1(f)） |
+| MOS | 两条 RVC 并联 | G--D' 与 G--S' 支路（图 3-1(g)）；\(D',S'\) 是模型含 RD/RS 时的内部端点 |
+
+因此当前实现**不会**给每个非地节点接 RVC，也不会对普通 R/C/L、二极管、受控源或 MOS 的 body junction 自动加 RVC。论文的图画的是三端 MOS；项目的四端模型保留 bulk 原有 DC stamp，但按图中 gate--drain/source 两条位置加辅助支路。
+
+### 2.2 RVC 的连续方程
 
 设某电流型支路两端电压为 \(v_b\)，RVC 的支路电流为 \(i_p\)。由于 \(R_v\) 与 \(C_0\) 串联，电容电压为
 
@@ -90,7 +103,7 @@ i_p=C_0\frac{d}{d\tau}(v_b-R_vi_p)
 
 最后一项 \(-C_0\dot R_vi_p\) 很重要：它来自电阻随伪时间变化，不能把 \(R_v\) 当常数后直接套普通 RC 的 stamp。
 
-### 2.2 RVC 的 Backward Euler companion
+### 2.3 RVC 的 Backward Euler companion
 
 在 \(\tau_{n+1}\) 处，记 \(h=h_{n+1}\)，将上式作 Backward Euler 离散：
 
@@ -122,9 +135,17 @@ I_{\mathrm{eq}}
 \left(R_v^{n+1}i_p^n-v_b^n\right).
 \]
 
-符号会随支路电流参考方向而改变，但结构不变：RVC 在每个伪时间步仍可作为“并联导纳 + 历史电流源” stamp 到 MNA。
+符号会随支路电流参考方向而改变，但结构不变：RVC 在每个伪时间步仍可作为“并联导纳 + 历史电流源” stamp 到 MNA。若 RVC 端点为 \(p,m\)，它贡献完整的两端 Norton stamp，而不是只加一个 \(A_{pp}\)：
 
-### 2.3 GVL 的连续方程与 companion
+\[
+\begin{array}{ll}
+A_{pp}=G_{\rm eq},& A_{pm}=-G_{\rm eq},\\
+A_{mp}=-G_{\rm eq},& A_{mm}=G_{\rm eq},\\
+b_p\mathrel{+}=-I_{\rm eq},&b_m\mathrel{+}=I_{\rm eq}.
+\end{array}
+\]
+
+### 2.4 GVL 的连续方程与 companion
 
 设 GVL 两端电压为 \(u\)，总支路电流为 \(i_p\)。其中并联电导的电流为 \(G_vu\)，所以电感电流为
 
@@ -139,7 +160,14 @@ u=L_0\frac{di_L}{d\tau}
 =L_0\frac{d}{d\tau}(i_p-G_vu).
 \]
 
-作 Backward Euler 离散并整理，可写为
+令 \(h=\tau_{n+1}-\tau_n\)，在 \(n+1\) 处使用 \(G_v\) 与 \(\dot G_v\)。Backward Euler 离散并整理为
+
+\[
+\left(\frac h{L_0}+G_v^{n+1}+h\dot G_v^{n+1}\right)u^{n+1}
+=i_p^{n+1}-i_p^n+G_v^{n+1}u^n,
+\]
+
+即
 
 \[
 u^{n+1}=R_{\mathrm{eq}}i_p^{n+1}+V_{\mathrm{eq}},
@@ -154,9 +182,28 @@ R_{\mathrm{eq}}
 \right)^{-1}.
 \]
 
-若 GVL 串在一个理想电压源旁，常数项还会包含该源电压；这只影响历史电压源 \(V_{\mathrm{eq}}\)，不影响上面这个结构。
+其中
 
-### 2.4 为什么 CEPTA 消振且不改变 DC 解
+\[
+V_{\mathrm{eq}}
+=R_{\mathrm{eq}}\left(-i_p^n+G_v^{n+1}u^n\right).
+\]
+
+若 GVL 串在方向为 \(p\to m\) 的理想电压源 \(V_s\) 上，则原约束
+
+\[
+v_p-v_m=V_s
+\]
+
+变为
+
+\[
+v_p-v_m-R_{\mathrm{eq}}i_p=V_s+V_{\mathrm{eq}}.
+\]
+
+所以不必为 CEPTA 新增一个内部节点：既有的 \(I(V)\) 仍是串联支路电流，只需在该 MNA 约束行增加 \(-R_{\mathrm{eq}}\) 的对角项和 \(V_{\mathrm{eq}}\) 的 RHS 项。
+
+### 2.5 为什么 CEPTA 消振且不改变 DC 解
 
 CEPTA 令耗散参数随伪时间增长，例如
 
@@ -424,4 +471,4 @@ F(x_{n+1})=0.
 
 两者不是同一种算法的两个阶段，而是两条不同的抗伪振荡路线。
 
-对当前 solver 而言，合理的实现顺序是：先实现单步普通 PTA；若它本身有效但遇到伪振荡，再考虑 DPTA 的多步历史；CEPTA 则属于更完整的伪电路实现，要求对支路分类、时变复合 companion 和 MNA 拓扑扩展都有明确设计。
+当前 solver 已实现 CEPTA 的支路级版本：RVC/GVL 的位置按 2.1 选择，时变 companion 由 CEPTA 外层维护，原 DC MNA 与器件 DC companion 不被改写。DPTA 仍是后续工作；若 CEPTA 本身仍出现伪振荡，再为纯 PTA 引入多步历史、启动策略和离散稳定性处理。

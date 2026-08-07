@@ -4,7 +4,7 @@
 
 - Farid N. Najm, *Circuit Simulation*, Chapter 5.7 Application to Circuit Simulation
 - Richard L. Burden, *Numerical Analysis*, Chapter 11.1-11.4
-- 本项目 [MNAstamp.md](/home/jasper/Documents/lspice/notes/MNAstamp.md)
+- 本项目 [MNAstamp.md](/home/jasper/Documents/lspice/notes/basis/MNAstamp.md)
 
 说明：这份笔记讲 transient 如何从 DAE 变成每个时间点的 MNA 代数方程。具体 C/L stamp 速查表已经在 `MNAstamp.md`，这里重点讲推导和流程。
 
