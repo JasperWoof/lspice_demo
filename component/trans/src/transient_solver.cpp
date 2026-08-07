@@ -43,8 +43,10 @@ bool hasNonlinearDevice(const InstanceArguments& instances) {
 }
 
 vector<double> solveInitialOperatingPoint(const ParsedArguments& arguments,
-                                          const CircuitIndex& transientIndex) {
+                                          const CircuitIndex& transientIndex,
+                                          double temperature) {
     NonlinearSolverOptions dcOptions;
+    dcOptions.temperature = temperature;
 
     NonlinearSolveResult op = solveNonlinearDc(arguments, dcOptions);
     if (!op.converged) {
@@ -306,6 +308,7 @@ TransientAnalysisResult solveTransient(const ParsedArguments& arguments,
             isVoltageVariableName(index.variableNames[i]);
     }
     NonlinearMnaOptions mnaOptions;
+    mnaOptions.temperature = options.temperature;
     TransientAnalysisResult result;
     //result里放index是为了后续的probe使用，probe里需要知道index里每个量对应的名字
     result.index = index;
@@ -322,7 +325,8 @@ TransientAnalysisResult solveTransient(const ParsedArguments& arguments,
     //
     //   3. 如果没有 UIC：
     //      直接使用 OP 生成动态历史量，忽略 C/L 的 IC=。
-    vector<double> opSolution = solveInitialOperatingPoint(arguments, index);
+    vector<double> opSolution = solveInitialOperatingPoint(arguments, index,
+                                                           options.temperature);
     InitialTransientCondition initial =
     //将LC这些器件都进行初值化，并将dc的解传过去作为瞬态初值
         initializeTransientCondition(instances, index, opSolution,

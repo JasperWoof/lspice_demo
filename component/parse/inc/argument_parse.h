@@ -29,6 +29,23 @@ struct TransientAnalysisArguments {
     bool useInitialConditions = false;
 };
 
+struct DcSweepArguments {
+    std::string sourceName;
+    double start = 0.0;
+    double stop = 0.0;
+    double step = 0.0;
+};
+
+// .PSTRAN 描述 DC 的伪时间收敛过程，不是物理 transient。
+struct PseudoTransientArguments {
+    std::map<std::string, double> parameters;
+};
+
+struct PrintRequest {
+    std::string analysis;
+    std::vector<std::string> expressions;
+};
+
 struct TransientInitialAssignment {
     enum class Kind { NodeVoltage, BranchCurrent };
     Kind kind = Kind::NodeVoltage;
@@ -40,8 +57,14 @@ struct TransientInitialAssignment {
 struct DirectiveArguments {
     NonlinearModelLibrary models;
     std::optional<TransientAnalysisArguments> transient;
+    std::optional<DcSweepArguments> dcSweep;
+    std::optional<PseudoTransientArguments> pseudoTransient;
+    bool operatingPoint = false;
+    std::optional<double> temperatureCelsius;
+    std::map<std::string, std::string> options;
     std::vector<TransientInitialAssignment> initialAssignments;
     std::vector<std::string> probes;
+    std::vector<PrintRequest> printRequests;
     std::vector<Element> unhandled;
 };
 
@@ -108,7 +131,7 @@ struct ParsedArguments {
     InstanceArguments instances;
 };
 
-// 第一遍：只处理 .MODEL/.TRAN/.IC/.PROBE 等点命令。
+// 第一遍：处理模型、分析命令、选项与输出请求。
 DirectiveArguments dispatchDirectives(const std::list<Element>& circuit);
 
 // 第二遍：只处理普通元件，并把非线性实例绑定到第一遍建立的 model library。

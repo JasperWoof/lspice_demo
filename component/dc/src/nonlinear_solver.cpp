@@ -1,9 +1,12 @@
 #include "nonlinear_solver.h"
 
+#include <algorithm>
 #include <cctype>
+#include <cmath>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -208,6 +211,125 @@ void setMultiMode(NonlinearSolverOptions& options,
     options.homotopy.stepInitial = 0.05;
     options.homotopy.stepMax = 0.2;
 }
+
+void applyNetlistDcSettings(const DirectiveArguments& directives,
+                            NonlinearSolverOptions& options) {
+    if (directives.temperatureCelsius.has_value()) {
+        options.temperature = *directives.temperatureCelsius + 273.15;
+    }
+    auto setPositive = [&](const char* name, double& target) {
+        auto it = directives.options.find(name);
+        if (it == directives.options.end() || it->second.empty()) return;
+        double value = parseValue(it->second);
+        if (value <= 0.0) throw runtime_error(string(".") + name + " 需要正数");
+        target = value;
+    };
+    setPositive("RELTOL", options.relativeTolerance);
+    setPositive("VNTOL", options.voltageTolerance);
+    setPositive("ABSTOL", options.currentTolerance);
+    auto iterationLimit = directives.options.find("ITL4");
+    if (iterationLimit != directives.options.end() && !iterationLimit->second.empty()) {
+        options.maxIterations = static_cast<int>(parseValue(iterationLimit->second));
+    }
+}
+
+void applyPseudoTransientSettings(const PseudoTransientArguments& command,
+                                  NonlinearSolverOptions& options) {
+    const map<string, double>& values = command.parameters;
+    auto copy = [&](const char* name, double& target) {
+        auto it = values.find(name);
+        if (it != values.end()) target = it->second;
+    };
+    copy("INITSTEP", options.cepta.stepInitial);
+    copy("MINSTEP", options.cepta.stepMin);
+    copy("MAXSTEP", options.cepta.stepMax);
+    copy("TAU", options.cepta.timeConstant);
+    // 历史 .PSTRAN 的 convval 是最终工作点的收敛门限；当前 CEPTA 以
+    // target MNA residual 判断结束，故映射到同一条电流/残差容差。
+    copy("CONVVAL", options.currentTolerance);
+    auto endtime = values.find("ENDTIME");
+    if (endtime != values.end() && endtime->second > 0.0 &&
+        options.cepta.stepInitial > 0.0) {
+        options.cepta.maxSteps = max(
+            1, static_cast<int>(ceil(endtime->second / options.cepta.stepInitial)));
+    }
+}
+
+double solutionVariable(const NonlinearSolveResult& result,
+                        const string& requested) {
+    string variable = toUpperCopy(requested);
+    for (size_t i = 0; i < result.index.variableNames.size(); ++i) {
+        if (toUpperCopy(result.index.variableNames[i]) == variable) return result.solution[i];
+    }
+    return numeric_limits<double>::quiet_NaN();
+}
+
+double printedDcValue(const NonlinearSolveResult& result, const string& expression) {
+    string normalized = toUpperCopy(expression);
+    if (normalized.size() >= 4 && normalized[0] == 'V' && normalized[1] == '(' &&
+        normalized.back() == ')') {
+        string nodes = normalized.substr(2, normalized.size() - 3);
+        size_t comma = nodes.find(',');
+        if (comma == string::npos) return solutionVariable(result, "V(" + nodes + ")");
+        double positive = solutionVariable(result, "V(" + nodes.substr(0, comma) + ")");
+        double negative = solutionVariable(result, "V(" + nodes.substr(comma + 1) + ")");
+        if (nodes.substr(0, comma) == "0") positive = 0.0;
+        if (nodes.substr(comma + 1) == "0") negative = 0.0;
+        return positive - negative;
+    }
+    if (normalized.size() >= 4 && normalized[0] == 'I' && normalized[1] == '(' &&
+        normalized.back() == ')') return solutionVariable(result, normalized);
+    throw runtime_error(".PRINT DC 暂只支持 V(node[,node]) 与 I(source): " + expression);
+}
+
+int runDcSweep(const ParsedArguments& original,
+               const NonlinearSolverOptions& options) {
+    if (!original.directives.dcSweep.has_value()) return 1;
+    const DcSweepArguments& sweep = *original.directives.dcSweep;
+    vector<string> expressions;
+    for (const PrintRequest& request : original.directives.printRequests) {
+        if (request.analysis == "DC") {
+            expressions.insert(expressions.end(), request.expressions.begin(), request.expressions.end());
+        }
+    }
+
+    bool foundSource = false;
+    for (const LinearInstance& instance : original.instances.linear) {
+        if (instance.name == sweep.sourceName && (instance.type == 'V' || instance.type == 'I')) {
+            foundSource = true;
+            break;
+        }
+    }
+    if (!foundSource) throw runtime_error(".DC 找不到独立源: " + sweep.sourceName);
+
+    cout << "# " << sweep.sourceName;
+    for (const string& expression : expressions) cout << " " << expression;
+    cout << endl;
+    bool allConverged = true;
+    double tolerance = max({fabs(sweep.start), fabs(sweep.stop), 1.0}) * 1e-12;
+    for (int point = 0;; ++point) {
+        double value = sweep.start + static_cast<double>(point) * sweep.step;
+        if (!(sweep.step > 0.0 ? value <= sweep.stop + tolerance :
+                                value >= sweep.stop - tolerance)) {
+            break;
+        }
+        ParsedArguments trial = original;
+        for (LinearInstance& instance : trial.instances.linear) {
+            if (instance.name == sweep.sourceName && (instance.type == 'V' || instance.type == 'I')) {
+                instance.value = value;
+                instance.valueText = to_string(value);
+            }
+        }
+        NonlinearSolveResult result = solveNonlinearDc(trial, options);
+        allConverged = allConverged && result.converged;
+        cout << setprecision(12) << value;
+        for (const string& expression : expressions) {
+            cout << " " << printedDcValue(result, expression);
+        }
+        cout << endl;
+    }
+    return allConverged ? 0 : 2;
+}
 #endif
 
 } // namespace
@@ -405,7 +527,10 @@ int main(int argc, char* argv[]) {
             parseNetlist(cin, circuit);
         }
 
+        ParsedArguments parsed = parseArguments(circuit);
         NonlinearSolverOptions options;
+        // 网表内的 .TEMP/.OPTIONS 是默认值；后面的命令行参数仍可覆盖它们。
+        applyNetlistDcSettings(parsed.directives, options);
         bool multiMode = false;
         bool verboseRequested = false;
         bool singleStrategyRequested = false;
@@ -552,7 +677,23 @@ int main(int argc, char* argv[]) {
             return !result.solutions.empty() ? 0 : 2;
         }
 
-        NonlinearSolveResult result = solveNonlinearDc(circuit, options);
+        if (parsed.directives.dcSweep.has_value()) {
+            if (singleStrategyRequested) {
+                // 用户显式指定的策略优先；仍可在 sweep 中正常使用。
+            } else if (parsed.directives.pseudoTransient.has_value()) {
+                options.strategyMode = NonlinearSolverOptions::StrategyMode::CeptaOnly;
+                applyPseudoTransientSettings(*parsed.directives.pseudoTransient, options);
+            }
+            if (!verboseRequested) options.printIterations = false;
+            return runDcSweep(parsed, options);
+        }
+
+        if (!singleStrategyRequested && parsed.directives.pseudoTransient.has_value()) {
+            options.strategyMode = NonlinearSolverOptions::StrategyMode::CeptaOnly;
+            applyPseudoTransientSettings(*parsed.directives.pseudoTransient, options);
+        }
+
+        NonlinearSolveResult result = solveNonlinearDc(parsed, options);
         printNonlinearSolution(result);
         return result.converged ? 0 : 2;
     } catch (const exception& ex) {

@@ -22,6 +22,7 @@ struct TransientAnalysisOptions {
     double relativeTolerance = 1e-3;
     double voltageAbsoluteTolerance = 1e-6;
     double currentAbsoluteTolerance = 1e-12;
+    double temperature = 300.0;
 };
 
 struct TransientPoint {

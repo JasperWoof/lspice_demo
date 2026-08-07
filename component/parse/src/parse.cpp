@@ -2,8 +2,13 @@
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <map>
+#include <cmath>
+#include <set>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -179,6 +184,13 @@ Element parseElementLine(const string& line, int lineNumber) {
         e.type == 'V' || e.type == 'I') {
         appendNodes(e, tokens, 1, 2);
         if (tokens.size() > 3) {
+            // SPICE 的独立源允许 "V1 p n DC 5"；DC 不是数值本身。
+            if ((e.type == 'V' || e.type == 'I') &&
+                toUpperCopy(tokens[3]) == "DC" && tokens.size() > 4) {
+                setValue(e, tokens[4]);
+                appendParams(e, tokens, 5);
+                return e;
+            }
             setValue(e, tokens[3]);
         }
         appendParams(e, tokens, 4);
@@ -198,10 +210,18 @@ Element parseElementLine(const string& line, int lineNumber) {
     // BJT：Qname collector base emitter model [params...]
     if (e.type == 'Q') {
         appendNodes(e, tokens, 1, 3);
-        if (tokens.size() > 4) {
-            e.modelName = tokens[4];
+        // lab 中有 Q c b e 0 model 这种第四端接地的写法。当前 BJT
+        // 方程仍是三端 Ebers--Moll，因此地端不另加未知量，但必须跳过它，
+        // 不能把 0 当作 model name。普通 Q c b e model [params] 不受影响。
+        size_t modelIndex = 4;
+        if (tokens.size() > 5 &&
+            (toUpperCopy(tokens[4]) == "0" || toUpperCopy(tokens[4]) == "GND")) {
+            modelIndex = 5;
         }
-        appendParams(e, tokens, 5);
+        if (tokens.size() > modelIndex) {
+            e.modelName = tokens[modelIndex];
+        }
+        appendParams(e, tokens, modelIndex + 1);
         return e;
     }
 
@@ -239,6 +259,26 @@ Element parseElementLine(const string& line, int lineNumber) {
         return e;
     }
 
+    // 子电路实例：节点数由被调用的 .SUBCKT 决定，所以这里先把模型名
+    // （最后一个非参数 token）与节点列表分开；真正的端口数检查放到展开层。
+    if (e.type == 'X') {
+        size_t modelPosition = tokens.size();
+        for (size_t i = 1; i < tokens.size(); ++i) {
+            string upper = toUpperCopy(tokens[i]);
+            if (upper == "PARAMS:" || tokens[i].find('=') != string::npos) {
+                modelPosition = i;
+                break;
+            }
+        }
+        if (modelPosition > 1) {
+            size_t modelIndex = modelPosition - 1;
+            appendNodes(e, tokens, 1, modelIndex - 1);
+            e.modelName = tokens[modelIndex];
+            appendParams(e, tokens, modelPosition);
+        }
+        return e;
+    }
+
     // 未知类型不直接报错，先把剩余 token 留在 params。
     // 这样 parser 宽容一些，后续阶段可以给出更准确的诊断。
     appendParams(e, tokens, 1);
@@ -256,11 +296,51 @@ void parseLogicalLine(const string& line, int lineNumber, list<Element>& circuit
 
 // 从任意输入流读取网表：可以是 cin，也可以是 ifstream 文件流。
 // 输出结果追加到 circuit 链表里。
-void parseNetlist(istream& input, list<Element>& circuit) {
+void parseRawNetlist(istream& input, list<Element>& circuit) {
     string rawLine;
     string pendingLine;
     int pendingLineNumber = 0;
     int lineNumber = 0;
+    bool firstLogicalRecord = true;
+    auto looksLikeTitle = [](const string& text) {
+        vector<string> tokens = splitTokens(text);
+        if (tokens.empty()) return false;
+        if (tokens.size() == 1) return true;
+        char kind = static_cast<char>(toupper(static_cast<unsigned char>(tokens[0][0])));
+        string primitives = "RCLVIDQMEFGHX.";
+        if (primitives.find(kind) == string::npos) return true;
+        auto isSourceOrNumber = [](const string& token) {
+            string upper = toUpperCopy(token);
+            return upper == "DC" || upper.rfind("PULSE", 0) == 0 ||
+                   upper.rfind("SIN", 0) == 0 || upper.rfind("PWL", 0) == 0 ||
+                   hasNumberPrefix(token) || token.front() == '{';
+        };
+        if ((kind == 'R' || kind == 'C' || kind == 'L' || kind == 'V' || kind == 'I') &&
+            (tokens.size() < 4 || !isSourceOrNumber(tokens[3]))) return true;
+        if ((kind == 'E' || kind == 'G') &&
+            (tokens.size() < 6 || !hasNumberPrefix(tokens[5]))) return true;
+        if ((kind == 'F' || kind == 'H') &&
+            (tokens.size() < 5 || !hasNumberPrefix(tokens[4]))) return true;
+        // 这是 lab/D1.sp 的 "DIFFICULT CIRCUIT ..." 一类标题：看似 D
+        // 卡，但 model 位置是一个数，不可能是可用的二极管模型名。
+        if (kind == 'D' && (tokens.size() < 4 || hasNumberPrefix(tokens[3]))) return true;
+        if (kind == 'Q' && (tokens.size() < 5 ||
+                            (tokens.size() > 4 && hasNumberPrefix(tokens[4])))) return true;
+        if (kind == 'M' && (tokens.size() < 6 || hasNumberPrefix(tokens[5]) ||
+                            text.find('(') != string::npos)) return true;
+        return false;
+    };
+    auto flushPending = [&]() {
+        if (pendingLine.empty()) return;
+        // 标准 SPICE 首行是标题；lab 中 DIFPAIR/MOSMEM 恰好以 D/M 开头，
+        // 不跳过会被误认成器件。只在首行符合标题启发式时跳过，保留项目
+        // 原有以 V/R 等元件直接开头的无标题网表。
+        if (!(firstLogicalRecord && looksLikeTitle(pendingLine))) {
+            parseLogicalLine(pendingLine, pendingLineNumber, circuit);
+        }
+        firstLogicalRecord = false;
+        pendingLine.clear();
+    };
     // 逐行读取，存入rawline
     while (getline(input, rawLine)) {
         //物理行数
@@ -273,9 +353,7 @@ void parseNetlist(istream& input, list<Element>& circuit) {
 
         //处理边界情况：如果有pendingLine，且当前行是.END/END，则先解析pendingLine，再返回。
         if (startsWithEnd(noComment)) {
-            if (!pendingLine.empty()) {
-                parseLogicalLine(pendingLine, pendingLineNumber, circuit);
-            }
+            flushPending();
             return;
         }
 
@@ -292,7 +370,7 @@ void parseNetlist(istream& input, list<Element>& circuit) {
         // 读到新的普通行，说明上一条 pendingLine 已经完整，可以解析。
         // 为了确保没有续行，所以是读到了下一行，确认没有后，再处理上一行（存储下来的pendingline）
         if (!pendingLine.empty()) {
-            parseLogicalLine(pendingLine, pendingLineNumber, circuit);
+            flushPending();
         }
 
         pendingLine = noComment;
@@ -301,9 +379,394 @@ void parseNetlist(istream& input, list<Element>& circuit) {
     }
 
     // 文件结束后，最后一条 pendingLine 还没有被新普通行触发解析。
-    if (!pendingLine.empty()) {
-        parseLogicalLine(pendingLine, pendingLineNumber, circuit);
+    flushPending();
+}
+
+namespace {
+
+using ParameterMap = map<string, double>;
+
+bool isGroundNode(const string& name) {
+    string upper = toUpperCopy(name);
+    return upper == "0" || upper == "GND";
+}
+
+string numericText(double value) {
+    ostringstream out;
+    out << setprecision(17) << value;
+    return out.str();
+}
+
+string stripExpressionDelimiters(string text) {
+    text = trim(text);
+    if (text.size() >= 2 &&
+        ((text.front() == '\'' && text.back() == '\'') ||
+         (text.front() == '{' && text.back() == '}'))) {
+        return text.substr(1, text.size() - 2);
     }
+    return text;
+}
+
+// 小型 .PARAM 表达式求值器。数值 token 继续使用 parseValue，因此 k/u/n/
+// meg 等 SPICE 后缀在表达式内外保持一致。
+class ExpressionParser {
+public:
+    ExpressionParser(const string& text, const ParameterMap& parameters)
+        : text_(stripExpressionDelimiters(text)), parameters_(parameters) {}
+
+    double parse() {
+        double value = parseAddSubtract();
+        skipSpace();
+        if (position_ != text_.size()) {
+            throw runtime_error(".PARAM 表达式无法解析: " + text_);
+        }
+        return value;
+    }
+
+private:
+    void skipSpace() {
+        while (position_ < text_.size() &&
+               isspace(static_cast<unsigned char>(text_[position_]))) ++position_;
+    }
+
+    bool consume(char expected) {
+        skipSpace();
+        if (position_ < text_.size() && text_[position_] == expected) {
+            ++position_;
+            return true;
+        }
+        return false;
+    }
+
+    double parseAddSubtract() {
+        double value = parseMultiplyDivide();
+        while (true) {
+            if (consume('+')) value += parseMultiplyDivide();
+            else if (consume('-')) value -= parseMultiplyDivide();
+            else return value;
+        }
+    }
+
+    double parseMultiplyDivide() {
+        double value = parseUnary();
+        while (true) {
+            if (consume('*')) value *= parseUnary();
+            else if (consume('/')) value /= parseUnary();
+            else return value;
+        }
+    }
+
+    double parseUnary() {
+        if (consume('+')) return parseUnary();
+        if (consume('-')) return -parseUnary();
+        return parsePrimary();
+    }
+
+    string parseIdentifier() {
+        skipSpace();
+        size_t begin = position_;
+        while (position_ < text_.size()) {
+            unsigned char c = static_cast<unsigned char>(text_[position_]);
+            if (!isalnum(c) && c != '_' && c != '$') break;
+            ++position_;
+        }
+        return text_.substr(begin, position_ - begin);
+    }
+
+    double parseFunction(const string& name) {
+        vector<double> args;
+        if (!consume(')')) {
+            do {
+                args.push_back(parseAddSubtract());
+            } while (consume(','));
+            if (!consume(')')) {
+                throw runtime_error(".PARAM 函数缺少右括号: " + name);
+            }
+        }
+        string upper = toUpperCopy(name);
+        if (upper == "SQRT" && args.size() == 1) return sqrt(args[0]);
+        if ((upper == "ABS") && args.size() == 1) return fabs(args[0]);
+        if ((upper == "EXP") && args.size() == 1) return exp(args[0]);
+        if ((upper == "LOG" || upper == "LN") && args.size() == 1) return log(args[0]);
+        if ((upper == "SIN") && args.size() == 1) return sin(args[0]);
+        if ((upper == "COS") && args.size() == 1) return cos(args[0]);
+        if ((upper == "TAN") && args.size() == 1) return tan(args[0]);
+        if ((upper == "POW") && args.size() == 2) return pow(args[0], args[1]);
+        if ((upper == "MIN") && args.size() == 2) return min(args[0], args[1]);
+        if ((upper == "MAX") && args.size() == 2) return max(args[0], args[1]);
+        throw runtime_error("不支持的 .PARAM 函数或参数个数: " + name);
+    }
+
+    double parsePrimary() {
+        skipSpace();
+        if (consume('(')) {
+            double value = parseAddSubtract();
+            if (!consume(')')) throw runtime_error(".PARAM 表达式缺少右括号: " + text_);
+            return value;
+        }
+        if (position_ >= text_.size()) {
+            throw runtime_error(".PARAM 表达式缺少操作数: " + text_);
+        }
+        unsigned char first = static_cast<unsigned char>(text_[position_]);
+        if (isalpha(first) || first == '_') {
+            string identifier = parseIdentifier();
+            if (consume('(')) return parseFunction(identifier);
+            auto it = parameters_.find(toUpperCopy(identifier));
+            if (it == parameters_.end()) {
+                throw runtime_error(".PARAM 引用了未定义参数: " + identifier);
+            }
+            return it->second;
+        }
+
+        char* end = nullptr;
+        const char* begin = text_.c_str() + position_;
+        strtod(begin, &end);
+        if (end == begin) {
+            throw runtime_error(".PARAM 表达式缺少数值: " + text_);
+        }
+        position_ += static_cast<size_t>(end - begin);
+        while (position_ < text_.size() &&
+               isalpha(static_cast<unsigned char>(text_[position_]))) ++position_;
+        return parseValue(text_.substr(static_cast<size_t>(begin - text_.c_str()),
+                                       position_ - static_cast<size_t>(begin - text_.c_str())));
+    }
+
+    const string text_;
+    const ParameterMap& parameters_;
+    size_t position_ = 0;
+};
+
+double evaluateExpression(const string& text, const ParameterMap& parameters) {
+    return ExpressionParser(text, parameters).parse();
+}
+
+bool expressionNeedsEvaluation(const string& text, const ParameterMap& parameters) {
+    string expression = stripExpressionDelimiters(text);
+    if (expression.empty()) return false;
+    if (expression != text) return true;
+    for (char c : expression) {
+        if (c == '*' || c == '/' || c == '(' || c == ')' || c == '{' || c == '}') {
+            return true;
+        }
+    }
+    // "1e-3" is parsed safely by ExpressionParser too; a bare identifier must
+    // be looked up only when it actually names a declared parameter.
+    return parameters.find(toUpperCopy(expression)) != parameters.end();
+}
+
+string substituteExpression(const string& token, const ParameterMap& parameters) {
+    if (!expressionNeedsEvaluation(token, parameters)) return token;
+    return numericText(evaluateExpression(token, parameters));
+}
+
+string substituteParameterToken(const string& token, const ParameterMap& parameters) {
+    size_t equal = token.find('=');
+    if (equal == string::npos) return substituteExpression(token, parameters);
+    string key = token.substr(0, equal + 1);
+    return key + substituteExpression(token.substr(equal + 1), parameters);
+}
+
+void applyParametersToElement(Element& element, const ParameterMap& parameters) {
+    bool waveformStart = false;
+    if (!element.valueText.empty()) {
+        string waveform = toUpperCopy(element.valueText);
+        waveformStart = waveform == "PULSE" || waveform == "SIN" || waveform == "PWL" ||
+                        waveform.rfind("PULSE(", 0) == 0 ||
+                        waveform.rfind("SIN(", 0) == 0 ||
+                        waveform.rfind("PWL(", 0) == 0;
+        if (!waveformStart) {
+            element.valueText = substituteExpression(element.valueText, parameters);
+        }
+        if (hasNumberPrefix(element.valueText)) element.value = parseValue(element.valueText);
+    }
+    if (waveformStart) {
+        // 保留 PULSE(...)/SIN(...)/PWL(...) 的括号供波形层拆分，同时替换
+        // 独立成 token 的 {parameter} 或 'expression'。lab 当前波形均为
+        // 常数，但这使 .PARAM 对波形参数同样有效。
+        for (string& parameter : element.params) {
+            if (parameter.find('{') != string::npos || parameter.find('\'') != string::npos) {
+                parameter = substituteExpression(parameter, parameters);
+            }
+        }
+        return;
+    }
+    // .MODEL 的括号会在语义层统一拆开；这里若逐 token 求值会把 "VA=50)"
+    // 错当成不完整表达式。器件模型参数本身保持原样交由该层处理。
+    if (element.name == ".MODEL" || element.name == ".PRINT" ||
+        element.name == ".PROBE") return;
+    for (string& parameter : element.params) {
+        parameter = substituteParameterToken(parameter, parameters);
+    }
+}
+
+void assignParameters(const Element& directive, ParameterMap& parameters) {
+    for (const string& token : directive.params) {
+        size_t equal = token.find('=');
+        if (equal == string::npos) {
+            throw runtime_error(".PARAM 需要 name=value: " + directive.rawLine);
+        }
+        string name = toUpperCopy(trim(token.substr(0, equal)));
+        if (name.empty()) throw runtime_error(".PARAM 参数名为空: " + directive.rawLine);
+        parameters[name] = evaluateExpression(token.substr(equal + 1), parameters);
+    }
+}
+
+struct SubcircuitDefinition {
+    string name;
+    vector<string> pins;
+    ParameterMap defaults;
+    vector<Element> body;
+};
+
+SubcircuitDefinition parseSubcircuitHeader(const Element& header,
+                                           const ParameterMap& globals) {
+    if (header.params.empty()) {
+        throw runtime_error(".SUBCKT 缺少名称: " + header.rawLine);
+    }
+    SubcircuitDefinition definition;
+    definition.name = toUpperCopy(header.params.front());
+    definition.defaults = globals;
+    bool parameterSection = false;
+    for (size_t i = 1; i < header.params.size(); ++i) {
+        const string& token = header.params[i];
+        if (toUpperCopy(token) == "PARAMS:") {
+            parameterSection = true;
+            continue;
+        }
+        if (parameterSection || token.find('=') != string::npos) {
+            size_t equal = token.find('=');
+            if (equal == string::npos) {
+                throw runtime_error(".SUBCKT 参数需要 name=value: " + header.rawLine);
+            }
+            string key = toUpperCopy(token.substr(0, equal));
+            definition.defaults[key] = evaluateExpression(token.substr(equal + 1), definition.defaults);
+        } else {
+            definition.pins.push_back(token);
+        }
+    }
+    return definition;
+}
+
+string mappedNode(const string& node, const map<string, string>& pinMap,
+                  const string& instancePath) {
+    auto mapped = pinMap.find(toUpperCopy(node));
+    if (mapped != pinMap.end()) return mapped->second;
+    if (isGroundNode(node)) return "0";
+    if (instancePath.empty()) return node;
+    return "@" + instancePath + ":" + node;
+}
+
+void expandElements(const vector<Element>& input,
+                    const map<string, SubcircuitDefinition>& definitions,
+                    ParameterMap parameters,
+                    const map<string, string>& pinMap,
+                    const string& instancePath,
+                    vector<Element>& output,
+                    set<string>& expansionStack) {
+    for (const Element& original : input) {
+        if (original.name == ".PARAM") {
+            assignParameters(original, parameters);
+            continue;
+        }
+        if (original.type == 'X') {
+            auto definitionIt = definitions.find(toUpperCopy(original.modelName));
+            if (definitionIt == definitions.end()) {
+                throw runtime_error(original.name + " 引用了未定义的 .SUBCKT: " + original.modelName);
+            }
+            const SubcircuitDefinition& definition = definitionIt->second;
+            if (original.nodes.size() != definition.pins.size()) {
+                throw runtime_error(original.name + " 的端口数与 .SUBCKT " +
+                                    definition.name + " 不一致");
+            }
+            string childPath = instancePath.empty() ? original.name :
+                               instancePath + "/" + original.name;
+            string stackKey = definition.name;
+            if (!expansionStack.insert(stackKey).second) {
+                throw runtime_error("检测到递归 .SUBCKT 实例: " + childPath);
+            }
+            ParameterMap childParameters = parameters;
+            for (const auto& defaultValue : definition.defaults) {
+                if (childParameters.find(defaultValue.first) == childParameters.end()) {
+                    childParameters[defaultValue.first] = defaultValue.second;
+                }
+            }
+            for (const string& token : original.params) {
+                if (toUpperCopy(token) == "PARAMS:") continue;
+                size_t equal = token.find('=');
+                if (equal == string::npos) {
+                    throw runtime_error(original.name + " 的子电路参数需要 name=value: " + token);
+                }
+                childParameters[toUpperCopy(token.substr(0, equal))] =
+                    evaluateExpression(token.substr(equal + 1), parameters);
+            }
+            map<string, string> childPinMap;
+            for (size_t i = 0; i < definition.pins.size(); ++i) {
+                childPinMap[toUpperCopy(definition.pins[i])] =
+                    mappedNode(original.nodes[i], pinMap, instancePath);
+            }
+            expandElements(definition.body, definitions, childParameters, childPinMap,
+                           childPath, output, expansionStack);
+            expansionStack.erase(stackKey);
+            continue;
+        }
+
+        Element expanded = original;
+        for (string& node : expanded.nodes) node = mappedNode(node, pinMap, instancePath);
+        if (!instancePath.empty() && expanded.type != '.') {
+            expanded.name += "@" + instancePath;
+            if (!expanded.controlName.empty()) expanded.controlName += "@" + instancePath;
+        }
+        applyParametersToElement(expanded, parameters);
+        output.push_back(std::move(expanded));
+    }
+}
+
+} // namespace
+
+void preprocessNetlist(list<Element>& circuit) {
+    vector<Element> raw(circuit.begin(), circuit.end());
+    map<string, SubcircuitDefinition> definitions;
+    vector<Element> topLevel;
+    ParameterMap globalParameters;
+
+    // 第一遍只识别结构和顶层参数，所有 .SUBCKT 内容都先从主网表移出。
+    for (size_t i = 0; i < raw.size(); ++i) {
+        const Element& element = raw[i];
+        if (element.name == ".PARAM") {
+            assignParameters(element, globalParameters);
+            topLevel.push_back(element);
+            continue;
+        }
+        if (element.name != ".SUBCKT") {
+            topLevel.push_back(element);
+            continue;
+        }
+        SubcircuitDefinition definition = parseSubcircuitHeader(element, globalParameters);
+        bool foundEnd = false;
+        for (++i; i < raw.size(); ++i) {
+            if (raw[i].name == ".ENDS") {
+                foundEnd = true;
+                break;
+            }
+            definition.body.push_back(raw[i]);
+        }
+        if (!foundEnd) throw runtime_error(".SUBCKT 缺少 .ENDS: " + definition.name);
+        if (!definitions.emplace(definition.name, std::move(definition)).second) {
+            throw runtime_error("重复定义 .SUBCKT: " + element.params.front());
+        }
+    }
+
+    vector<Element> flattened;
+    set<string> expansionStack;
+    expandElements(topLevel, definitions, globalParameters, {}, "", flattened, expansionStack);
+    circuit.assign(flattened.begin(), flattened.end());
+}
+
+void parseNetlist(istream& input, list<Element>& circuit) {
+    list<Element> raw;
+    parseRawNetlist(input, raw);
+    preprocessNetlist(raw);
+    circuit.splice(circuit.end(), raw);
 }
 
 // 打印 parser 的结果，方便人工检查。

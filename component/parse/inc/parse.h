@@ -24,6 +24,9 @@ struct Element {
 std::string toUpperCopy(std::string s);
 double parseValue(const std::string& s);
 void parseNetlist(std::istream& input, std::list<Element>& circuit);
+// 将文本层得到的网表做预处理：求值 .PARAM、收集并递归展开 .SUBCKT/X。
+// 输出不再包含 .PARAM/.SUBCKT/.ENDS/X，随后可直接交给语义层的两遍扫描。
+void preprocessNetlist(std::list<Element>& circuit);
 void printElement(const Element& e);
 
 #endif

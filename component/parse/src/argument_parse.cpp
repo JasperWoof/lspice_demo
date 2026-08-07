@@ -23,7 +23,8 @@ bool startsWith(const string& s, const string& prefix) {
 }
 
 //将PULSE后面的参数存储成array
-vector<double> parseWaveformNumbers(const LinearInstance& e) {
+vector<double> parseWaveformNumbers(const LinearInstance& e,
+                                    const string& waveformName) {
     string joined = e.valueText;
     for (const string& param : e.params) {
         joined += " ";
@@ -41,7 +42,7 @@ vector<double> parseWaveformNumbers(const LinearInstance& e) {
     vector<double> values;
     while (ss >> token) {
         string tokenUpper = toUpperCopy(token);
-        if (tokenUpper == "PULSE") {
+        if (tokenUpper == waveformName) {
             continue;
         }
         values.push_back(parseValue(token));
@@ -51,7 +52,7 @@ vector<double> parseWaveformNumbers(const LinearInstance& e) {
 
 //给定time，计算PULSE波形此时的值
 double pulseValueAt(const LinearInstance& e, double time) {
-    vector<double> values = parseWaveformNumbers(e);
+    vector<double> values = parseWaveformNumbers(e, "PULSE");
     if (values.size() < 2) {
         throw runtime_error(e.name + " 的 PULSE 至少需要 v1 和 v2");
     }
@@ -90,6 +91,47 @@ double pulseValueAt(const LinearInstance& e, double time) {
     }
 
     return v1;
+}
+
+double sinValueAt(const LinearInstance& e, double time) {
+    vector<double> values = parseWaveformNumbers(e, "SIN");
+    if (values.size() < 3) {
+        throw runtime_error(e.name + " 的 SIN 至少需要 vo va freq");
+    }
+    double offset = values[0];
+    double amplitude = values[1];
+    double frequency = values[2];
+    double delay = values.size() > 3 ? values[3] : 0.0;
+    double damping = values.size() > 4 ? values[4] : 0.0;
+    double phaseDegrees = values.size() > 5 ? values[5] : 0.0;
+    constexpr double pi = 3.14159265358979323846;
+    if (time < delay) return offset + amplitude * sin(phaseDegrees * pi / 180.0);
+    double local = time - delay;
+    return offset + amplitude * exp(-damping * local) *
+        sin(2.0 * pi * frequency * local + phaseDegrees * pi / 180.0);
+}
+
+double pwlValueAt(const LinearInstance& e, double time) {
+    vector<double> values = parseWaveformNumbers(e, "PWL");
+    if (values.size() < 2 || values.size() % 2 != 0) {
+        throw runtime_error(e.name + " 的 PWL 需要成对的 time value 参数");
+    }
+    if (time <= values[0]) return values[1];
+    for (size_t i = 2; i < values.size(); i += 2) {
+        double leftTime = values[i - 2];
+        double leftValue = values[i - 1];
+        double rightTime = values[i];
+        double rightValue = values[i + 1];
+        if (rightTime < leftTime) {
+            throw runtime_error(e.name + " 的 PWL 时间必须非递减");
+        }
+        if (time <= rightTime) {
+            if (rightTime == leftTime) return rightValue;
+            return leftValue + (rightValue - leftValue) *
+                (time - leftTime) / (rightTime - leftTime);
+        }
+    }
+    return values.back();
 }
 
 string cleanToken(string token) {
@@ -391,8 +433,23 @@ void parseModelDirective(const Element& e, NonlinearModelLibrary& library) {
         throw runtime_error(".MODEL 语句缺少模型名或模型类型: " + e.rawLine);
     }
     string modelName = toUpperCopy(cleanToken(e.params[0]));
-    string modelType = toUpperCopy(cleanToken(e.params[1]));
-    map<string, string> params = collectNamedParams(e.params, 2);
+    string joined;
+    for (size_t i = 1; i < e.params.size(); ++i) {
+        if (!joined.empty()) joined += " ";
+        joined += e.params[i];
+    }
+    for (char& character : joined) {
+        if (character == '(' || character == ')' || character == ',') character = ' ';
+    }
+    vector<string> modelTokens;
+    string token;
+    stringstream stream(joined);
+    while (stream >> token) modelTokens.push_back(token);
+    if (modelTokens.empty()) {
+        throw runtime_error(".MODEL 语句缺少模型类型: " + e.rawLine);
+    }
+    string modelType = toUpperCopy(cleanToken(modelTokens[0]));
+    map<string, string> params = collectNamedParams(modelTokens, 1);
     if (modelType == "D" || modelType == "DIODE") {
         device::DiodeModelParams model;
         applyDiodeModelParams(model, params);
@@ -435,6 +492,54 @@ TransientAnalysisArguments parseTransientDirective(const Element& e) {
         if (toUpperCopy(param) == "UIC") options.useInitialConditions = true;
     }
     return options;
+}
+
+DcSweepArguments parseDcSweepDirective(const Element& e) {
+    if (e.params.size() != 4) {
+        throw runtime_error(".DC 目前需要 source start stop step: " + e.rawLine);
+    }
+    DcSweepArguments sweep;
+    sweep.sourceName = toUpperCopy(e.params[0]);
+    sweep.start = parseValue(e.params[1]);
+    sweep.stop = parseValue(e.params[2]);
+    sweep.step = parseValue(e.params[3]);
+    if (sweep.step == 0.0 || (sweep.stop - sweep.start) * sweep.step < 0.0) {
+        throw runtime_error(".DC 的步长方向必须从 start 指向 stop");
+    }
+    return sweep;
+}
+
+map<string, string> parseOptionTokens(const Element& e) {
+    map<string, string> options;
+    for (const string& token : e.params) {
+        size_t equal = token.find('=');
+        if (equal == string::npos) options[toUpperCopy(token)] = "";
+        else options[toUpperCopy(token.substr(0, equal))] = token.substr(equal + 1);
+    }
+    return options;
+}
+
+PseudoTransientArguments parsePseudoTransientDirective(const Element& e) {
+    PseudoTransientArguments result;
+    for (const string& token : e.params) {
+        size_t equal = token.find('=');
+        if (equal == string::npos) {
+            throw runtime_error(".PSTRAN 参数需要 name=value: " + e.rawLine);
+        }
+        result.parameters[toUpperCopy(token.substr(0, equal))] =
+            parseValue(token.substr(equal + 1));
+    }
+    return result;
+}
+
+PrintRequest parsePrintDirective(const Element& e) {
+    if (e.params.empty()) throw runtime_error(".PRINT 缺少分析类型: " + e.rawLine);
+    PrintRequest request;
+    request.analysis = toUpperCopy(e.params.front());
+    for (size_t i = 1; i < e.params.size(); ++i) {
+        request.expressions.push_back(toUpperCopy(e.params[i]));
+    }
+    return request;
 }
 
 void appendInitialAssignments(const Element& e,
@@ -541,6 +646,24 @@ DirectiveArguments dispatchDirectives(const list<Element>& circuit) {
             //网表里最多一条tran
             if (result.transient.has_value()) throw runtime_error("只支持一条 .TRAN");
             result.transient = parseTransientDirective(e);
+        } else if (e.name == ".DC") {
+            if (result.dcSweep.has_value()) throw runtime_error("只支持一条 .DC");
+            result.dcSweep = parseDcSweepDirective(e);
+        } else if (e.name == ".PSTRAN") {
+            if (result.pseudoTransient.has_value()) throw runtime_error("只支持一条 .PSTRAN");
+            result.pseudoTransient = parsePseudoTransientDirective(e);
+        } else if (e.name == ".OP") {
+            result.operatingPoint = true;
+        } else if (e.name == ".TEMP") {
+            if (e.params.size() != 1) throw runtime_error(".TEMP 需要一个摄氏温度");
+            result.temperatureCelsius = parseValue(e.params.front());
+        } else if (e.name == ".OPTION" || e.name == ".OPTIONS") {
+            map<string, string> options = parseOptionTokens(e);
+            for (const auto& option : options) result.options[option.first] = option.second;
+        } else if (e.name == ".PRINT") {
+            result.printRequests.push_back(parsePrintDirective(e));
+        } else if (e.name == ".WIDTH") {
+            // 旧 SPICE 的输出行宽设置，不影响方程；作为已识别命令消费。
         } else if (e.name == ".IC") {
             appendInitialAssignments(e, result.initialAssignments);
         } else if (e.name == ".PROBE") {
@@ -623,6 +746,8 @@ double transientSourceValue(const LinearInstance& e, double time) {
     if (startsWith(value, "PULSE")) {
         return pulseValueAt(e, time);
     }
+    if (startsWith(value, "SIN")) return sinValueAt(e, time);
+    if (startsWith(value, "PWL")) return pwlValueAt(e, time);
     return e.value;
 }
 
@@ -642,15 +767,21 @@ double nextTransientSourceBreakpoint(const vector<LinearInstance>& sources,
     };
 
     for (const LinearInstance& source : sources) {
-        if ((source.type != 'V' && source.type != 'I') ||
-            !startsWith(toUpperCopy(source.valueText), "PULSE")) {
+        if (source.type != 'V' && source.type != 'I') continue;
+        string waveform = toUpperCopy(source.valueText);
+        if (startsWith(waveform, "PWL")) {
+            vector<double> values = parseWaveformNumbers(source, "PWL");
+            for (size_t i = 0; i + 1 < values.size(); i += 2) consider(values[i]);
             continue;
         }
-
-        vector<double> values = parseWaveformNumbers(source);
-        if (values.size() < 2) {
+        if (startsWith(waveform, "SIN")) {
+            vector<double> values = parseWaveformNumbers(source, "SIN");
+            if (values.size() > 3) consider(values[3]);
             continue;
         }
+        if (!startsWith(waveform, "PULSE")) continue;
+        vector<double> values = parseWaveformNumbers(source, "PULSE");
+        if (values.size() < 2) continue;
         double td = values.size() > 2 ? values[2] : 0.0;
         double tr = values.size() > 3 ? values[3] : 0.0;
         double tf = values.size() > 4 ? values[4] : 0.0;

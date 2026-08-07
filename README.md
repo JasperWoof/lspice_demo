@@ -18,9 +18,15 @@ Cname n+ n- capacitance [IC=value]
 Lname n+ n- inductance [IC=value]
 
 Vname n+ n- dcValue
+Vname n+ n- DC dcValue
 Vname n+ n- PULSE(v1 v2 [td [tr [tf [pw [per]]]]])
+Vname n+ n- SIN(vo va freq [td [theta [phase]]])
+Vname n+ n- PWL(t0 v0 [t1 v1 ...])
 Iname n+ n- dcValue
+Iname n+ n- DC dcValue
 Iname n+ n- PULSE(i1 i2 [td [tr [tf [pw [per]]]]])
+Iname n+ n- SIN(io ia freq [td [theta [phase]]])
+Iname n+ n- PWL(t0 i0 [t1 i1 ...])
 
 Ename out+ out- ctrl+ ctrl- voltageGain
 Gname out+ out- ctrl+ ctrl- transconductance
@@ -39,9 +45,16 @@ Mname drain gate source bulk modelName
 .MODEL modelName NMOS|PMOS|MOS|MOS1 (parameter=value ...)
 .MODEL modelName MOS2 (parameter=value ...)
 .MODEL modelName NMOS|PMOS|MOS (LEVEL=2 parameter=value ...)
+
+.PARAM name=expression [name=expression ...]
+.SUBCKT subcktName pin1 pin2 ... [PARAMS: name=default ...]
+Xinstance node1 node2 ... subcktName [PARAMS: name=value ...]
+.ENDS [subcktName]
 ```
 
-`E/G` 是电压控制源，`F/H` 的控制量是名为 `controlVoltageSourceName` 的独立电压源支路电流。`V/I` 的 PULSE 是当前唯一实现的时变独立源；尚未支持 `SIN`、`PWL` 等波形。
+`E/G` 是电压控制源，`F/H` 的控制量是名为 `controlVoltageSourceName` 的独立电压源支路电流。`SIN` 支持标准的偏置、幅度、频率、延迟、阻尼和相位参数；`PWL` 在相邻时间点之间线性插值，并把拐点交给瞬态步进器。
+
+文本层读取完后会先进行预处理：顺序求值 `.PARAM`（支持 `+ - * /`、括号、`sqrt/abs/exp/log/sin/cos/tan/pow/min/max` 与 SPICE 数值后缀），收集 `.SUBCKT`，递归展开 `X` 实例并给内部节点/元件改名。展开后的扁平网表才进入模型与元件实例的两遍语义扫描。
 
 `D/Q/M` 的 `modelName` 必须对应一条 `.MODEL`。模型与当前识别的参数如下：
 
@@ -54,12 +67,20 @@ Mname drain gate source bulk modelName
 
 ```text
 .TRAN step stop [start] [UIC]
+.DC sourceName start stop step
+.OP
+.PSTRAN [convval=value initstep=value minstep=value maxstep=value tau=value ...]
+.TEMP celsius
+.OPTIONS DELMAX=value [RELTOL=value VNTOL=value ABSTOL=value ITL4=value ...]
 .IC V(node)=value [I(branch)=value ...]
 .PROBE V(node) [I(voltageSourceOrInductor) ...]
+.PRINT DC V(node) [V(node,node) I(source) ...]
 .END
 ```
 
-当前只消费 `.MODEL`、`.TRAN`、`.IC`、`.PROBE`；其他点命令不会参与求解。
+`.OP` 对 DC runner 表示单工作点（没有 `.DC` 时也是默认行为）。`.DC` 会逐点改写指定独立电压/电流源并输出 `.PRINT DC` 请求；目前其输出表达式支持 `V(node)`、`V(node,node)`、`I(source)`。
+
+`.PSTRAN` 被映射到 CEPTA：若命令行未强制指定策略，DC runner 选择 CEPTA，并接收 `initstep/minstep/maxstep/tau/convval`（以及 `endtime`）中和当前实现同义的设置。`.TEMP` 会转换为 K 后传给 DC 与 transient；`.OPTIONS` 中 `DELMAX/RELTOL/VNTOL/ABSTOL` 会作用于 transient，`RELTOL/VNTOL/ABSTOL/ITL4` 会作用于 DC。`.WIDTH` 和只影响传统列表输出的选项会被识别但不改变方程。`.PRINT AC` 可以解析，但 AC 小信号分析器尚未实现。
 
 ### 求解器
 

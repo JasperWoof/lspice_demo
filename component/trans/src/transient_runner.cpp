@@ -47,6 +47,23 @@ double parsePositiveOption(const string& optionName,
     return value;
 }
 
+void applyNetlistTransientSettings(const DirectiveArguments& directives,
+                                   TransientAnalysisOptions& options) {
+    if (directives.temperatureCelsius.has_value()) {
+        options.temperature = *directives.temperatureCelsius + 273.15;
+    }
+    auto setPositive = [&](const char* name, double& target) {
+        auto it = directives.options.find(name);
+        if (it != directives.options.end() && !it->second.empty()) {
+            target = parsePositiveOption(string(".") + name, it->second);
+        }
+    };
+    setPositive("DELMAX", options.maximumStep);
+    setPositive("RELTOL", options.relativeTolerance);
+    setPositive("VNTOL", options.voltageAbsoluteTolerance);
+    setPositive("ABSTOL", options.currentAbsoluteTolerance);
+}
+
 struct ProbeColumn {
     int solutionIndex = -1;
     string inductorName;
@@ -207,6 +224,7 @@ int main(int argc, char* argv[]) {
         options.stop = command.stop;
         options.start = command.start;
         options.useInitialConditions = command.useInitialConditions;
+        applyNetlistTransientSettings(arguments.directives, options);
 
         for (int i = 2; i < argc; i++) {
             string arg = argv[i];
